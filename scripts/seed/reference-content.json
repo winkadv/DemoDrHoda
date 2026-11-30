@@ -1,0 +1,1952 @@
+{
+  "extractedFrom": "reference/atelier.html",
+  "sections": {
+    "nav": {
+      "logoAlt": "Dr. Hoda Hatem",
+      "book": {
+        "en": "Book an Appointment",
+        "ar": "احجز موعدك"
+      },
+      "langEn": "EN",
+      "langAr": "عربي",
+      "menuLabel": "Menu",
+      "closeLabel": "Close"
+    },
+    "hero": {
+      "eyebrow": {
+        "en": "Dr. Hoda Hatem",
+        "ar": "د. هدى حاتم"
+      },
+      "lines": [
+        {
+          "en": "Weight loss,",
+          "ar": "وزن أقل،",
+          "strong": false
+        },
+        {
+          "en": "without the diet.",
+          "ar": "من غير رجيم.",
+          "strong": true
+        }
+      ],
+      "sub": {
+        "en": "Non-surgical Elite techniques built around appetite. Personally led by Dr. Hoda in Tanta, Zagazig and Cairo.",
+        "ar": "تقنيات إيليت غير الجراحية، تبدأ من الشهية لا من الحرمان. بإشراف د. هدى شخصيًا في طنطا والزقازيق والقاهرة."
+      },
+      "book": {
+        "en": "Book an Appointment",
+        "ar": "احجز موعدك"
+      },
+      "discover": {
+        "en": "Discover Elite Shot",
+        "ar": "تعرّف على إيليت شوت"
+      },
+      "imageAlt": {
+        "en": "Dr. Hoda Hatem seated in her clinic",
+        "ar": "د. هدى حاتم جالسة في عيادتها"
+      }
+    },
+    "creds": {
+      "label": "Dr. Hoda Hatem in brief",
+      "items": [
+        {
+          "k": {
+            "en": "Specialty",
+            "ar": "التخصص"
+          },
+          "v": {
+            "en": "Nutrition and weight management",
+            "ar": "التغذية وعلاج السمنة"
+          }
+        },
+        {
+          "k": {
+            "en": "Method",
+            "ar": "المنهج"
+          },
+          "v": {
+            "en": "Creator of the Elite techniques",
+            "ar": "صاحبة تقنيات إيليت"
+          }
+        },
+        {
+          "k": {
+            "en": "Approach",
+            "ar": "النهج"
+          },
+          "v": {
+            "en": "Non-surgical, appetite-led",
+            "ar": "غير جراحي، يبدأ من الشهية"
+          }
+        },
+        {
+          "k": {
+            "en": "Clinics",
+            "ar": "العيادات"
+          },
+          "v": {
+            "en": "Tanta, Zagazig, Cairo",
+            "ar": "طنطا، الزقازيق، القاهرة"
+          }
+        }
+      ]
+    },
+    "about": {
+      "h2": {
+        "en": "A doctor first. Then a method.",
+        "ar": "طبيبة أولًا، ثم منهج."
+      },
+      "lead": {
+        "en": "Dr. Hoda Hatem is a nutrition and weight-management specialist, and the creator of the Elite techniques.",
+        "ar": "د. هدى حاتم أخصائية تغذية وعلاج سمنة، وصاحبة تقنيات إيليت."
+      },
+      "body": {
+        "en": "She built them after seeing the same story repeat in her clinic: people who had tried every diet and still felt they were failing. Her answer was to stop fighting hunger and start treating appetite, under medical supervision, one case at a time.",
+        "ar": "بنت تقنياتها بعد ما شافت نفس القصة بتتكرر في عيادتها: ناس جربت كل أنواع الرجيم وبرضه حاسة إنها فاشلة. فكان الحل إنها توقف الحرب مع الجوع وتبدأ تعالج الشهية نفسها، تحت إشراف طبي، وكل حالة لوحدها."
+      },
+      "principles": [
+        {
+          "title": {
+            "en": "Appetite before restriction",
+            "ar": "الشهية قبل الحرمان"
+          },
+          "text": {
+            "en": "Calm the urge to eat, and eating less follows.",
+            "ar": "لما الشهية تهدى، الأكل بيقل لوحده."
+          }
+        },
+        {
+          "title": {
+            "en": "Medicine before marketing",
+            "ar": "الطب قبل التسويق"
+          },
+          "text": {
+            "en": "Every technique starts with a consultation, never a package.",
+            "ar": "كل تقنية بتبدأ باستشارة، مش بباكدج جاهزة."
+          }
+        },
+        {
+          "title": {
+            "en": "A case, not a program",
+            "ar": "حالة، مش برنامج"
+          },
+          "text": {
+            "en": "Your age, health and history shape the plan.",
+            "ar": "سنك وصحتك وتاريخك الطبي هما اللي بيحددوا الخطة."
+          }
+        }
+      ],
+      "signName": {
+        "en": "Dr. Hoda Hatem",
+        "ar": "د. هدى حاتم"
+      },
+      "signTitle": {
+        "en": "Nutrition specialist, founder of the Elite techniques",
+        "ar": "أخصائية تغذية، ومؤسسة تقنيات إيليت"
+      },
+      "portraitAlt": {
+        "en": "Portrait of Dr. Hoda Hatem",
+        "ar": "صورة د. هدى حاتم"
+      }
+    },
+    "philosophy": {
+      "quote": {
+        "en": "Losing weight should not mean living in a fight with food. My work starts with appetite, so change feels natural instead of forced.",
+        "ar": "خسارة الوزن مش لازم تكون حرب مع الأكل. شغلي بيبدأ من الشهية، علشان التغيير يحصل بهدوء ومن غير ما تحسّ إنك بتعاقب نفسك."
+      },
+      "cite": {
+        "en": "Dr. Hoda Hatem",
+        "ar": "د. هدى حاتم"
+      }
+    },
+    "difference": {
+      "h2": {
+        "en": "Not another diet. A different starting point.",
+        "ar": "مش رجيم جديد. نقطة بداية مختلفة."
+      },
+      "oldTitle": {
+        "en": "The usual way",
+        "ar": "الطريقة المعتادة"
+      },
+      "oldItems": [
+        {
+          "en": "Counting every calorie",
+          "ar": "حساب كل سعر حراري"
+        },
+        {
+          "en": "Fighting hunger all day",
+          "ar": "مقاومة الجوع طول اليوم"
+        },
+        {
+          "en": "Long lists of forbidden food",
+          "ar": "قوائم طويلة من الممنوعات"
+        },
+        {
+          "en": "Hours at the gym",
+          "ar": "ساعات في الجيم"
+        },
+        {
+          "en": "Starting over every Monday",
+          "ar": "تبدأ من جديد كل سبت"
+        }
+      ],
+      "newTitle": {
+        "en": "The Elite way",
+        "ar": "طريقة إيليت"
+      },
+      "newItems": [
+        {
+          "en": "Appetite is calmed first",
+          "ar": "الشهية بتهدى الأول"
+        },
+        {
+          "en": "Less hunger, naturally",
+          "ar": "جوع أقل بشكل طبيعي"
+        },
+        {
+          "en": "Normal food, smaller portions",
+          "ar": "أكلك العادي بكميات أقل"
+        },
+        {
+          "en": "No gym requirement",
+          "ar": "من غير جيم"
+        },
+        {
+          "en": "Steady follow-up with Dr. Hoda",
+          "ar": "متابعة ثابتة مع د. هدى"
+        }
+      ]
+    },
+    "shot": {
+      "label": {
+        "en": "The signature technique",
+        "ar": "التقنية الأساسية"
+      },
+      "titleLines": [
+        "Elite",
+        "Shot"
+      ],
+      "lead": {
+        "en": "It calms appetite, so eating less stops feeling like a daily battle.",
+        "ar": "تهدّي الشهية، فيصبح تقليل الأكل شيئًا طبيعيًا، مش معركة يومية."
+      }
+    },
+    "index": {
+      "h2": {
+        "en": "One philosophy, shaped for different bodies.",
+        "ar": "فلسفة واحدة، مصمّمة لاحتياجات مختلفة."
+      },
+      "note": {
+        "en": "Every technique begins with a medical consultation. Dr. Hoda decides what suits you. Individual results vary.",
+        "ar": "كل تقنية تبدأ باستشارة طبية، ود. هدى هي من تحدد الأنسب لحالتك. النتائج تختلف من شخص لآخر."
+      }
+    },
+    "compare": {
+      "h2": {
+        "en": "The five techniques, side by side.",
+        "ar": "التقنيات الخمسة، جنب بعض."
+      },
+      "headers": [
+        {
+          "en": "Technique",
+          "ar": "التقنية"
+        },
+        {
+          "en": "Best suited for",
+          "ar": "مناسبة لـ"
+        },
+        {
+          "en": "Goal",
+          "ar": "الهدف"
+        },
+        {
+          "en": "Intensity",
+          "ar": "القوة"
+        },
+        {
+          "en": "Body contouring",
+          "ar": "نحت الجسم"
+        },
+        {
+          "en": "Chronic conditions",
+          "ar": "الأمراض المزمنة"
+        }
+      ],
+      "coreBadge": {
+        "en": "Core",
+        "ar": "الأساس"
+      },
+      "foot": {
+        "en": "A guide, not a prescription. The right technique is decided after your medical assessment, and individual results vary.",
+        "ar": "ده دليل مش وصفة علاجية. التقنية المناسبة بتتحدد بعد الكشف والتقييم الطبي، والنتائج بتختلف من شخص لآخر."
+      },
+      "quizLink": {
+        "en": "Not sure? Take the one-minute quiz",
+        "ar": "مش متأكد؟ جرّب الاختبار في دقيقة"
+      }
+    },
+    "quiz": {
+      "h2": {
+        "en": "Which Elite suits you?",
+        "ar": "أنهي إيليت تناسبك؟"
+      },
+      "intro": {
+        "en": "Five quick questions for a first suggestion. The final decision is always made with Dr. Hoda, in your consultation.",
+        "ar": "خمس أسئلة سريعة لاقتراح مبدئي. والقرار النهائي دايمًا مع د. هدى في الكشف."
+      }
+    },
+    "process": {
+      "h2": {
+        "en": "The Elite process.",
+        "ar": "رحلة إيليت."
+      },
+      "intro": {
+        "en": "Five stages, with the same doctor from the first conversation to the last check-in.",
+        "ar": "خمس مراحل، مع نفس الطبيبة من أول حوار لآخر متابعة."
+      },
+      "book": {
+        "en": "Book an Appointment",
+        "ar": "احجز موعدك"
+      }
+    },
+    "results": {
+      "h2": {
+        "en": "Results, with consent.",
+        "ar": "نتائج حقيقية، بموافقة أصحابها."
+      },
+      "before": {
+        "label": {
+          "en": "Before photo",
+          "ar": "صورة قبل"
+        },
+        "note": {
+          "en": "Added with the patient's consent",
+          "ar": "تُضاف بموافقة المريض"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "After photo",
+          "ar": "صورة بعد"
+        },
+        "note": {
+          "en": "Added with the patient's consent",
+          "ar": "تُضاف بموافقة المريض"
+        }
+      },
+      "sliderLabel": "Compare before and after",
+      "caption": {
+        "en": "Published with the patient's consent. Individual results vary.",
+        "ar": "الصور منشورة بموافقة المريض. النتائج بتختلف من شخص لآخر."
+      },
+      "allLink": {
+        "en": "See all results and videos",
+        "ar": "شوف كل النتائج والفيديوهات"
+      }
+    },
+    "clinics": {
+      "h2": {
+        "en": "Three clinics. One doctor.",
+        "ar": "ثلاث عيادات. طبيبة واحدة."
+      }
+    },
+    "journal": {
+      "h2": {
+        "en": "The journal.",
+        "ar": "مقالات د. هدى."
+      },
+      "filterLabel": "Filter articles",
+      "allTab": {
+        "en": "All",
+        "ar": "الكل"
+      },
+      "empty": {
+        "en": "No articles in this category yet.",
+        "ar": "لا توجد مقالات في هذا القسم بعد."
+      },
+      "allLink": {
+        "en": "View all articles",
+        "ar": "كل المقالات"
+      },
+      "readArticle": {
+        "en": "Read the article",
+        "ar": "اقرأ المقال"
+      }
+    },
+    "faq": {
+      "h2": {
+        "en": "Before your first visit",
+        "ar": "قبل زيارتك الأولى"
+      }
+    },
+    "closing": {
+      "quote": {
+        "en": "“Come as you are. We start with a conversation, not a diet.”",
+        "ar": "«تعالى زي ما انت. هنبدأ بحوار، مش برجيم.»"
+      },
+      "name": {
+        "en": "Dr. Hoda Hatem",
+        "ar": "د. هدى حاتم"
+      },
+      "title": {
+        "en": "Founder of the Elite techniques",
+        "ar": "مؤسسة تقنيات إيليت"
+      },
+      "book": {
+        "en": "Book an Appointment",
+        "ar": "احجز موعدك"
+      },
+      "whatsapp": {
+        "en": "Ask us on WhatsApp",
+        "ar": "اسألنا على واتساب"
+      },
+      "faceAlt": {
+        "en": "Dr. Hoda Hatem",
+        "ar": "د. هدى حاتم"
+      }
+    },
+    "footer": {
+      "logoAlt": "Dr. Hoda Hatem",
+      "brandText": {
+        "en": "Nutrition and weight-management specialist. Creator of the non-surgical Elite techniques.",
+        "ar": "أخصائية تغذية وعلاج سمنة، وصاحبة تقنيات إيليت غير الجراحية."
+      },
+      "whatsapp": {
+        "en": "WhatsApp",
+        "ar": "واتساب"
+      },
+      "call": {
+        "en": "Call the clinic",
+        "ar": "اتصل بالعيادة"
+      },
+      "columns": [
+        {
+          "en": "Elite techniques",
+          "ar": "تقنيات إيليت"
+        },
+        {
+          "en": "Clinics",
+          "ar": "العيادات"
+        },
+        {
+          "en": "Explore",
+          "ar": "استكشف"
+        }
+      ],
+      "explore": [
+        {
+          "anchor": "#c1-about",
+          "label": {
+            "en": "About Dr. Hoda",
+            "ar": "عن د. هدى"
+          }
+        },
+        {
+          "anchor": "#c1-quiz",
+          "label": {
+            "en": "Which Elite suits me?",
+            "ar": "أنهي إيليت تناسبني؟"
+          }
+        },
+        {
+          "anchor": "#c1-process",
+          "label": {
+            "en": "The process",
+            "ar": "الرحلة"
+          }
+        },
+        {
+          "anchor": "#c1-results",
+          "label": {
+            "en": "Results",
+            "ar": "النتائج"
+          }
+        },
+        {
+          "anchor": "#c1-journal",
+          "label": {
+            "en": "Journal",
+            "ar": "المقالات"
+          }
+        },
+        {
+          "anchor": "#c1-faq",
+          "label": {
+            "en": "Questions",
+            "ar": "أسئلة شائعة"
+          }
+        }
+      ],
+      "newsletter": {
+        "title": {
+          "en": "Letters from Dr. Hoda",
+          "ar": "رسائل من د. هدى"
+        },
+        "text": {
+          "en": "Occasional notes on appetite and weight. No spam.",
+          "ar": "ملاحظات من وقت للتاني عن الشهية والوزن. من غير إزعاج."
+        },
+        "emailLabel": "Email",
+        "placeholder": "name@email.com",
+        "subscribe": {
+          "en": "Subscribe",
+          "ar": "اشترك"
+        }
+      },
+      "disclaimer": {
+        "label": {
+          "en": "Medical disclaimer.",
+          "ar": "إخلاء مسؤولية طبية."
+        },
+        "text": {
+          "en": "Information on this site is for awareness and does not replace a medical consultation. Elite techniques are used only after a medical assessment, and individual results vary.",
+          "ar": "المعلومات في الموقع للتوعية فقط ولا تغني عن الاستشارة الطبية. تقنيات إيليت بتُستخدم بعد كشف وتقييم طبي، والنتائج بتختلف من شخص لآخر."
+        }
+      },
+      "socials": [
+        "Instagram",
+        "Facebook",
+        "TikTok",
+        "YouTube"
+      ],
+      "copyright": {
+        "en": "© 2026 Dr. Hoda Hatem",
+        "ar": "© ٢٠٢٦ د. هدى حاتم"
+      },
+      "privacy": {
+        "en": "Privacy",
+        "ar": "الخصوصية"
+      }
+    },
+    "whatsappFabLabel": "WhatsApp"
+  },
+  "navItems": [
+    {
+      "anchor": "#c1-about",
+      "label": {
+        "en": "About",
+        "ar": "عن د. هدى"
+      }
+    },
+    {
+      "anchor": "#c1-shot",
+      "label": {
+        "en": "The Elite method",
+        "ar": "منهج إيليت"
+      }
+    },
+    {
+      "anchor": "#c1-results",
+      "label": {
+        "en": "Results",
+        "ar": "النتائج"
+      }
+    },
+    {
+      "anchor": "#c1-journal",
+      "label": {
+        "en": "Journal",
+        "ar": "المقالات"
+      }
+    },
+    {
+      "anchor": "#c1-clinics",
+      "label": {
+        "en": "Clinics",
+        "ar": "العيادات"
+      }
+    }
+  ],
+  "mobileItems": [
+    {
+      "anchor": "#c1-about",
+      "label": {
+        "en": "About",
+        "ar": "عن د. هدى"
+      }
+    },
+    {
+      "anchor": "#c1-shot",
+      "label": {
+        "en": "The Elite method",
+        "ar": "منهج إيليت"
+      }
+    },
+    {
+      "anchor": "#c1-quiz",
+      "label": {
+        "en": "Which Elite suits me?",
+        "ar": "أنهي إيليت تناسبني؟"
+      }
+    },
+    {
+      "anchor": "#c1-process",
+      "label": {
+        "en": "Process",
+        "ar": "الرحلة"
+      }
+    },
+    {
+      "anchor": "#c1-results",
+      "label": {
+        "en": "Results",
+        "ar": "النتائج"
+      }
+    },
+    {
+      "anchor": "#c1-journal",
+      "label": {
+        "en": "Journal",
+        "ar": "المقالات"
+      }
+    },
+    {
+      "anchor": "#c1-clinics",
+      "label": {
+        "en": "Clinics",
+        "ar": "العيادات"
+      }
+    }
+  ],
+  "techniques": {
+    "names": {
+      "shot": {
+        "en": "Elite Shot",
+        "ar": "إيليت شوت"
+      },
+      "plus": {
+        "en": "Elite Plus",
+        "ar": "إيليت بلس"
+      },
+      "less": {
+        "en": "Elite Less",
+        "ar": "إيليت لِس"
+      },
+      "fit": {
+        "en": "Elite Fit",
+        "ar": "إيليت فيت"
+      },
+      "tide": {
+        "en": "Elite TIDE",
+        "ar": "إيليت تايد"
+      },
+      "advise": {
+        "en": "Dr. Hoda to advise",
+        "ar": "د. هدى تحدد الأنسب"
+      }
+    },
+    "indexRows": [
+      {
+        "brandName": "Elite Plus",
+        "tag": {
+          "en": "Advanced",
+          "ar": "المستوى المتقدم"
+        },
+        "description": {
+          "en": "Elite Shot, taken further. A stronger protocol for people who need a more advanced approach to appetite and weight.",
+          "ar": "خطوة أبعد من إيليت شوت. بروتوكول أقوى لمن يحتاج نهجًا متقدمًا في التحكم بالشهية والوزن."
+        },
+        "bullets": [
+          {
+            "en": "Built on the Elite Shot principle",
+            "ar": "مبنية على فكرة إيليت شوت"
+          },
+          {
+            "en": "Higher-intensity protocol",
+            "ar": "بروتوكول بكثافة أعلى"
+          },
+          {
+            "en": "Closely followed by Dr. Hoda",
+            "ar": "متابعة دقيقة من د. هدى"
+          }
+        ]
+      },
+      {
+        "brandName": "Elite Less",
+        "tag": {
+          "en": "Carefully calibrated",
+          "ar": "بحذر وعناية"
+        },
+        "description": {
+          "en": "Designed for older patients and people with certain medical conditions, including heart-related ones. Every step is planned around your medical history.",
+          "ar": "مصممة لكبار السن ولأصحاب بعض الحالات الطبية، ومنها أمراض القلب. كل خطوة تُبنى على تاريخك الطبي."
+        },
+        "bullets": [
+          {
+            "en": "For older patients",
+            "ar": "مناسبة لكبار السن"
+          },
+          {
+            "en": "Considers heart and chronic conditions",
+            "ar": "تراعي أمراض القلب والأمراض المزمنة"
+          },
+          {
+            "en": "Gentle pace, close monitoring",
+            "ar": "إيقاع هادئ ومتابعة قريبة"
+          }
+        ]
+      },
+      {
+        "brandName": "Elite Fit",
+        "tag": {
+          "en": "Lose and shape",
+          "ar": "وزن ونحت"
+        },
+        "description": {
+          "en": "Weight loss and body contouring together. For people who want the scale and the silhouette to change, without surgery.",
+          "ar": "إنقاص الوزن ونحت الجسم معًا. لمن يريد أن يتغير الميزان وشكل الجسم أيضًا، بدون جراحة."
+        },
+        "bullets": [
+          {
+            "en": "Weight loss + body shaping",
+            "ar": "نزول وزن + نحت"
+          },
+          {
+            "en": "Non-surgical contouring",
+            "ar": "نحت بدون جراحة"
+          },
+          {
+            "en": "Targets problem areas",
+            "ar": "تستهدف المناطق العنيدة"
+          }
+        ]
+      },
+      {
+        "brandName": "Elite TIDE",
+        "tag": {
+          "en": "Peptide-based",
+          "ar": "قائمة على الببتيدات"
+        },
+        "description": {
+          "en": "Built on the same principle as injectable weight-management treatments, with an added peptide-based layer.",
+          "ar": "تقوم على نفس فكرة علاجات إنقاص الوزن بالحقن، مع طبقة إضافية قائمة على الببتيدات."
+        },
+        "bullets": [
+          {
+            "en": "Injectable-class concept",
+            "ar": "نفس مبدأ الحقن"
+          },
+          {
+            "en": "Peptide-based support",
+            "ar": "دعم بالببتيدات"
+          },
+          {
+            "en": "Part of the Elite family",
+            "ar": "جزء من عائلة إيليت"
+          }
+        ]
+      }
+    ],
+    "compareRows": [
+      {
+        "brandName": "Elite Shot",
+        "label": {
+          "en": "The signature technique",
+          "ar": "التقنية الأساسية"
+        },
+        "bestSuitedFor": {
+          "en": "Most people starting out",
+          "ar": "أغلب الحالات في البداية"
+        },
+        "goal": {
+          "en": "Weight loss",
+          "ar": "خسارة وزن"
+        },
+        "intensity": 2,
+        "bodyContouring": false,
+        "chronic": "after_assessment",
+        "chronicLabel": {
+          "en": "After assessment",
+          "ar": "حسب التقييم"
+        }
+      },
+      {
+        "brandName": "Elite Plus",
+        "label": {
+          "en": "Advanced",
+          "ar": "المستوى المتقدم"
+        },
+        "bestSuitedFor": {
+          "en": "Higher weights, or a stronger push",
+          "ar": "الأوزان الأعلى، أو اللي محتاج دفعة أقوى"
+        },
+        "goal": {
+          "en": "A stronger approach",
+          "ar": "نهج أقوى"
+        },
+        "intensity": 3,
+        "bodyContouring": false,
+        "chronic": "after_assessment",
+        "chronicLabel": {
+          "en": "After assessment",
+          "ar": "حسب التقييم"
+        }
+      },
+      {
+        "brandName": "Elite Less",
+        "label": {
+          "en": "Carefully calibrated",
+          "ar": "بحذر وعناية"
+        },
+        "bestSuitedFor": {
+          "en": "Older patients; heart, blood pressure, diabetes",
+          "ar": "كبار السن، ومرضى القلب والضغط والسكر"
+        },
+        "goal": {
+          "en": "Safe weight loss",
+          "ar": "خسارة وزن بأمان"
+        },
+        "intensity": 1,
+        "bodyContouring": false,
+        "chronic": "suitable",
+        "chronicLabel": {
+          "en": "Yes",
+          "ar": "نعم"
+        }
+      },
+      {
+        "brandName": "Elite Fit",
+        "label": {
+          "en": "Lose and shape",
+          "ar": "وزن ونحت"
+        },
+        "bestSuitedFor": {
+          "en": "Losing weight and shaping together",
+          "ar": "خسارة الوزن مع نحت الجسم"
+        },
+        "goal": {
+          "en": "Weight loss + contouring",
+          "ar": "خسارة + نحت"
+        },
+        "intensity": 2,
+        "bodyContouring": true,
+        "chronic": "after_assessment",
+        "chronicLabel": {
+          "en": "After assessment",
+          "ar": "حسب التقييم"
+        }
+      },
+      {
+        "brandName": "Elite TIDE",
+        "label": {
+          "en": "Peptide-based",
+          "ar": "قائمة على الببتيدات"
+        },
+        "bestSuitedFor": {
+          "en": "People who tried weight-loss treatments before",
+          "ar": "اللي جرّب علاجات تخسيس قبل كده"
+        },
+        "goal": {
+          "en": "Enhanced weight loss",
+          "ar": "خسارة وزن مُعزَّزة"
+        },
+        "intensity": 3,
+        "bodyContouring": false,
+        "chronic": "after_assessment",
+        "chronicLabel": {
+          "en": "After assessment",
+          "ar": "حسب التقييم"
+        }
+      }
+    ],
+    "shotHighlights": [
+      {
+        "title": {
+          "en": "No diet plan",
+          "ar": "بدون جدول رجيم"
+        },
+        "text": {
+          "en": "No calorie counting or forbidden food lists.",
+          "ar": "لا حساب سعرات ولا قائمة ممنوعات."
+        }
+      },
+      {
+        "title": {
+          "en": "No gym routine",
+          "ar": "بدون جيم"
+        },
+        "text": {
+          "en": "Results do not depend on intense exercise.",
+          "ar": "النتيجة لا تعتمد على تمارين مرهقة."
+        }
+      },
+      {
+        "title": {
+          "en": "No surgery",
+          "ar": "بدون جراحة"
+        },
+        "text": {
+          "en": "Non-surgical and supervised by Dr. Hoda.",
+          "ar": "غير جراحية وتحت إشراف د. هدى."
+        }
+      }
+    ],
+    "booking": [
+      {
+        "value": "shot",
+        "subtitle": {
+          "en": "The signature technique",
+          "ar": "التقنية الأساسية"
+        },
+        "label": null
+      },
+      {
+        "value": "plus",
+        "subtitle": {
+          "en": "Advanced",
+          "ar": "المستوى المتقدم"
+        },
+        "label": null
+      },
+      {
+        "value": "less",
+        "subtitle": {
+          "en": "For older patients and medical conditions",
+          "ar": "لكبار السن وبعض الحالات الطبية"
+        },
+        "label": null
+      },
+      {
+        "value": "fit",
+        "subtitle": {
+          "en": "Weight loss and body shaping",
+          "ar": "نزول وزن ونحت"
+        },
+        "label": null
+      },
+      {
+        "value": "tide",
+        "subtitle": {
+          "en": "Peptide-based",
+          "ar": "قائمة على الببتيدات"
+        },
+        "label": null
+      },
+      {
+        "value": "advise",
+        "subtitle": null,
+        "label": {
+          "en": "I would like Dr. Hoda to advise",
+          "ar": "أفضّل إن د. هدى تحدد"
+        }
+      }
+    ]
+  },
+  "quiz": {
+    "questions": [
+      {
+        "text": {
+          "en": "How old are you?",
+          "ar": "سنك كام؟"
+        },
+        "options": [
+          {
+            "en": "Under 40",
+            "ar": "أقل من ٤٠"
+          },
+          {
+            "en": "40 to 55",
+            "ar": "من ٤٠ لـ ٥٥"
+          },
+          {
+            "en": "Over 55",
+            "ar": "أكبر من ٥٥"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Any chronic condition? Heart, blood pressure, diabetes or thyroid.",
+          "ar": "عندك أي مرض مزمن؟ قلب، ضغط، سكر، أو غدة."
+        },
+        "options": [
+          {
+            "en": "No",
+            "ar": "لا"
+          },
+          {
+            "en": "Yes",
+            "ar": "أيوه"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "What is your goal?",
+          "ar": "هدفك إيه؟"
+        },
+        "options": [
+          {
+            "en": "Weight loss only",
+            "ar": "خسارة وزن بس"
+          },
+          {
+            "en": "Weight loss and body shaping",
+            "ar": "خسارة وزن ونحت الجسم"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "What pace feels right?",
+          "ar": "عايز النتيجة تمشي بأنهي سرعة؟"
+        },
+        "options": [
+          {
+            "en": "Gradual and comfortable",
+            "ar": "تدريجي ومريح"
+          },
+          {
+            "en": "Faster and more visible",
+            "ar": "أسرع وأوضح"
+          }
+        ]
+      },
+      {
+        "text": {
+          "en": "Have you tried weight-loss injections or treatments before?",
+          "ar": "جرّبت حقن أو علاجات تخسيس قبل كده؟"
+        },
+        "options": [
+          {
+            "en": "This is my first time",
+            "ar": "أول مرة"
+          },
+          {
+            "en": "Yes, I have",
+            "ar": "أيوه جرّبت"
+          }
+        ]
+      }
+    ],
+    "outcomes": {
+      "shot": {
+        "promise": {
+          "en": "The signature technique: weight loss through appetite control.",
+          "ar": "التقنية الأساسية: خسارة وزن عن طريق التحكم في الشهية."
+        },
+        "why": {
+          "en": "Elite Shot is the natural starting point for most people.",
+          "ar": "إيليت شوت هي نقطة البداية الطبيعية لأغلب الحالات."
+        }
+      },
+      "plus": {
+        "promise": {
+          "en": "Elite Shot, taken further, for a stronger approach.",
+          "ar": "خطوة أبعد من إيليت شوت، لنهج أقوى."
+        },
+        "why": {
+          "en": "You want a faster, more visible pace, so the advanced level may suit you.",
+          "ar": "عايز نتيجة أسرع وأوضح، فالمستوى المتقدم ممكن يناسبك."
+        }
+      },
+      "less": {
+        "promise": {
+          "en": "Careful weight loss with close medical follow-up.",
+          "ar": "خسارة وزن بحذر مع متابعة طبية قريبة."
+        },
+        "why": {
+          "en": "Because of age or a chronic condition, a more carefully calibrated technique fits best as a start.",
+          "ar": "بسبب السن أو وجود مرض مزمن، الأنسب مبدئيًا تقنية مضبوطة بحذر أكبر."
+        }
+      },
+      "fit": {
+        "promise": {
+          "en": "Weight loss and body contouring together, without surgery.",
+          "ar": "خسارة وزن ونحت للجسم مع بعض، من غير جراحة."
+        },
+        "why": {
+          "en": "Your goal is losing and shaping together, which is exactly what Elite Fit does.",
+          "ar": "هدفك خسارة ونحت مع بعض، وده بالظبط فكرة إيليت فيت."
+        }
+      },
+      "tide": {
+        "promise": {
+          "en": "The injectable principle, with an added peptide-based layer.",
+          "ar": "مبدأ الحقن، مع طبقة إضافية من الببتيدات."
+        },
+        "why": {
+          "en": "You have tried treatments before and want a faster result, so Elite TIDE may suit you.",
+          "ar": "جرّبت علاجات قبل كده وعايز نتيجة أسرع، فإيليت تايد ممكن تناسبك."
+        }
+      }
+    }
+  },
+  "clinics": {
+    "names": {
+      "tanta": {
+        "en": "Tanta",
+        "ar": "طنطا"
+      },
+      "zagazig": {
+        "en": "Zagazig",
+        "ar": "الزقازيق"
+      },
+      "cairo": {
+        "en": "Cairo, CMS Mall",
+        "ar": "القاهرة، سي إم إس مول"
+      }
+    },
+    "schedule": {
+      "cairo": {
+        "dow": [
+          6
+        ],
+        "from": 12,
+        "to": 19,
+        "q": "CMS Mall, Cairo"
+      },
+      "tanta": {
+        "dow": [
+          0,
+          1,
+          3
+        ],
+        "from": 14,
+        "to": 21,
+        "q": "Tanta, Egypt"
+      },
+      "zagazig": {
+        "dow": [
+          2
+        ],
+        "from": 14,
+        "to": 21,
+        "q": "Zagazig, Egypt"
+      }
+    },
+    "cards": [
+      {
+        "key": "tanta",
+        "name": {
+          "en": "Tanta",
+          "ar": "طنطا"
+        },
+        "description": {
+          "en": "Consultations and follow-up in the heart of the Delta.",
+          "ar": "استشارات ومتابعة في قلب الدلتا."
+        },
+        "daysLabel": {
+          "en": "Sunday, Monday, Wednesday",
+          "ar": "الأحد والاثنين والأربعاء"
+        },
+        "hoursLabel": {
+          "en": "From 2:00 PM",
+          "ar": "من ٢ الظهر"
+        },
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Tanta%2C%20Egypt"
+      },
+      {
+        "key": "zagazig",
+        "name": {
+          "en": "Zagazig",
+          "ar": "الزقازيق"
+        },
+        "description": {
+          "en": "The full Elite family, close to home in Sharqia.",
+          "ar": "كل تقنيات إيليت، قريبة منك في الشرقية."
+        },
+        "daysLabel": {
+          "en": "Tuesday",
+          "ar": "الثلاثاء"
+        },
+        "hoursLabel": {
+          "en": "From 2:00 PM",
+          "ar": "من ٢ الظهر"
+        },
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=Zagazig%2C%20Egypt"
+      },
+      {
+        "key": "cairo",
+        "name": {
+          "en": "Cairo",
+          "ar": "القاهرة"
+        },
+        "description": {
+          "en": "Inside CMS Mall, for patients across Greater Cairo.",
+          "ar": "داخل سي إم إس مول، لمرضى القاهرة الكبرى."
+        },
+        "daysLabel": {
+          "en": "Saturday",
+          "ar": "السبت"
+        },
+        "hoursLabel": {
+          "en": "From 12:00 PM",
+          "ar": "من ١٢ الظهر"
+        },
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=CMS%20Mall%2C%20Cairo"
+      }
+    ],
+    "booking": [
+      {
+        "value": "tanta",
+        "name": {
+          "en": "Tanta",
+          "ar": "طنطا"
+        },
+        "subLabel": null
+      },
+      {
+        "value": "zagazig",
+        "name": {
+          "en": "Zagazig",
+          "ar": "الزقازيق"
+        },
+        "subLabel": null
+      },
+      {
+        "value": "cairo",
+        "name": {
+          "en": "Cairo",
+          "ar": "القاهرة"
+        },
+        "subLabel": {
+          "en": "CMS Mall",
+          "ar": "سي إم إس مول"
+        }
+      }
+    ],
+    "footer": [
+      {
+        "key": "tanta",
+        "name": {
+          "en": "Tanta",
+          "ar": "طنطا"
+        },
+        "days": {
+          "en": "Sun, Mon, Wed",
+          "ar": "الأحد والاثنين والأربعاء"
+        }
+      },
+      {
+        "key": "zagazig",
+        "name": {
+          "en": "Zagazig",
+          "ar": "الزقازيق"
+        },
+        "days": {
+          "en": "Tuesday",
+          "ar": "الثلاثاء"
+        }
+      },
+      {
+        "key": "cairo",
+        "name": {
+          "en": "Cairo, CMS Mall",
+          "ar": "القاهرة، سي إم إس مول"
+        },
+        "days": {
+          "en": "Saturday",
+          "ar": "السبت"
+        }
+      }
+    ]
+  },
+  "contacts": {
+    "whatsapp": "20XXXXXXXXXX",
+    "phone": "+20XXXXXXXXXX"
+  },
+  "processSteps": [
+    {
+      "numberLabel": {
+        "en": "01",
+        "ar": "٠١"
+      },
+      "title": {
+        "en": "Consultation",
+        "ar": "الاستشارة"
+      },
+      "body": {
+        "en": "A private conversation with Dr. Hoda about your history, habits and goals. No pressure and no package to sell.",
+        "ar": "حوار خاص مع د. هدى عن تاريخك الصحي وعاداتك وهدفك. من غير ضغط ومن غير باكدج مفروضة."
+      },
+      "bullets": [
+        {
+          "en": "In person, at your chosen clinic",
+          "ar": "حضوريًا في العيادة اللي تختارها"
+        },
+        {
+          "en": "Bring any recent tests you have",
+          "ar": "هات معاك أي تحاليل حديثة"
+        }
+      ],
+      "image": "pics/website3.png",
+      "objectPosition": "50% 15%"
+    },
+    {
+      "numberLabel": {
+        "en": "02",
+        "ar": "٠٢"
+      },
+      "title": {
+        "en": "Medical assessment",
+        "ar": "التقييم الطبي"
+      },
+      "body": {
+        "en": "Your health, age and any medical conditions are reviewed carefully, so the plan is safe for you before it is effective.",
+        "ar": "بتتم مراجعة حالتك الصحية وسنك وأي أمراض بعناية، علشان الخطة تكون آمنة قبل ما تكون فعالة."
+      },
+      "bullets": [
+        {
+          "en": "Medical history review",
+          "ar": "مراجعة التاريخ الطبي"
+        },
+        {
+          "en": "Conditions such as heart disease considered",
+          "ar": "مراعاة حالات زي أمراض القلب"
+        }
+      ],
+      "image": "pics/website2.png",
+      "objectPosition": "50% 12%"
+    },
+    {
+      "numberLabel": {
+        "en": "03",
+        "ar": "٠٣"
+      },
+      "title": {
+        "en": "Your Elite technique",
+        "ar": "تقنيتك من إيليت"
+      },
+      "body": {
+        "en": "Dr. Hoda chooses the technique for your case, from Elite Shot to Elite TIDE, and explains exactly what to expect.",
+        "ar": "د. هدى بتختار التقنية المناسبة لحالتك، من إيليت شوت لإيليت تايد، وبتشرحلك بالظبط هتتوقع إيه."
+      },
+      "bullets": [
+        {
+          "en": "Shot, Plus, Less, Fit or TIDE",
+          "ar": "شوت، بلس، لِس، فيت، أو تايد"
+        },
+        {
+          "en": "A clear explanation before you begin",
+          "ar": "شرح واضح قبل ما تبدأ"
+        }
+      ],
+      "image": "pics/website1.png",
+      "objectPosition": "50% 15%"
+    },
+    {
+      "numberLabel": {
+        "en": "04",
+        "ar": "٠٤"
+      },
+      "title": {
+        "en": "Follow-up",
+        "ar": "المتابعة"
+      },
+      "body": {
+        "en": "Regular check-ins to see how your appetite and weight respond, and to adjust the plan when needed.",
+        "ar": "متابعة منتظمة لنشوف شهيتك ووزنك بيستجيبوا إزاي، ونعدّل الخطة لو احتاجنا."
+      },
+      "bullets": [
+        {
+          "en": "Progress reviewed with Dr. Hoda",
+          "ar": "مراجعة التقدم مع د. هدى"
+        },
+        {
+          "en": "Plan adjusted to your response",
+          "ar": "تعديل الخطة حسب استجابتك"
+        }
+      ],
+      "image": "pics/website3.png",
+      "objectPosition": "50% 15%"
+    },
+    {
+      "numberLabel": {
+        "en": "05",
+        "ar": "٠٥"
+      },
+      "title": {
+        "en": "Keeping the result",
+        "ar": "الحفاظ على النتيجة"
+      },
+      "body": {
+        "en": "Guidance to keep your results, built around normal life rather than restriction.",
+        "ar": "توجيهات تساعدك تحافظ على نتيجتك، مبنية على حياتك الطبيعية مش على الحرمان."
+      },
+      "bullets": [
+        {
+          "en": "Habits that fit your routine",
+          "ar": "عادات تناسب يومك"
+        },
+        {
+          "en": "Support when you need it",
+          "ar": "دعم وقت ما تحتاجه"
+        }
+      ],
+      "image": "pics/website2.png",
+      "objectPosition": "50% 12%"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": {
+        "en": "“For the first time I am losing weight without feeling deprived. Food is not on my mind all day anymore.”",
+        "ar": "«أول مرة أخس وأنا مش حاسة إني محرومة. الأكل بقى مش شاغلني زي الأول.»"
+      },
+      "displayName": {
+        "en": "Mona, Tanta",
+        "ar": "منى، طنطا"
+      },
+      "technique": "Elite Shot"
+    },
+    {
+      "quote": {
+        "en": "“I was worried because of my blood pressure, but Dr. Hoda followed me step by step and I felt safe.”",
+        "ar": "«كنت خايفة علشان الضغط، بس د. هدى تابعتني خطوة بخطوة وكنت مطمنة.»"
+      },
+      "displayName": {
+        "en": "Souad, Zagazig",
+        "ar": "أ. سعاد، الزقازيق"
+      },
+      "technique": "Elite Less"
+    },
+    {
+      "quote": {
+        "en": "“I lost weight and my shape changed at the same time. The follow-up was excellent.”",
+        "ar": "«خسيت وجسمي اتحدد في نفس الوقت، والمتابعة كانت ممتازة.»"
+      },
+      "displayName": {
+        "en": "Yasmine, Cairo",
+        "ar": "ياسمين، القاهرة"
+      },
+      "technique": "Elite Fit"
+    }
+  ],
+  "categories": [
+    {
+      "key": "appetite",
+      "name": {
+        "en": "Appetite",
+        "ar": "الشهية"
+      }
+    },
+    {
+      "key": "techniques",
+      "name": {
+        "en": "Elite techniques",
+        "ar": "تقنيات إيليت"
+      }
+    },
+    {
+      "key": "life",
+      "name": {
+        "en": "Everyday life",
+        "ar": "الحياة اليومية"
+      }
+    }
+  ],
+  "articles": [
+    {
+      "category": "appetite",
+      "featured": true,
+      "title": {
+        "en": "Why diets fail at the same point, every time",
+        "ar": "ليه الرجيم بيفشل في نفس النقطة كل مرة؟"
+      },
+      "excerptPair": {
+        "en": "Most diets do not fail because of willpower. They fail when appetite wins. Dr. Hoda explains what happens, and what changes when you start there instead.",
+        "ar": "أغلب أنواع الرجيم مش بتفشل بسبب قوة الإرادة، بتفشل لما الشهية تكسب. د. هدى بتشرح إيه اللي بيحصل، وإيه اللي بيتغير لما نبدأ من الشهية."
+      },
+      "readingMinutes": 6,
+      "meta": {
+        "en": "Appetite · 6 min read",
+        "ar": "الشهية · ٦ دقائق قراءة"
+      },
+      "cover": "pics/website3.png"
+    },
+    {
+      "category": "appetite",
+      "featured": false,
+      "title": {
+        "en": "Hunger and appetite are not the same thing",
+        "ar": "الجوع والشهية مش نفس الحاجة"
+      },
+      "excerptPair": null,
+      "readingMinutes": 4,
+      "meta": {
+        "en": "Appetite · 4 min read",
+        "ar": "الشهية · ٤ دقائق قراءة"
+      },
+      "cover": null
+    },
+    {
+      "category": "techniques",
+      "featured": false,
+      "title": {
+        "en": "Elite Shot, explained in plain words",
+        "ar": "إيليت شوت ببساطة ومن غير مصطلحات"
+      },
+      "excerptPair": null,
+      "readingMinutes": 5,
+      "meta": {
+        "en": "Elite techniques · 5 min read",
+        "ar": "تقنيات إيليت · ٥ دقائق قراءة"
+      },
+      "cover": null
+    },
+    {
+      "category": "techniques",
+      "featured": false,
+      "title": {
+        "en": "Losing weight after 50: what changes",
+        "ar": "خسارة الوزن بعد الخمسين: إيه اللي بيتغير؟"
+      },
+      "excerptPair": null,
+      "readingMinutes": 7,
+      "meta": {
+        "en": "Elite techniques · 7 min read",
+        "ar": "تقنيات إيليت · ٧ دقائق قراءة"
+      },
+      "cover": null
+    },
+    {
+      "category": "life",
+      "featured": false,
+      "title": {
+        "en": "Eating out without guilt",
+        "ar": "الأكل برا من غير إحساس بالذنب"
+      },
+      "excerptPair": null,
+      "readingMinutes": 3,
+      "meta": {
+        "en": "Everyday life · 3 min read",
+        "ar": "الحياة اليومية · ٣ دقائق قراءة"
+      },
+      "cover": null
+    }
+  ],
+  "faqs": [
+    {
+      "question": {
+        "en": "Do I need to follow a diet?",
+        "ar": "هل لازم أمشي على رجيم؟"
+      },
+      "answer": {
+        "en": "No strict diet plan. Elite techniques work on appetite, so eating less becomes natural. Dr. Hoda gives simple, livable guidance instead of rules.",
+        "ar": "لا يوجد جدول رجيم صارم. تقنيات إيليت تعمل على الشهية، فيقل الأكل بشكل طبيعي. ود. هدى بتديك توجيهات بسيطة تقدر تعيش بيها، مش قواعد."
+      }
+    },
+    {
+      "question": {
+        "en": "Is any of it surgical?",
+        "ar": "هل فيه أي جراحة؟"
+      },
+      "answer": {
+        "en": "No. Every technique in the Elite family is non-surgical.",
+        "ar": "لا. كل تقنيات عائلة إيليت غير جراحية."
+      }
+    },
+    {
+      "question": {
+        "en": "How do I know which technique fits me?",
+        "ar": "إزاي أعرف التقنية المناسبة ليا؟"
+      },
+      "answer": {
+        "en": "That is decided in your consultation, based on your health, age, history and goals.",
+        "ar": "ده بيتحدد في الاستشارة، حسب حالتك الصحية وسنك وتاريخك الطبي وهدفك."
+      }
+    },
+    {
+      "question": {
+        "en": "I am older, or have a heart condition. Can I start?",
+        "ar": "سني كبير أو عندي مشكلة في القلب، أقدر أبدأ؟"
+      },
+      "answer": {
+        "en": "Elite Less was designed for exactly this. Your medical history is reviewed carefully before anything begins.",
+        "ar": "إيليت لِس اتصممت مخصوص لده. بيتم مراجعة تاريخك الطبي بعناية قبل أي خطوة."
+      }
+    },
+    {
+      "question": {
+        "en": "What exactly is Elite Shot?",
+        "ar": "يعني إيه إيليت شوت؟"
+      },
+      "answer": {
+        "en": "Elite Shot is Dr. Hoda's signature technique. It works by controlling appetite, so you lose weight without a strict diet, without the gym and without surgery.",
+        "ar": "إيليت شوت هي التقنية الأساسية من د. هدى. بتشتغل على التحكم في الشهية، فتخس من غير دايت قاسي ومن غير جيم ومن غير جراحة."
+      }
+    },
+    {
+      "question": {
+        "en": "How much weight will I lose per month?",
+        "ar": "هخس كام كيلو في الشهر؟"
+      },
+      "answer": {
+        "en": "It differs from person to person, depending on weight, age, health and follow-up. Dr. Hoda explains realistic expectations in your first visit.",
+        "ar": "ده بيختلف من شخص لآخر حسب الوزن والسن والحالة الصحية والالتزام بالمتابعة. د. هدى بتوضحلك التوقعات الواقعية في أول كشف."
+      }
+    },
+    {
+      "question": {
+        "en": "How do I book, and when is each clinic open?",
+        "ar": "أحجز إزاي، والعيادات بتشتغل إمتى؟"
+      },
+      "answer": {
+        "en": "Book online here or on WhatsApp. Cairo (CMS Mall) on Saturday, Tanta on Sunday, Monday and Wednesday, and Zagazig on Tuesday.",
+        "ar": "تقدر تحجز أونلاين من هنا أو على واتساب. القاهرة (سي إم إس مول) يوم السبت، طنطا الأحد والاثنين والأربعاء، والزقازيق يوم الثلاثاء."
+      }
+    }
+  ],
+  "booking": {
+    "asideCaption": {
+      "en": "A private consultation with Dr. Hoda Hatem.",
+      "ar": "استشارة خاصة مع د. هدى حاتم."
+    },
+    "dialogLabel": "Book an appointment",
+    "closeLabel": "Close",
+    "steps": {
+      "clinic": {
+        "en": "Which clinic suits you?",
+        "ar": "أي عيادة أقرب لك؟"
+      },
+      "technique": {
+        "en": "What would you like to discuss?",
+        "ar": "حابب تتكلم عن إيه؟"
+      },
+      "date": {
+        "en": "Choose a day and time.",
+        "ar": "اختر اليوم والميعاد."
+      },
+      "dateNote": {
+        "en": "Days follow each clinic's schedule. The clinic confirms your time by phone.",
+        "ar": "الأيام حسب مواعيد كل عيادة، والعيادة بتأكد معاك الميعاد بالتليفون."
+      },
+      "health": {
+        "en": "A little about your health.",
+        "ar": "شوية عن حالتك الصحية."
+      },
+      "contact": {
+        "en": "How can we reach you?",
+        "ar": "نتواصل معك إزاي؟"
+      }
+    },
+    "clinics": [
+      {
+        "value": "tanta",
+        "name": {
+          "en": "Tanta",
+          "ar": "طنطا"
+        },
+        "subLabel": null
+      },
+      {
+        "value": "zagazig",
+        "name": {
+          "en": "Zagazig",
+          "ar": "الزقازيق"
+        },
+        "subLabel": null
+      },
+      {
+        "value": "cairo",
+        "name": {
+          "en": "Cairo",
+          "ar": "القاهرة"
+        },
+        "subLabel": {
+          "en": "CMS Mall",
+          "ar": "سي إم إس مول"
+        }
+      }
+    ],
+    "techniques": [
+      {
+        "value": "shot",
+        "subtitle": {
+          "en": "The signature technique",
+          "ar": "التقنية الأساسية"
+        },
+        "label": null
+      },
+      {
+        "value": "plus",
+        "subtitle": {
+          "en": "Advanced",
+          "ar": "المستوى المتقدم"
+        },
+        "label": null
+      },
+      {
+        "value": "less",
+        "subtitle": {
+          "en": "For older patients and medical conditions",
+          "ar": "لكبار السن وبعض الحالات الطبية"
+        },
+        "label": null
+      },
+      {
+        "value": "fit",
+        "subtitle": {
+          "en": "Weight loss and body shaping",
+          "ar": "نزول وزن ونحت"
+        },
+        "label": null
+      },
+      {
+        "value": "tide",
+        "subtitle": {
+          "en": "Peptide-based",
+          "ar": "قائمة على الببتيدات"
+        },
+        "label": null
+      },
+      {
+        "value": "advise",
+        "subtitle": null,
+        "label": {
+          "en": "I would like Dr. Hoda to advise",
+          "ar": "أفضّل إن د. هدى تحدد"
+        }
+      }
+    ],
+    "health": {
+      "ageLabel": {
+        "en": "Age",
+        "ar": "السن"
+      },
+      "conditionsPrompt": {
+        "en": "Do you have any of these? Choose all that apply.",
+        "ar": "عندك أي حاجة من دول؟ اختار كل اللي ينطبق."
+      },
+      "conditions": [
+        {
+          "key": "heart",
+          "label": {
+            "en": "Heart disease",
+            "ar": "أمراض القلب"
+          }
+        },
+        {
+          "key": "bp",
+          "label": {
+            "en": "Blood pressure",
+            "ar": "الضغط"
+          }
+        },
+        {
+          "key": "diabetes",
+          "label": {
+            "en": "Diabetes",
+            "ar": "السكر"
+          }
+        },
+        {
+          "key": "thyroid",
+          "label": {
+            "en": "Thyroid",
+            "ar": "الغدة"
+          }
+        },
+        {
+          "key": "preg",
+          "label": {
+            "en": "Pregnant or breastfeeding",
+            "ar": "حمل أو رضاعة"
+          }
+        },
+        {
+          "key": "other",
+          "label": {
+            "en": "Something else",
+            "ar": "حاجة تانية"
+          }
+        },
+        {
+          "key": "none",
+          "label": {
+            "en": "None",
+            "ar": "مفيش"
+          }
+        }
+      ],
+      "lessHint": {
+        "en": "With a chronic condition, Elite Less may suit you better. Dr. Hoda will confirm.",
+        "ar": "مع وجود مرض مزمن، إيليت لِس ممكن تكون أنسب ليك. ود. هدى هتأكد ده."
+      },
+      "switchToLess": {
+        "en": "Switch to Elite Less",
+        "ar": "غيّر لإيليت لِس"
+      },
+      "pregnancyHint": {
+        "en": "Please mention pregnancy or breastfeeding at the visit. Dr. Hoda will advise what is safe.",
+        "ar": "من فضلك اذكر الحمل أو الرضاعة في الكشف، ود. هدى هتحدد الآمن ليك."
+      },
+      "consent": {
+        "en": "I agree that my health information is seen only by Dr. Hoda's medical team.",
+        "ar": "موافق إن بياناتي الصحية يشوفها الفريق الطبي لـ د. هدى فقط."
+      }
+    },
+    "contact": {
+      "nameLabel": {
+        "en": "Full name",
+        "ar": "الاسم بالكامل"
+      },
+      "phoneLabel": {
+        "en": "Mobile (WhatsApp)",
+        "ar": "رقم الموبايل (واتساب)"
+      },
+      "phonePlaceholder": "01x xxxx xxxx",
+      "confirm": {
+        "en": "Confirm request",
+        "ar": "تأكيد الطلب"
+      }
+    },
+    "success": {
+      "title": {
+        "en": "Request received.",
+        "ar": "تم استلام طلبك."
+      },
+      "text": {
+        "en": "Thank you. The clinic will call you to confirm your appointment.",
+        "ar": "شكرًا لك. هيتم التواصل معك من العيادة لتأكيد الموعد."
+      },
+      "refLabel": {
+        "en": "Request reference",
+        "ar": "رقم الطلب"
+      },
+      "addToCalendar": {
+        "en": "Add to calendar",
+        "ar": "أضف للتقويم"
+      },
+      "confirmWhatsapp": {
+        "en": "Confirm on WhatsApp",
+        "ar": "أكّد على واتساب"
+      },
+      "directions": {
+        "en": "Directions",
+        "ar": "الاتجاهات"
+      }
+    },
+    "back": {
+      "en": "Back",
+      "ar": "رجوع"
+    },
+    "next": {
+      "en": "Continue",
+      "ar": "التالي"
+    }
+  },
+  "uiStrings": {
+    "booking.error.clinic": {
+      "en": "Please choose a clinic.",
+      "ar": "من فضلك اختر العيادة."
+    },
+    "booking.error.technique": {
+      "en": "Please choose a technique, or let Dr. Hoda advise.",
+      "ar": "اختر تقنية، أو اترك القرار لـ د. هدى."
+    },
+    "booking.error.date": {
+      "en": "Please choose a day.",
+      "ar": "من فضلك اختر اليوم."
+    },
+    "booking.error.name": {
+      "en": "Please write your full name.",
+      "ar": "من فضلك اكتب اسمك بالكامل."
+    },
+    "booking.error.phone": {
+      "en": "Enter an Egyptian mobile number, e.g. 010 1234 5678.",
+      "ar": "اكتب رقم موبايل مصري صحيح، مثل ٠١٠ ١٢٣٤ ٥٦٧٨."
+    },
+    "booking.daysEmpty": {
+      "en": "Choose a clinic first to see its days.",
+      "ar": "اختر العيادة الأول علشان تظهر أيامها."
+    },
+    "booking.summary.clinic": {
+      "en": "Clinic",
+      "ar": "العيادة"
+    },
+    "booking.summary.technique": {
+      "en": "Technique",
+      "ar": "التقنية"
+    },
+    "booking.summary.when": {
+      "en": "When",
+      "ar": "الموعد"
+    },
+    "quiz.result": {
+      "en": "Your first suggestion",
+      "ar": "الاقتراح المبدئي ليك"
+    },
+    "quiz.previous": {
+      "en": "Previous question",
+      "ar": "السؤال السابق"
+    },
+    "quiz.retake": {
+      "en": "Take it again",
+      "ar": "أعد الاختبار"
+    },
+    "quiz.note": {
+      "en": "A first suggestion, not a diagnosis. Dr. Hoda confirms the right technique in your consultation.",
+      "ar": "اقتراح مبدئي وليس تشخيص. د. هدى بتأكد التقنية المناسبة في الكشف."
+    },
+    "newsletter.invalid": {
+      "en": "Please enter a valid email.",
+      "ar": "من فضلك اكتب إيميل صحيح."
+    },
+    "newsletter.success": {
+      "en": "Thank you. You're on the list.",
+      "ar": "شكرًا لك، تم الاشتراك."
+    },
+    "booking.error.age": {
+      "en": "Please enter your age (16 to 90).",
+      "ar": "من فضلك اكتب سنك (من ١٦ لـ ٩٠)."
+    },
+    "booking.error.conds": {
+      "en": "Please choose any conditions you have, or None.",
+      "ar": "من فضلك اختار الحالات اللي عندك، أو مفيش."
+    },
+    "booking.error.consent": {
+      "en": "Please agree so the medical team can review your case.",
+      "ar": "من فضلك وافق علشان الفريق الطبي يقدر يراجع حالتك."
+    },
+    "quiz.counter": {
+      "en": "Question {n} of {total}",
+      "ar": "سؤال {n} من {total}"
+    },
+    "quiz.bookFor": {
+      "en": "Book for {name}",
+      "ar": "احجز لـ {name}"
+    },
+    "booking.whatsappMessage": {
+      "en": "Hello, I requested an appointment at the {clinic} clinic, {when}. Reference {ref}.",
+      "ar": "أهلًا، طلبت ميعاد في عيادة {clinic}، {when}. رقم الطلب {ref}."
+    },
+    "booking.calendarTitle": {
+      "en": "Appointment request: Dr. Hoda Hatem, {clinic}",
+      "ar": "طلب موعد: د. هدى حاتم، {clinic}"
+    },
+    "clinic.days": {
+      "en": "Days",
+      "ar": "الأيام"
+    },
+    "clinic.appointments": {
+      "en": "Appointments",
+      "ar": "المواعيد"
+    },
+    "clinic.choose": {
+      "en": "Choose this clinic",
+      "ar": "اختر هذه العيادة"
+    },
+    "clinic.directions": {
+      "en": "Directions",
+      "ar": "الاتجاهات"
+    },
+    "compare.yes": {
+      "en": "Yes",
+      "ar": "نعم"
+    },
+    "compare.no": {
+      "en": "No",
+      "ar": "لا"
+    },
+    "compare.intensity": {
+      "en": "{n} of 3",
+      "ar": "{n} من ٣"
+    },
+    "lang.switch": {
+      "en": "عربي",
+      "ar": "EN"
+    }
+  }
+}
