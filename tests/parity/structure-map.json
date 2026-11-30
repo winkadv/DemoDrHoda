@@ -1,0 +1,31 @@
+{
+  "$comment": "Approved structural deviations from reference/atelier.html (plan 11.3 step 5). Each entry needs a reason.",
+  "referenceOnly": [
+    {
+      "key": ".c1-times#1",
+      "reason": "Decision 7 (v0.3): booking is a request for a date only; the time grid is removed."
+    }
+  ],
+  "appOnly": [
+    {
+      "key": "body > div[0]",
+      "reason": "Next.js hidden container (framework)."
+    },
+    {
+      "key": "body > next-route-announcer[0]",
+      "reason": "Next.js route announcer for screen readers (framework)."
+    },
+    {
+      "key": ".sr-only#2",
+      "reason": "Footer phone-lead honeypot input (v0.6, plan 10.2): visually hidden, aria-hidden, skipped by keyboard."
+    },
+    {
+      "key": ".sr-only#3",
+      "reason": "Booking honeypot field (plan 10.2, Phase 4): visually hidden, aria-hidden, filled only by bots."
+    },
+    {
+      "key": ".sr-only#3 > input[0]",
+      "reason": "Booking honeypot input (see above)."
+    }
+  ]
+}

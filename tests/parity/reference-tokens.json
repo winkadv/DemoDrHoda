@@ -1,0 +1,89 @@
+{
+  "source": "reference/atelier.html",
+  "vars": {
+    "--teal": "#005A54",
+    "--sand": "#EAD8C5",
+    "--teal-deep": "#00423D",
+    "--teal-ink": "#012E2A",
+    "--teal-70": "rgba(0, 90, 84, .7)",
+    "--teal-50": "rgba(0, 90, 84, .5)",
+    "--teal-15": "rgba(0, 90, 84, .15)",
+    "--teal-08": "rgba(0, 90, 84, .08)",
+    "--sand-soft": "#F2E7DB",
+    "--sand-mist": "#F8F2EC",
+    "--sand-deep": "#DCC5AD",
+    "--sand-60": "rgba(234, 216, 197, .6)",
+    "--sand-20": "rgba(234, 216, 197, .2)",
+    "--font": "\"Norsal\", \"Readex Pro\", system-ui, sans-serif",
+    "--ease": "cubic-bezier(.16, 1, .3, 1)",
+    "--dock-h": "56px"
+  },
+  "literalColors": [
+    "#1EBE5D",
+    "#25D366",
+    "#A0322A",
+    "#F3C2B3",
+    "#fff",
+    "#fff8f0",
+    "#ffffff",
+    "rgba(1, 46, 42, .2)",
+    "rgba(1, 46, 42, .55)",
+    "rgba(234, 216, 197, .03)",
+    "rgba(234, 216, 197, .07)",
+    "rgba(234, 216, 197, .55)",
+    "rgba(234, 216, 197, .92)",
+    "rgba(234,216,197,.88)",
+    "rgba(37, 211, 102, .35)"
+  ],
+  "breakpointsMaxWidth": [
+    1180,
+    1100,
+    960,
+    860,
+    760,
+    560,
+    520,
+    480
+  ],
+  "zIndex": [
+    0,
+    1,
+    2,
+    100,
+    120,
+    250,
+    300
+  ],
+  "durationsMs": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    800,
+    900,
+    1200
+  ],
+  "fontFaces": [
+    {
+      "family": "Norsal",
+      "weight": "100 900",
+      "display": "swap"
+    }
+  ],
+  "radii": [
+    "50%"
+  ],
+  "shadows": [
+    "0 10px 26px rgba(37, 211, 102, .35), 0 2px 6px rgba(1, 46, 42, .2)",
+    "0 1px 0 var(--teal)"
+  ],
+  "wrapMaxWidth": "1440px",
+  "maxWidthsPx": [
+    "1100px",
+    "1440px",
+    "300px",
+    "460px",
+    "520px"
+  ]
+}

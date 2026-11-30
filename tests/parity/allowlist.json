@@ -1,0 +1,38 @@
+{
+  "$comment": "Documented computed-style exceptions (plan 11.3). key: element key or *, prop: CSS property, (box), or *.",
+  "entries": [
+    {
+      "key": "*",
+      "prop": "interactivity",
+      "reason": "T14: the closed booking overlay carries the inert attribute (no visual effect; keeps it out of keyboard focus)."
+    },
+    {
+      "keyPrefix": ".c1-news#1",
+      "props": [
+        "(box)",
+        "width",
+        "inline-size",
+        "perspective-origin",
+        "transform-origin"
+      ],
+      "reason": "v0.6 decision 3: the newsletter block's words changed (phone field). Text widths and the field width that follows the button text may differ; heights may not (a different line count still fails through the page height and every box below)."
+    },
+    {
+      "keyPrefix": ".c1-news__row#1",
+      "props": [
+        "(box)",
+        "width",
+        "inline-size",
+        "perspective-origin",
+        "transform-origin"
+      ],
+      "reason": "v0.6 decision 3: the newsletter block's words changed (phone field). Text widths and the field width that follows the button text may differ; heights may not (a different line count still fails through the page height and every box below)."
+    }
+  ],
+  "pixelMasks": [
+    {
+      "selector": ".c1-news",
+      "reason": "v0.6 decision 3: the footer newsletter block asks for a phone number; its words (title, text, placeholder, button, consent note) differ from the reference by decision. Layout and styles are still compared."
+    }
+  ]
+}
