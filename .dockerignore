@@ -1,0 +1,18 @@
+.git
+.next
+node_modules
+_legacy
+reference
+tests
+.tmp
+docs
+.env*
+!.env.example
+*.md
+Dr. Hoda Hatem homepage
+index_directions_backup.html
+magnific_KjFvHuvkqp.png
+hoda logo.png
+pics
+assets
+fonts

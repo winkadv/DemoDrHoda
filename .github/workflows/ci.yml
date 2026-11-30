@@ -1,0 +1,110 @@
+# CI (plan 8.3, 11.1): typecheck, lint, unit, integration, production build, Docker image with a
+# Trivy scan (Phase 7), and the Phase 8 performance checks (budget, Lighthouse, k6).
+# There is no deploy step: production deploys are manual and owner-approved (plan 15.4).
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: drhoda
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+    env:
+      SITE_URL: http://localhost:3100
+      TEST_DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5433/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run test:integration
+      - run: node scripts/check-migrations.mjs drizzle
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t drhoda:ci .
+      # Phase 7 image scan (moved to CI: building the image crashes the local Docker engine).
+      # Fails on HIGH or CRITICAL vulnerabilities that have a fix available.
+      - name: Trivy image scan
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.66.0
+          image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --no-progress drhoda:ci
+
+  # Phase 8 (plan 4.7, 12): network budget, Lighthouse mobile lab gate and a read-only load test
+  # against the production server with seeded content. Images go through a local stand-in for
+  # Cloudflare Image Transformations (scripts/perf/image-mock.mjs), as they will in production.
+  # continue-on-error until the owner decides the JS budget (Section 17): the framework alone is
+  # 132 KB of the 140 KB budget, so this job reports but does not block yet.
+  perf:
+    runs-on: ubuntu-latest
+    needs: check
+    continue-on-error: true
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: drhoda
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+      s3:
+        image: adobe/s3mock:4.9.1
+        env:
+          COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: media-public,media-private,backups
+        ports: ["9090:9090"]
+    env:
+      SITE_URL: http://localhost:3100
+      DATABASE_URL: postgres://app_user:app_user_ci@localhost:5433/drhoda
+      MIGRATOR_DATABASE_URL: postgres://postgres:postgres@localhost:5433/drhoda
+      S3_ENDPOINT: http://localhost:9090
+      MEDIA_URL: http://localhost:9091
+      IMAGE_TRANSFORMS: cloudflare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Database (migrations, app role, seed)
+        run: |
+          node scripts/migrate.mjs drizzle
+          psql "$MIGRATOR_DATABASE_URL" -c "CREATE ROLE app_user LOGIN PASSWORD 'app_user_ci' IN ROLE app_rw"
+          DATABASE_URL="$MIGRATOR_DATABASE_URL" npx tsx scripts/seed/index.ts
+      - run: npm run build
+      - name: Start the image stand-in and the production server
+        run: |
+          node scripts/perf/image-mock.mjs &
+          npm run start &
+          for i in $(seq 1 60); do curl -sf http://localhost:3100/api/ready && break; sleep 2; done
+          node scripts/warmup.mjs http://localhost:3100
+      - run: node scripts/perf/budget.mjs
+      - run: node scripts/perf/vitals.mjs --runs 3
+      - name: Load test (k6, read-only)
+        run: docker run --rm -i --network host -e BASE=http://localhost:3100 grafana/k6:1.3.0 run - < scripts/perf/load.k6.js
