@@ -1,0 +1,134 @@
+/*
+ * Public site stylesheet (plan 6.3).
+ * - No Tailwind preflight and no default theme: only the tokens in tailwind.config.ts exist.
+ * - The base layer below is the reference's global CSS ported verbatim (plan 6.3.3).
+ */
+@layer base, components, utilities;
+
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../";
+/* The admin (v0.8) has its own stylesheet; its classes must not reach the public CSS. */
+@source not "../app/(admin)";
+@source not "../components/admin";
+@source not "../i18n";
+/* The reference has its own .sr-only rule (base layer); never generate Tailwind's utility. */
+@source not inline("sr-only");
+@config "../../tailwind.config.ts";
+
+/* Tailwind 4 wraps hover in @media (hover: hover); the reference does not (plan 6.3.4). */
+@custom-variant hover (&:hover);
+/* The reference writes html[dir="rtl"] ... ; Tailwind's rtl: uses :where() (zero specificity),
+   which changes which rule wins when RTL and hover overlap. Mirror the reference's selector. */
+@custom-variant rtl (html[dir="rtl"] &);
+@custom-variant ltr (html[dir="ltr"] &);
+
+/* Only Tailwind's spacing multiplier (no other default theme), so numeric utilities such as
+   inset-0 or p-4 compute to exact pixel values. */
+@theme { --spacing: 0.25rem; }
+
+/* Vendor font CSS goes in the base layer: the reference loads it before its own styles. */
+@import "./vendor/readex-pro.css" layer(base);
+@import "./vendor/phosphor-light.css" layer(base);
+
+@layer base {
+  /* Norsal variable font (weights 100 to 900, Arabic + Latin) */
+  /* Norsal split by script (Phase 8): the browser loads only the subsets a page uses. The ranges are
+     printed by scripts/fonts/convert-norsal.py and checked by tests/unit/fonts.test.ts. */
+  @font-face { font-family: "Norsal"; src: url("/fonts/NorsalGX-latin.woff2") format("woff2-variations"), url("/fonts/NorsalGX-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+000D, U+0020-007E, U+00A0-00A3, U+00A5-00A9, U+00AB, U+00AE-00B1, U+00B4, U+00B6-00B8, U+00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Norsal"; src: url("/fonts/NorsalGX-arabic.woff2") format("woff2-variations"), url("/fonts/NorsalGX-arabic.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+060C, U+0615, U+061B, U+061F, U+0621-063A, U+0640-0656, U+0658, U+0660-0671, U+0679, U+067E, U+0686, U+0688, U+0691, U+0698, U+06A1, U+06A4, U+06A9, U+06AF, U+06BA, U+06BE, U+06C1-06C3, U+06CC, U+06D2-06D3, U+06D5, U+06F0-06F9, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBFD, U+FBFF, U+FC64-FC65, U+FC6A-FC6B, U+FC70-FC71, U+FC76-FC77, U+FC8A-FC8B, U+FC91-FC92, U+FDF2, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC; }
+  @font-face { font-family: "Norsal"; src: url("/fonts/NorsalGX-ext.woff2") format("woff2-variations"), url("/fonts/NorsalGX-ext.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0100-0130, U+0132-0137, U+0139-0151, U+0154-0161, U+0164-017E, U+01FA-01FF, U+0218-021B, U+0237, U+02C7, U+02D8-02D9, U+02DB, U+02DD, U+0326, U+1E80-1E85, U+1EF2-1EF3, U+2248, U+2260, U+2264-2265; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  /* Norsal's space glyph is narrow (0.16em). Set per element so the gap scales with every font size. */
+  :where(*) { word-spacing: .12em; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--teal-ink);
+    background: var(--sand-mist); -webkit-font-smoothing: antialiased;
+
+    text-rendering: optimizeLegibility; overflow-x: hidden;
+  }
+  /* Scrollbar: a slim teal pill on the sand track. Chromium and Safari use the ::-webkit-scrollbar parts;
+     Chromium ignores those once scrollbar-color is set, so the standard properties are for Firefox only. */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--sand); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 10px; border: 3px solid var(--sand); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--teal-deep); border-width: 2px; }
+  ::-webkit-scrollbar-corner { background: var(--sand); }
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-width: thin; scrollbar-color: var(--teal) var(--sand); }
+  }
+  img { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  /* Reference: background: none. Written as longhands because the CSS minifier rewrites the
+     shorthand to "0 0", which changes the computed background-position. */
+  button { cursor: pointer; background-image: none; background-color: transparent; border: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  /* Bilingual system: only the active language is rendered, the rule stays for parity. */
+  html[lang="en"] .ar, html[lang="ar"] .en { display: none !important; }
+  html[lang="ar"] body { font-size: 106%; }
+  html[lang="ar"] * { letter-spacing: 0 !important; font-style: normal !important; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Shared booking states */
+  [data-step] { display: none; }
+  [data-step].is-current { display: block; }
+  .is-loading { pointer-events: none; position: relative; color: transparent !important; }
+  .is-loading::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-color: var(--sand) var(--sand) transparent transparent; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .field-error { font-size: .82em; color: #A0322A; min-height: 1.2em; }
+  [data-success] { display: none; }
+  .is-done [data-success] { display: block; }
+  .is-done [data-hide-on-done] { display: none !important; }
+  summary::-webkit-details-marker { display: none; }
+
+  /* Hero entrance (plan 1.11 T4, Phase 8): the reference's GSAP load timeline as CSS keyframes, so
+     it starts at first paint instead of after hydration (the hero photo is the LCP element).
+     Durations and eases are the reference's (power3.out, expo.out); the start times come from the
+     Hero component as --c1-fade-at / --c1-mark-at because they depend on the number of lines.
+     Inside no-preference only: with reduced motion nothing animates, as before. */
+  @media (prefers-reduced-motion: no-preference) {
+    .c1-hero__photo img { animation: c1-hero-photo 1.6s cubic-bezier(.215, .61, .355, 1) backwards; transform-origin: 50% 100% !important; }
+    .c1-hero .ln > span { animation: c1-rise 1.1s cubic-bezier(.19, 1, .22, 1) backwards; animation-delay: calc(.2s + var(--i, 0) * .1s); }
+    .c1-hero .c1-eyebrow, .c1-hero [data-fade] { animation: c1-fade-up 1s cubic-bezier(.215, .61, .355, 1) backwards; animation-delay: calc(var(--c1-fade-at, .8s) + var(--i, 0) * .1s); }
+    .c1-hero__mark { animation: c1-mark-in 2s cubic-bezier(.215, .61, .355, 1) backwards; animation-delay: var(--c1-mark-at, .6s); }
+  }
+  @keyframes c1-hero-photo { from { opacity: 0; translate: 0 30px; scale: 1.04; } }
+  @keyframes c1-rise { from { translate: 0 110%; } }
+  @keyframes c1-fade-up { from { opacity: 0; translate: 0 16px; } }
+  @keyframes c1-mark-in { from { opacity: 0; scale: .9; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* Mobile menu (Header.tsx .c1-mm): a circle grows from the menu button, then the items rise in one by one
+   (--i). Closing reverses it; visibility flips only after the circle has closed, so the hidden menu
+   cannot be tabbed into. The button sits in the 76px nav at the inline end. */
+.c1-mm {
+  --mm-at: calc(100% - var(--pad) - 13px) 38px;
+  visibility: hidden;
+  clip-path: circle(0 at var(--mm-at));
+  transition: clip-path .55s cubic-bezier(.7, 0, .84, 0) .1s, visibility 0s .65s;
+}
+[dir="rtl"] .c1-mm { --mm-at: calc(var(--pad) + 13px) 38px; }
+.c1-mm.is-open {
+  visibility: visible;
+  clip-path: circle(150vmax at var(--mm-at));
+  transition: clip-path .8s var(--ease), visibility 0s;
+}
+.c1-mm > * { opacity: 0; translate: 0 18px; transition: opacity .25s, translate .25s; }
+.c1-mm.is-open > * {
+  opacity: 1; translate: 0 0;
+  transition: opacity .5s, translate .7s var(--ease);
+  transition-delay: calc(.18s + var(--i, 0) * .06s);
+}
+.c1-mm.is-open > .c1-mm__x { transition-delay: .3s; }
+
