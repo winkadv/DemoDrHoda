@@ -1,0 +1,17 @@
+# Local production check (plan 8.1): runs the real production image against a local database.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build app
+services:
+  app:
+    build: .
+    ports: ["3200:3000"]
+    environment:
+      SITE_URL: http://localhost:3200
+      MEDIA_URL: http://localhost:9090/media-public
+      DATABASE_URL: postgres://app_user:app_user_local@postgres:5432/drhoda
+      MIGRATOR_DATABASE_URL: postgres://postgres:postgres@postgres:5432/drhoda
+      # Local-only check values; production keys live only in Dokploy (plan 8.5).
+      PII_ENC_KEYS: ${PII_ENC_KEYS:?set PII_ENC_KEYS in .env}
+      PII_BIDX_KEY: ${PII_BIDX_KEY:?set PII_BIDX_KEY in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
