@@ -60,8 +60,8 @@ describe("purpose-built homepage content adapters", () => {
     expect(storedValues(corrected)).toEqual({ "oldItems.0.en": "New first point", "oldItems.1.en": "New second point" });
   });
 
-  it("groups clinic facts and care principles as named entries rather than exposing numbered fields", () => {
-    for (const [type, root] of [["creds", "items"], ["about", "principles"]]) {
+  it("groups clinic facts and navigation links as named entries rather than exposing numbered fields", () => {
+    for (const [type, root] of [["creds", "items"], ["footer", "explore"]]) {
       const fields = sectionEditorFields(leaves(reference.sections[type!]));
       const collection = sectionEditorLayout(type!, fields).find((block) => block.kind === "collection" && block.root === root);
       expect(collection?.kind).toBe("collection");
