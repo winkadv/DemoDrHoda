@@ -4,7 +4,7 @@ import { db } from "@/server/db/client";
 import { authorize } from "@/server/rbac/guard";
 import { can } from "@/server/rbac/principal";
 import { loadTechniques } from "@/server/queries";
-import { listTestimonialsAdmin } from "@/server/admin/content";
+import { listMediaAdmin, listTestimonialsAdmin } from "@/server/admin/content";
 import { testimonialArchiveAction, testimonialPublishAction, testimonialSaveAction } from "@/server/actions/admin/content";
 import { ActionForm } from "@/components/admin/forms/ActionForm";
 import { TestimonialFields } from "@/components/admin/forms/TestimonialFields";
@@ -18,7 +18,7 @@ export default async function TestimonialPage({ params }: { params: Promise<{ id
   if (!row) notFound();
   const t = adminT(p.adminLocale);
   const dict = adminDict(p.adminLocale);
-  const techniques = await loadTechniques(db(), p.adminLocale);
+  const [techniques, media] = await Promise.all([loadTechniques(db(), p.adminLocale), listMediaAdmin(db())]);
   const published = row.status === "published";
   return (
     <>
@@ -27,7 +27,7 @@ export default async function TestimonialPage({ params }: { params: Promise<{ id
         <section className={ui.card}>
           <fieldset disabled={!can(p, "testimonial.edit")}>
             <ActionForm action={testimonialSaveAction} dict={dict} errorPrefix="content.error." submit={t("app.save")} hidden={{ id: row.id }}>
-              <TestimonialFields locale={p.adminLocale} t={t} value={row} techniques={techniques} />
+              <TestimonialFields locale={p.adminLocale} t={t} value={row} techniques={techniques} media={media.filter((m) => !m.archivedAt).map((m) => ({ id: m.id, key: m.r2Key, alt: m.alt[p.adminLocale] }))} />
               <p className={ui.hint}>{t("content.revisionsKept")}</p>
             </ActionForm>
           </fieldset>
