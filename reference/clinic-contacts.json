@@ -1,0 +1,36 @@
+{
+  "phone": "01003196553",
+  "whatsapp": "01003196553",
+  "morePhones": ["01200451630", "01556500807"],
+  "socials": {
+    "Instagram": "https://www.instagram.com/dr_hodahatem",
+    "Facebook": "https://www.facebook.com/profile.php?id=100077299675122",
+    "TikTok": "https://www.tiktok.com/@drhoda.hatem"
+  },
+  "clinics": {
+    "tanta": {
+      "phone": "0403587585",
+      "mapQuery": "13 شارع الفاتح، طنطا",
+      "address": {
+        "ar": "١٣ شارع الفاتح، برج راضي، أعلى حلواني كريز، طنطا",
+        "en": "13 El-Fateh Street, Rady Tower, above Kreaz Dessert, Tanta"
+      }
+    },
+    "zagazig": {
+      "phone": "0552473911",
+      "mapQuery": "شارع طلبة عويضة، الزقازيق",
+      "address": {
+        "ar": "أول شارع طلبة عويضة الرئيسي، أمام شارع المصرية بلازا، بجوار لابوار وأمام توتا للآيس كريم، الزقازيق",
+        "en": "Start of Tolba Ewida main street, opposite El-Masreya Plaza Street, next to La Poire and facing Tota Ice Cream, Zagazig"
+      }
+    },
+    "cairo": {
+      "phone": null,
+      "mapQuery": "Cairo Medical Center CMC, New Cairo",
+      "address": {
+        "ar": "مول CMC، الدور الثالث، عيادة ٣٠٩، خلف المستشفى الجوي، أعلى بنك CIB، التجمع الخامس، القاهرة الجديدة",
+        "en": "CMC Mall, 3rd floor, Clinic 309, behind the Air Force Hospital, above CIB Bank, Fifth Settlement, New Cairo"
+      }
+    }
+  }
+}
