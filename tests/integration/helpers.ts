@@ -27,7 +27,15 @@ export async function createTestDb() {
   await migrate({ url: migratorUrl, dir: "drizzle", log: () => {} });
   const appUrl = asUser(migratorUrl, "app_user", "app_user_local");
   const pools: pg.Pool[] = [];
-  const pool = (url: string) => { const p = new pg.Pool({ connectionString: url, max: 4 }); pools.push(p); return p; };
+  const pool = (url: string) => { 
+    const p = new pg.Pool({ connectionString: url, max: 4 });
+    // drop() force-closes connections; an idle one that is still closing reports 57P01, which is expected.
+    const ignoreDrop = (e: Error & { code?: string }) => { if (e.code !== "57P01") throw e; };
+    p.on("error", ignoreDrop);
+    p.on("connect", (c) => c.on("error", ignoreDrop));
+    pools.push(p);
+    return p;
+  };
   return {
     name,
     migratorUrl,
