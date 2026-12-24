@@ -5,7 +5,7 @@ const labels: Record<string, [string, string]> = {
   body: ["Body", "النص"], text: ["Text", "النص"], sub: ["Supporting text", "النص التوضيحي"], lead: ["Introduction", "المقدمة"], intro: ["Introduction", "المقدمة"],
   label: ["Label", "التسمية"], name: ["Name", "الاسم"], note: ["Note", "ملاحظة"], caption: ["Caption", "وصف الصورة"],
   items: ["Item", "العنصر"], lines: ["Headline line", "سطر العنوان"], columns: ["Column", "العمود"], headers: ["Heading", "عنوان العمود"],
-  principles: ["Principle", "المبدأ"], quote: ["Quote", "الاقتباس"], cite: ["Attribution", "المصدر"],
+  quote: ["Quote", "الاقتباس"], cite: ["Attribution", "المصدر"],
   book: ["Booking button", "زر الحجز"], call: ["Call button", "زر الاتصال"], discover: ["Discover button", "زر اكتشف"], explore: ["Explore link", "رابط الاستكشاف"],
   allLink: ["View all link", "رابط عرض الكل"], allTab: ["All tab", "تبويب الكل"], quizLink: ["Quiz link", "رابط الاختبار"], readArticle: ["Read article", "قراءة المقال"],
   imageAlt: ["Image description", "وصف الصورة"], portraitAlt: ["Portrait description", "وصف الصورة الشخصية"], faceAlt: ["Photo description", "وصف الصورة"],
