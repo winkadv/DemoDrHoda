@@ -27,7 +27,7 @@ function finish(res: Saved, path: string, newPath?: (id: string) => string): For
 export async function testimonialSaveAction(_prev: FormState, f: FormData): Promise<FormState> {
   const id = str(f, "id") || null;
   const p = await authorize(id ? "testimonial.edit" : "testimonial.create");
-  const res = await saveTestimonial(db(), p, id, { quote: { ar: str(f, "quoteAr"), en: str(f, "quoteEn") }, name: { ar: str(f, "nameAr"), en: str(f, "nameEn") }, techniqueId: str(f, "techniqueId") || null, showOnHome: flag(f, "showOnHome"), sort: Number(str(f, "sort")) || 0, isSample: flag(f, "isSample") });
+  const res = await saveTestimonial(db(), p, id, { quote: { ar: str(f, "quoteAr"), en: str(f, "quoteEn") }, name: { ar: str(f, "nameAr"), en: str(f, "nameEn") }, techniqueId: str(f, "techniqueId") || null, showOnHome: flag(f, "showOnHome"), sort: Number(str(f, "sort")) || 0, isSample: flag(f, "isSample"), beforeMediaId: str(f, "beforeMediaId") || null, afterMediaId: str(f, "afterMediaId") || null, photoConsentDate: str(f, "photoConsentDate") });
   return finish(res, "/admin/testimonials", id ? undefined : (x) => `/admin/testimonials/${x}`);
 }
 
