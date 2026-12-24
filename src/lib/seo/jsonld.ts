@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n/locales";
 import { absoluteUrl } from "@/lib/site-url";
+import { COUNTRY } from "./entity";
 
 /**
  * JSON-LD graph builders (plan 4.2). Stable @ids from SITE_URL let engines join entities across
@@ -15,15 +16,100 @@ export const ids = {
   clinic: (s: string, key: string) => `${absoluteUrl(s, `/clinics/${key}`)}#clinic`,
 };
 
-export interface SiteGraphInput { siteUrl: string; locale: Locale; brand: string; personName: string; jobTitle: string; logo: string; image?: string; sameAs: string[]; telephone?: string | null }
+export interface SiteGraphInput {
+  siteUrl: string; locale: Locale; brand: string; personName: string; jobTitle: string; logo: string; image?: string; sameAs: string[]; telephone?: string | null;
+  /** Answer-first summary of the practice (home meta description). */
+  description?: string;
+  /** Short bio of the person. */
+  personDescription?: string;
+  /** The brand/person name in the other language, so engines join both spellings to one entity. */
+  alternateNames?: string[];
+  /** About page path of the person (ProfilePage). */
+  personPath?: string;
+  /** Person-level profiles (in addition to the practice's social links). */
+  personSameAs?: string[];
+  knowsAbout?: string[];
+  /** Cities with a clinic. */
+  areaServed?: string[];
+  /** Every public number, main one first (ContactPoint). */
+  phones?: string[];
+  /** Services in canonical order, for hasOfferCatalog. */
+  services?: { slug: string; name: string }[];
+  /** Verified credentials only (D-1); omitted while empty. */
+  credentials?: { type: string; title: string; issuer?: string | null; year?: number | null; url?: string | null }[];
+}
 
 /** Organization, Person and WebSite nodes present on every page. */
 export function siteGraph(i: SiteGraphInput): Node[] {
+  const alt = i.alternateNames?.filter((n) => n && n !== i.brand) ?? [];
+  const altName = alt.length ? { alternateName: alt } : {};
+  const areaServed = i.areaServed?.length ? { areaServed: i.areaServed.map((name) => ({ "@type": "City", name })) } : {};
+  const knowsAbout = i.knowsAbout?.length ? { knowsAbout: i.knowsAbout } : {};
+  const personSameAs = [...new Set([...(i.personSameAs ?? []), ...i.sameAs])];
   return [
-    { "@type": "MedicalBusiness", "@id": ids.org(i.siteUrl), name: i.brand, url: absoluteUrl(i.siteUrl, "/"), logo: i.logo, medicalSpecialty: "DietNutrition", founder: { "@id": ids.person(i.siteUrl) }, ...(i.telephone ? { telephone: i.telephone } : {}), ...(i.sameAs.length ? { sameAs: i.sameAs } : {}) },
-    // Credentials (hasCredential, alumniOf) are added only from verified data (deferred D-1).
-    { "@type": "Person", "@id": ids.person(i.siteUrl), name: i.personName, jobTitle: i.jobTitle, worksFor: { "@id": ids.org(i.siteUrl) }, ...(i.image ? { image: i.image } : {}) },
-    { "@type": "WebSite", "@id": ids.website(i.siteUrl), url: absoluteUrl(i.siteUrl, "/"), name: i.brand, inLanguage: ["ar", "en"], publisher: { "@id": ids.org(i.siteUrl) } },
+    {
+      "@type": "MedicalBusiness",
+      "@id": ids.org(i.siteUrl),
+      name: i.brand,
+      ...altName,
+      url: absoluteUrl(i.siteUrl, "/"),
+      logo: i.logo,
+      ...(i.image ? { image: i.image } : {}),
+      ...(i.description ? { description: i.description } : {}),
+      medicalSpecialty: ["DietNutrition", "PublicHealth"],
+      founder: { "@id": ids.person(i.siteUrl) },
+      employee: { "@id": ids.person(i.siteUrl) },
+      address: { "@type": "PostalAddress", addressCountry: COUNTRY },
+      ...areaServed,
+      ...knowsAbout,
+      availableLanguage: ["ar", "en"],
+      ...(i.services?.length
+        ? { hasOfferCatalog: { "@type": "OfferCatalog", name: "Elite", itemListElement: i.services.map((x) => ({ "@type": "Offer", itemOffered: { "@id": ids.service(i.siteUrl, x.slug), name: x.name } })) } }
+        : {}),
+      ...(i.telephone ? { telephone: i.telephone } : {}),
+      ...(i.phones?.length
+        ? { contactPoint: i.phones.map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "appointments", areaServed: COUNTRY, availableLanguage: ["ar", "en"] })) }
+        : {}),
+      ...(i.sameAs.length ? { sameAs: i.sameAs } : {}),
+    },
+    // Credentials (hasCredential) are added only from verified data (deferred D-1).
+    {
+      "@type": "Person",
+      "@id": ids.person(i.siteUrl),
+      name: i.personName,
+      ...altName,
+      ...(i.personPath ? { url: absoluteUrl(i.siteUrl, i.personPath) } : {}),
+      jobTitle: i.jobTitle,
+      ...(i.personDescription ? { description: i.personDescription } : {}),
+      worksFor: { "@id": ids.org(i.siteUrl) },
+      ...(i.image ? { image: i.image } : {}),
+      ...knowsAbout,
+      knowsLanguage: ["ar", "en"],
+      ...(personSameAs.length ? { sameAs: personSameAs } : {}),
+      ...(i.credentials?.length
+        ? {
+            hasCredential: i.credentials.map((c) => ({
+              "@type": "EducationalOccupationalCredential",
+              name: c.title,
+              credentialCategory: /diploma|دبلوم/i.test(c.title) ? "diploma" : c.type,
+              ...(c.issuer ? { recognizedBy: { "@type": "Organization", name: c.issuer } } : {}),
+              ...(c.year ? { dateCreated: String(c.year) } : {}),
+              ...(c.url ? { url: c.url } : {}),
+            })),
+          }
+        : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": ids.website(i.siteUrl),
+      url: absoluteUrl(i.siteUrl, "/"),
+      name: i.brand,
+      ...altName,
+      ...(i.description ? { description: i.description } : {}),
+      inLanguage: ["ar", "en"],
+      publisher: { "@id": ids.org(i.siteUrl) },
+      about: { "@id": ids.person(i.siteUrl) },
+    },
   ];
 }
 
@@ -61,7 +147,11 @@ export function service(s: ServiceInput): Node {
   };
 }
 
-export interface ClinicInput { siteUrl: string; slug: string; path: string; name: string; description: string; mapUrl: string | null; gbpUrl: string | null; telephone: string | null; hours: { weekday: number; opensAt: string; closesAt: string }[]; serviceSlugs: string[] }
+export interface ClinicInput {
+  siteUrl: string; slug: string; path: string; name: string; description: string; mapUrl: string | null; gbpUrl: string | null; telephone: string | null; hours: { weekday: number; opensAt: string; closesAt: string }[]; serviceSlugs: string[];
+  /** One NAP source per clinic (plan 5.3): city, governorate, optional street address and coordinates. */
+  locality?: string; region?: string; streetAddress?: string | null; lat?: string | number | null; lng?: string | number | null; image?: string;
+}
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export function clinic(c: ClinicInput): Node {
@@ -73,6 +163,16 @@ export function clinic(c: ClinicInput): Node {
     description: c.description,
     medicalSpecialty: "DietNutrition",
     parentOrganization: { "@id": ids.org(c.siteUrl) },
+    address: {
+      "@type": "PostalAddress",
+      ...(c.streetAddress ? { streetAddress: c.streetAddress } : {}),
+      ...(c.locality ? { addressLocality: c.locality } : {}),
+      ...(c.region ? { addressRegion: c.region } : {}),
+      addressCountry: COUNTRY,
+    },
+    ...(c.lat != null && c.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: Number(c.lat), longitude: Number(c.lng) } } : {}),
+    ...(c.locality ? { areaServed: { "@type": "City", name: c.locality } } : {}),
+    ...(c.image ? { image: c.image } : {}),
     ...(c.telephone ? { telephone: c.telephone } : {}),
     ...(c.mapUrl ? { hasMap: c.mapUrl } : {}),
     ...(c.gbpUrl ? { sameAs: [c.gbpUrl] } : {}),
