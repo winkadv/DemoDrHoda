@@ -40,7 +40,7 @@ export function sectionEditorLayout(type: string, fields: EditorField[]): Sectio
     case "creds":
       group("intro", ["label"]); collection("items", "facts", "k"); break;
     case "about":
-      group("intro", ["h2", "lead", "body"]); collection("principles", "principles", "title");
+      group("intro", ["h2", "lead", "body"]);
       group("signature", ["signName", "signTitle"], "signature", true); image("portrait", "portrait", ["portraitId", "portraitAlt"]); image("signatureImage", "brandImage", ["signImageId"]); break;
     case "philosophy": group("quote", ["quote", "cite"]); break;
     case "difference":
