@@ -26,6 +26,12 @@ export function readContacts(settings: Record<string, unknown>): Contacts {
   return r.success ? r.data : { phoneE164: null, whatsappE164: null };
 }
 
+/** Extra public numbers, listed after the main one. Malformed entries are dropped. */
+export function readMorePhones(settings: Record<string, unknown>): string[] {
+  const list = (settings.contacts as { morePhones?: unknown } | null | undefined)?.morePhones;
+  return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string" && E164.test(x)) : [];
+}
+
 /** All configured networks, in their stored order (names are needed even before a URL exists). */
 export function readSocials(settings: Record<string, unknown>): Social[] {
   const list = Array.isArray(settings.socials) ? settings.socials : [];
@@ -41,7 +47,7 @@ export function readSocials(settings: Record<string, unknown>): Social[] {
 /** Only the networks with a URL: what visitors and JSON-LD see. */
 export const liveSocials = (settings: Record<string, unknown>) => readSocials(settings).filter((s): s is Social & { url: string } => !!s.url);
 
-export { telLink, waLink } from "./links";
+export { displayPhone, telLink, waLink } from "./links";
 
 /* ------------------------------------------------------------------ editor input (Phase 6 screen) */
 
@@ -81,6 +87,13 @@ export const contactsInputSchema = z
   .object({
     phone: contactNumberInput,
     whatsapp: contactNumberInput,
+    /** One number per line (or comma separated). Left out: the stored list is kept. */
+    morePhones: z.string().max(400).transform((v, ctx) => v.split(/[\n,،]/).map((x) => x.trim()).filter(Boolean).flatMap((x) => {
+      const r = contactNumberInput.safeParse(x);
+      if (r.success) return r.data ? [r.data] : [];
+      ctx.addIssue({ code: "custom", message: r.error.issues[0]!.message });
+      return [];
+    })).optional(),
     socials: z.array(z.object({ name: z.string().trim().min(1).max(40), url: z.string().trim().max(500).transform((v, ctx) => {
       if (!v) return null;
       const r = httpsUrl.safeParse(v);
