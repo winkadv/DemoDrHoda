@@ -30,7 +30,7 @@ export async function listTestimonialsAdmin(db: Db) {
   return db.select({ t: s.testimonial, brand: s.technique.brandName }).from(s.testimonial).leftJoin(s.technique, eq(s.technique.id, s.testimonial.techniqueId)).orderBy(asc(s.testimonial.sort), desc(s.testimonial.createdAt));
 }
 
-export interface TestimonialInput { quote: L; name: L; techniqueId: string | null; showOnHome: boolean; sort: number; isSample: boolean }
+export interface TestimonialInput { quote: L; name: L; techniqueId: string | null; showOnHome: boolean; sort: number; isSample: boolean; beforeMediaId?: string | null; afterMediaId?: string | null; photoConsentDate?: string }
 
 export async function saveTestimonial(db: Db, p: Principal, id: string | null, input: TestimonialInput): Promise<Saved> {
   if (!can(p, id ? "testimonial.edit" : "testimonial.create")) return { ok: false, error: "notFound" };
@@ -38,6 +38,25 @@ export async function saveTestimonial(db: Db, p: Principal, id: string | null, i
   const displayName = { ar: clean(input.name.ar, 80), en: clean(input.name.en, 80) };
   if (!quote.ar || !quote.en || !displayName.ar || !displayName.en) return { ok: false, error: "required" };
   const values = { quote, displayName, techniqueId: input.techniqueId || null, showOnHome: !!input.showOnHome, sort: Number.isFinite(input.sort) ? input.sort : 0, isSample: !!input.isSample };
+  // Before/after photos: both or neither, public media only, and a signed photo consent for a real patient.
+  const photos = { beforeMediaId: input.beforeMediaId || null, afterMediaId: input.afterMediaId || null };
+  if (!photos.beforeMediaId !== !photos.afterMediaId) return { ok: false, error: "photosBoth" };
+  let photoConsentRecordId: string | null = null;
+  if (photos.beforeMediaId && photos.afterMediaId) {
+    for (const mediaId of [photos.beforeMediaId, photos.afterMediaId]) {
+      const [m] = await db.select({ id: s.media.id }).from(s.media).where(and(eq(s.media.id, mediaId), eq(s.media.bucket, "public"), isNull(s.media.archivedAt)));
+      if (!m) return { ok: false, error: "notFound" };
+    }
+    const [current] = id ? await db.select().from(s.testimonial).where(eq(s.testimonial.id, id)) : [];
+    const same = current?.beforeMediaId === photos.beforeMediaId && current?.afterMediaId === photos.afterMediaId;
+    photoConsentRecordId = same ? current?.photoConsentRecordId ?? null : null;
+    if (!input.isSample && !photoConsentRecordId) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(input.photoConsentDate ?? "")) return { ok: false, error: "photoConsentRequired" };
+      const [c] = await db.insert(s.consentRecord).values({ subjectLabel: displayName.en, scope: "photo", signedOn: input.photoConsentDate! }).returning({ id: s.consentRecord.id });
+      photoConsentRecordId = c!.id;
+    }
+  }
+  Object.assign(values, photos, { photoConsentRecordId });
   let rowId = id;
   if (id) {
     const done = await db.update(s.testimonial).set(values).where(eq(s.testimonial.id, id)).returning({ id: s.testimonial.id });
