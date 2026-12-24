@@ -22,7 +22,7 @@ const ROUTES = [
   { path: "/book", types: ["WebPage", "BreadcrumbList"] },
   { path: "/techniques/compare", types: ["WebPage", "BreadcrumbList"] },
   { path: "/techniques/which-elite-suits-me", types: ["WebPage", "BreadcrumbList"] },
-  ...["tanta", "zagazig", "cairo-cms-mall"].map((s) => ({ path: `/clinics/${s}`, types: ["MedicalClinic", "BreadcrumbList"] })),
+  ...["tanta", "zagazig", "cairo-cmc-mall"].map((s) => ({ path: `/clinics/${s}`, types: ["MedicalClinic", "BreadcrumbList"] })),
   { path: "/medical-disclaimer", types: ["WebPage", "BreadcrumbList"] },
 ];
 
