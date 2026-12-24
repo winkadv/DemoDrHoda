@@ -58,7 +58,7 @@ describe("booking reference, message and calendar", () => {
   });
 
   it("creates an all-day tentative ICS entry without a time or timezone", () => {
-    const ics = makeIcs({ ref: "HH-CA-AB123", date: "2026-10-17", summary: "Appointment request: Dr. Hoda Hatem, Cairo", location: "CMS Mall, Cairo", stamp: new Date("2026-10-14T08:00:00Z") });
+    const ics = makeIcs({ ref: "HH-CA-AB123", date: "2026-10-17", summary: "Appointment request: Dr. Hoda Hatem, Cairo", location: "CMC Mall, Cairo", stamp: new Date("2026-10-14T08:00:00Z") });
     expect(ics).toContain("DTSTART;VALUE=DATE:20261017\r\n");
     expect(ics).toContain("DTEND;VALUE=DATE:20261018\r\n");
     expect(ics).toContain("STATUS:TENTATIVE");
