@@ -24,7 +24,12 @@
     "parity:baseline": "node scripts/parity/shoot.mjs --target reference --out tests/parity/baselines/reference",
     "parity:self": "node scripts/parity/self-check.mjs",
     "test:parity-tools": "node --test scripts/parity/collect.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "content:launch": "node --env-file-if-exists=.env --import tsx scripts/seed/update-launch.ts",
+    "content:elite": "node --env-file-if-exists=.env --import tsx scripts/seed/update-elite.ts",
+    "content:contacts": "node --env-file-if-exists=.env --import tsx scripts/seed/update-contacts.ts",
+    "content:profile": "node --env-file-if-exists=.env --import tsx scripts/seed/update-profile.ts",
+    "content:seo": "node --env-file-if-exists=.env --import tsx scripts/seed/update-seo.ts"
   },
   "devDependencies": {
     "@phosphor-icons/web": "2.1.1",
