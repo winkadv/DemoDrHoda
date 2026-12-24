@@ -16,11 +16,13 @@ import * as s from "../../src/server/db/schema";
 import { uuidv7 } from "../../src/server/db/uuid";
 import { ALL_PERMISSIONS, DEFAULT_ROLES, PERMISSIONS, RBAC_CATALOG_VERSION } from "../../src/server/rbac/permissions";
 import { DEFAULT_WA_TEMPLATES } from "../../src/lib/whatsapp";
+import { privacy } from "./privacy-content";
 import type { Storage } from "../../src/server/media/storage";
 
 type L = { en: string; ar: string };
 type Db = NodePgDatabase<typeof s>;
-export interface SeedOptions { report?: boolean; log?: (line: string) => void; storage?: Storage | null; referenceDir?: string }
+/** `samples: false` leaves out the placeholder reviews and articles (production). */
+export interface SeedOptions { samples?: boolean; report?: boolean; log?: (line: string) => void; storage?: Storage | null; referenceDir?: string }
 export interface SeedResult { inserted: Record<string, number> }
 
 const content = JSON.parse(fs.readFileSync(path.resolve("scripts/seed/reference-content.json"), "utf8"));
@@ -29,7 +31,7 @@ export const slugify = (text: string) =>
   text.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 80);
 
 export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> {
-  const { report = false, log = console.log, storage = null } = opts;
+  const { samples = true, report = false, log = console.log, storage = null } = opts;
   const refDir = opts.referenceDir ?? path.resolve("reference");
   const inserted: Record<string, number> = {};
 
@@ -80,9 +82,9 @@ export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> 
     { file: "assets/logo-sand.png", alt: { en: "Dr. Hoda Hatem", ar: "د. هدى حاتم" } },
     { file: "assets/logo-mark.png", alt: { en: "", ar: "" } },
     { file: "assets/logo-mark-sand.png", alt: { en: "", ar: "" } },
-    { file: "pics/website1.png", alt: content.sections.hero.imageAlt },
-    { file: "pics/website2.png", alt: content.sections.about.portraitAlt },
-    { file: "pics/website3.png", alt: { en: "", ar: "" } },
+    { file: "pics/website1.jpg", alt: content.sections.hero.imageAlt },
+    { file: "pics/website2.jpg", alt: content.sections.about.portraitAlt },
+    { file: "pics/website3.jpg", alt: { en: "", ar: "" } },
     { file: "assets/dr-hoda.jpg", alt: { en: "Dr. Hoda Hatem", ar: "د. هدى حاتم" } },
     { file: "assets/hoda-elite-coat.jpg", alt: { en: "Dr. Hoda Hatem", ar: "د. هدى حاتم" } },
     { file: "assets/hoda-elite-seated.jpg", alt: { en: "Dr. Hoda Hatem", ar: "د. هدى حاتم" } },
@@ -116,7 +118,7 @@ export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> 
 
   /* ---------------- clinics */
   const clinicIds: Record<string, string> = {};
-  const clinicSlugs: Record<string, string> = { tanta: "tanta", zagazig: "zagazig", cairo: "cairo-cms-mall" };
+  const clinicSlugs: Record<string, string> = { tanta: "tanta", zagazig: "zagazig", cairo: "cairo-cmc-mall" };
   for (const [i, card] of (content.clinics.cards as { key: string; name: L; description: L; daysLabel: L; hoursLabel: L; mapHref: string }[]).entries()) {
     const sched = content.clinics.schedule[card.key];
     const booking = (content.clinics.booking as { value: string; subLabel: L | null }[]).find((b) => b.value === card.key);
@@ -230,7 +232,7 @@ export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> 
   }
 
   /* ---------------- testimonials (samples: published so the homepage matches the reference; flagged) */
-  for (const [sort, tm] of (content.testimonials as { quote: L; displayName: L; technique: string }[]).entries()) {
+  for (const [sort, tm] of (samples ? content.testimonials as { quote: L; displayName: L; technique: string }[] : []).entries()) {
     await ensure(s.testimonial, "testimonial", and(eq(s.testimonial.sort, sort), eq(s.testimonial.isSample, true))!, {
       sort, quote: tm.quote, displayName: tm.displayName, isSample: true, showOnHome: true, status: "published",
       techniqueId: techIds[order.find((k) => brand(k) === tm.technique)!],
@@ -245,7 +247,7 @@ export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> 
     catIds[c.key] = row.id;
     await children(row.created, s.articleCategoryTranslation, "article_category_translation", (["ar", "en"] as const).map((locale) => ({ categoryId: row.id, locale, slug: catSlug[c.key], name: c.name[locale] })));
   }
-  for (const a of content.articles as { category: string; featured: boolean; title: L; excerptPair: L | null; readingMinutes: number; cover: string | null }[]) {
+  for (const a of samples ? content.articles as { category: string; featured: boolean; title: L; excerptPair: L | null; readingMinutes: number; cover: string | null }[] : []) {
     const slug = slugify(a.title.en);
     const existing = await db.select({ id: s.articleTranslation.articleId }).from(s.articleTranslation).where(and(eq(s.articleTranslation.locale, "en"), eq(s.articleTranslation.slug, slug))).limit(1);
     if (existing[0]) continue;
@@ -278,8 +280,8 @@ export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> 
   const home = await ensure(s.page, "page", eq(s.page.key, "home"), { key: "home", status: "published" });
   // Reference <title> and meta description; the Arabic description is new copy (owner review).
   const homeMeta: Record<"ar" | "en", { title: string; description: string }> = {
-    en: { title: "Dr. Hoda Hatem", description: "Dr. Hoda Hatem, nutrition and weight-management specialist and creator of the non-surgical Elite techniques. Clinics in Tanta, Zagazig and Cairo (CMS Mall)." },
-    ar: { title: "د. هدى حاتم", description: "د. هدى حاتم، أخصائية تغذية وعلاج سمنة وصاحبة تقنيات إيليت غير الجراحية. عيادات في طنطا والزقازيق والقاهرة (سي إم إس مول)." },
+    en: { title: "Dr. Hoda Hatem", description: "Dr. Hoda Hatem, nutrition and weight-management specialist and creator of the non-surgical Elite techniques. Clinics in Tanta, Zagazig and Cairo (CMC Mall)." },
+    ar: { title: "د. هدى حاتم", description: "د. هدى حاتم، أخصائية تغذية وعلاج سمنة وصاحبة تقنيات إيليت غير الجراحية. عيادات في طنطا والزقازيق والقاهرة (سي إم سي مول)." },
   };
   await children(home.created, s.pageTranslation, "page_translation", (["ar", "en"] as const).map((locale) => ({ pageId: home.id, locale, slug: "", title: homeMeta[locale].title, metaTitle: homeMeta[locale].title, metaDescription: homeMeta[locale].description })));
 
@@ -294,13 +296,8 @@ export async function seed(db: Db, opts: SeedOptions = {}): Promise<SeedResult> 
     { key: "journal", slug: "journal", title: navLabel("#c1-journal"), description: join(content.sections.journal.h2, content.sections.footer.newsletter.text) },
     { key: "faq", slug: "faq", title: exploreLabel("#c1-faq"), description: join(content.sections.faq.h2, content.sections.index.note) },
     {
-      key: "privacy", slug: "privacy", title: content.sections.footer.privacy, noindex: true,
-      // Placeholder until the owner provides the policy (kept noindex). New copy, owner review.
-      description: { en: "Privacy policy of Dr. Hoda Hatem's clinics.", ar: "سياسة الخصوصية لعيادات د. هدى حاتم." },
-      body: {
-        en: ["This page will hold the privacy policy of Dr. Hoda Hatem's clinics. The final text is being prepared."],
-        ar: ["هتحتوي الصفحة دي على سياسة الخصوصية لعيادات د. هدى حاتم. النص النهائي قيد التجهيز."],
-      },
+      key: "privacy", slug: "privacy", title: content.sections.footer.privacy,
+      description: privacy.description, body: privacy.body,
     },
   ];
   // Phase 4 pages (v0.5 decision 4: About, Process, Results share the homepage content). Titles and
