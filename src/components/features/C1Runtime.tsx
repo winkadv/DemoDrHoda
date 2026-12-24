@@ -73,6 +73,36 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
       });
     }
 
+    /* ---------------- FAQ: animated open and close. Native <details> stays underneath, so it still
+       works without this script; a click mid-animation reverses from the current height. */
+    for (const d of $$<HTMLDetailsElement>("[data-faq]")) {
+      const summary = d.querySelector("summary"), answer = d.querySelector("p");
+      let running: Animation[] = [];
+      if (!summary || !answer || RM) continue;
+      on(summary, "click", (e) => {
+        e.preventDefault();
+        const from = d.offsetHeight, fade = d.open ? Number(getComputedStyle(answer).opacity) : 0;
+        const opening = !d.open || d.hasAttribute("data-closing");
+        running.forEach((a) => a.cancel());
+        d.open = true;
+        d.toggleAttribute("data-closing", !opening);
+        const border = d.offsetHeight - d.clientHeight;
+        const to = opening ? d.offsetHeight : summary.offsetHeight + border;
+        const timing: KeyframeAnimationOptions = { duration: opening ? 450 : 350, easing: "cubic-bezier(.22,1,.36,1)" };
+        d.style.overflow = "hidden";
+        const size = d.animate({ height: [`${from}px`, `${to}px`] }, timing);
+        const shown = Number(getComputedStyle(answer).opacity);
+        running = [size, answer.animate({ opacity: [fade, opening ? shown : 0], transform: opening ? ["translateY(-8px)", "none"] : ["none", "translateY(-8px)"] }, timing)];
+        size.onfinish = () => {
+          if (!opening) d.open = false;
+          d.removeAttribute("data-closing");
+          d.style.overflow = "";
+          running = [];
+        };
+      });
+      off.push(() => { running.forEach((a) => a.cancel()); d.removeAttribute("data-closing"); d.style.overflow = ""; });
+    }
+
     /* ---------------- journal filter (homepage list) */
     const grid = $(".c1-journal__grid");
     for (const b of $$("[data-filter]")) {
@@ -89,9 +119,63 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
     }
 
     /* ---------------- before / after */
-    const ba = $("[data-ba]") as HTMLElement | null;
-    const range = ba?.querySelector("input");
-    on(range ?? null, "input", () => ba!.style.setProperty("--pos", `${range!.value}%`));
+    for (const ba of $$("[data-ba]")) {
+      const range = ba.querySelector("input");
+      on(range, "input", () => ba.style.setProperty("--pos", `${range!.value}%`));
+    }
+
+    /* ---------------- results: move between patients, open one from its review, page the reviews */
+    const gallery = $("[data-gallery]") as HTMLElement | null;
+    const showReviews = (page: string) => {
+      for (const r of $$("[data-review-page]")) r.hidden = r.dataset.reviewPage !== page;
+      for (const b of $$("[data-review-go]")) b.setAttribute("aria-current", String(b.dataset.reviewGo === page));
+    };
+    const showResult = (id: string) => {
+      for (const s of $$("[data-ba]")) s.hidden = s.dataset.result !== id;
+      let name = "";
+      for (const b of gallery?.querySelectorAll<HTMLElement>("[data-result-go]") ?? []) {
+        const active = b.dataset.resultGo === id;
+        b.setAttribute("aria-current", String(active));
+        if (active) name = b.dataset.name ?? "";
+      }
+      for (const r of $$("[data-review]")) {
+        r.classList.toggle("is-active", r.dataset.review === id);
+        if (r.dataset.review === id && r.dataset.reviewPage) showReviews(r.dataset.reviewPage);
+      }
+      const label = $("[data-result-name]");
+      if (label) label.textContent = name;
+    };
+    for (const b of $$("[data-review-go]")) on(b, "click", () => showReviews(b.dataset.reviewGo!));
+    for (const b of $$("[data-result-go]")) {
+      on(b, "click", () => {
+        showResult(b.dataset.resultGo!);
+        // On phones the photos sit above the reviews: bring them into view.
+        const top = gallery?.getBoundingClientRect().top ?? 0;
+        if (!gallery?.contains(b) && (top < 0 || top > window.innerHeight * 0.6)) {
+          window.scrollTo({ top: window.scrollY + top - 100, behavior: RM ? "auto" : "smooth" });
+        }
+      });
+    }
+    for (const b of $$("[data-result-step]")) {
+      on(b, "click", () => {
+        const all = $$("[data-ba]");
+        const next = (all.findIndex((s) => !s.hidden) + Number(b.dataset.resultStep) + all.length) % all.length;
+        showResult(all[next]!.dataset.result!);
+      });
+    }
+
+    /* ---------------- process steps: the step on the reading line is highlighted. Observed live, so
+       it stays right when content above changes height (accordion, quiz, late images). */
+    const steps = $$(".c1-pstep"), figs = $$(".c1-process__fig img");
+    if (steps.length) {
+      const setStep = (i: number) => { steps.forEach((s, k) => s.classList.toggle("is-on", k === i)); figs.forEach((f, k) => f.classList.toggle("is-on", k === i)); };
+      setStep(0);
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) setStep(steps.indexOf(e.target as HTMLElement));
+      }, { rootMargin: "-55% 0px -45% 0px" });
+      steps.forEach((s) => io.observe(s));
+      off.push(() => io.disconnect());
+    }
 
     /* ---------------- "leave your number" (v0.6): the reference newsletter block, phone only */
     const news = $("[data-c1-news]") as HTMLFormElement | null;
@@ -123,11 +207,7 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
       ctx = gsap.context(() => {
         const has = (sel: string) => !!root.querySelector(sel);
         const nav = $(".c1-nav");
-        const steps = $$(".c1-pstep"), figs = $$(".c1-process__fig img");
-        const setStep = (i: number) => { steps.forEach((s, k) => s.classList.toggle("is-on", k === i)); figs.forEach((f, k) => f.classList.toggle("is-on", k === i)); };
         if (steps.length) {
-          setStep(0);
-          steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: (self) => { if (self.isActive) setStep(i); } }));
           gsap.to(".c1-process__bar span", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".c1-process__steps", start: "top 55%", end: "bottom 55%", scrub: true } });
         }
         if (nav) {
@@ -150,7 +230,6 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
           if (has(".c1-shot__figure img")) gsap.to(".c1-shot__figure img", { yPercent: -6, ease: "none", scrollTrigger: { trigger: ".c1-shot__figure", start: "top bottom", end: "bottom top", scrub: true } });
         }
         if (has(".c1-about__portrait img")) gsap.from(".c1-about__portrait img", { opacity: 0, y: 30, scale: 1.04, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: ".c1-about__portrait", start: "top 80%" } });
-        if (has(".c1-principles li")) gsap.from(".c1-principles li", { opacity: 0, y: 20, stagger: 0.1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: ".c1-principles", start: "top 85%" } });
         if (has(".c1-diff__grid")) {
           gsap.fromTo(".c1-diff__col--old .t", { "--strike": 0 }, { "--strike": 1, stagger: 0.15, duration: 0.8, ease: "power2.inOut", scrollTrigger: { trigger: ".c1-diff__grid", start: "top 70%" } });
           gsap.from(".c1-diff__col--new li", { opacity: 0, x: rtl ? -20 : 20, stagger: 0.12, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".c1-diff__grid", start: "top 65%" } });
@@ -160,7 +239,7 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
           gsap.from(el, { opacity: 0, y: 28, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%" } });
         }
         if (has(".c1-compare tbody tr")) gsap.from(".c1-compare tbody tr", { opacity: 0, y: 16, stagger: 0.07, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".c1-compare table", start: "top 80%" } });
-        if (has(".c1-ba")) gsap.from(".c1-ba", { opacity: 0, y: 30, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".c1-ba", start: "top 82%" } });
+        if (has(".c1-gallery")) gsap.from(".c1-gallery", { opacity: 0, y: 30, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".c1-gallery", start: "top 82%" } });
         if (has(".c1-sig")) gsap.from(".c1-sig > *", { opacity: 0, y: 24, stagger: 0.12, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".c1-sig", start: "top 80%" } });
         for (const group of $$("[data-stagger]")) {
           gsap.from(group.children, { opacity: 0, y: 34, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: group, start: "top 84%" } });
@@ -171,6 +250,17 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
       // One refresh once fonts and images are in (layout is stable: CLS 0). Each refresh measures
       // every trigger, a long task on slow phones, so it no longer also runs on the next frame.
       const refresh = () => { if (!cancelled) ScrollTrigger.refresh(); };
+      // Later height changes (accordion, quiz, late images) would leave every trigger measured at the
+      // old position, so measure again once the page height settles.
+      let height = root.offsetHeight, timer = 0;
+      const ro = new ResizeObserver(() => {
+        if (root.offsetHeight === height) return;
+        height = root.offsetHeight;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(refresh, 250);
+      });
+      ro.observe(root);
+      off.push(() => { ro.disconnect(); window.clearTimeout(timer); });
       const afterFonts = document.fonts?.ready ?? Promise.resolve();
       afterFonts.then(() => { if (document.readyState === "complete") refresh(); else on(window, "load", refresh); });
     });
