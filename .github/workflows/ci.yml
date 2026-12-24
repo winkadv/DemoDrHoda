@@ -96,7 +96,7 @@ jobs:
         run: |
           node scripts/migrate.mjs drizzle
           psql "$MIGRATOR_DATABASE_URL" -c "CREATE ROLE app_user LOGIN PASSWORD 'app_user_ci' IN ROLE app_rw"
-          DATABASE_URL="$MIGRATOR_DATABASE_URL" npx tsx scripts/seed/index.ts
+          DATABASE_URL="$MIGRATOR_DATABASE_URL" npx tsx scripts/seed/index.ts --samples
       - run: npm run build
       - name: Start the image stand-in and the production server
         run: |
