@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LANG_COOKIE, isLocale } from "@/lib/i18n/locales";
 import { negotiateLocale } from "@/lib/i18n/negotiate";
+import { CLOUDINARY_DELIVERY } from "@/lib/cloudinary";
 import { adminCsp, newNonce, publicCsp } from "@/lib/security/csp";
 
 /**
@@ -10,7 +11,7 @@ import { adminCsp, newNonce, publicCsp } from "@/lib/security/csp";
  * - Any other page path gets the visitor's language prefix, so unknown URLs end on the localized 404.
  * Every page response carries the Content-Security-Policy (src/lib/security/csp.ts).
  */
-const env = () => ({ siteUrl: process.env.SITE_URL ?? "http://localhost:3100", mediaUrl: process.env.MEDIA_URL, dev: process.env.NODE_ENV === "development" });
+const env = () => ({ siteUrl: process.env.SITE_URL ?? "http://localhost:3100", mediaUrl: process.env.CLOUDINARY_URL ? CLOUDINARY_DELIVERY : process.env.MEDIA_URL, dev: process.env.NODE_ENV === "development" });
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

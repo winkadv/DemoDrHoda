@@ -2,7 +2,7 @@ import { mediaOrigin } from "@/lib/site-url";
 
 /**
  * Content Security Policy (plan 10.2, Phase 7). Built at request time because the media host comes
- * from runtime settings (SITE_URL / MEDIA_URL).
+ * from runtime settings (CLOUDINARY_URL, or SITE_URL / MEDIA_URL).
  *
  * Public pages are cached (ISR and Cloudflare), so a per-request nonce is impossible there: their
  * scripts are limited to this origin plus inline scripts (Next.js streams page data inline), which
