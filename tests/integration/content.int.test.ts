@@ -19,6 +19,15 @@ describe("articles", () => {
     expect(new Set(items.map((a) => a.categoryKey))).toEqual(new Set(["appetite", "techniques", "life"]));
   });
 
+  it("production seed leaves out sample reviews and articles", async () => {
+    const fresh = await createTestDb();
+    try {
+      await seed(fresh.appDb(), { log: () => {}, samples: false });
+      expect((await q.loadArticles(fresh.appDb(), "ar")).total).toBe(0);
+      expect(await q.loadTestimonials(fresh.appDb(), { homeOnly: false })).toEqual([]);
+    } finally { await fresh.drop(); }
+  });
+
   it("samples are flagged and noindex (launch blocker, plan 15.2)", async () => {
     const { items } = await q.loadArticles(t.appDb(), "ar");
     expect(items.every((a) => a.isSample && a.noindex)).toBe(true);
@@ -81,11 +90,13 @@ describe("other read models", () => {
     expect(nav.filter((n) => n.location === "footer_techniques").map((n) => n.targetRef)).toEqual(["technique:shot", "technique:plus", "technique:less", "technique:fit", "technique:tide"]);
   });
 
-  it("inner pages exist in both languages; privacy is noindex until the real policy exists", async () => {
+  it("inner pages exist in both languages; privacy holds the real policy and is indexable", async () => {
     for (const key of ["home", "techniques", "clinics", "journal", "faq", "privacy"]) {
       for (const l of ["ar", "en"] as const) expect(await q.loadPage(t.appDb(), key, l), `${key} ${l}`).not.toBeNull();
     }
-    expect((await q.loadPage(t.appDb(), "privacy", "en"))!.noindex).toBe(true);
+    const privacy = (await q.loadPage(t.appDb(), "privacy", "en"))!;
+    expect(privacy.noindex).toBe(false);
+    expect((privacy.body as { paragraphs: string[] }).paragraphs.length).toBeGreaterThan(10);
     expect((await q.loadPage(t.appDb(), "home", "en"))!.metaDescription).toMatch(/Tanta, Zagazig and Cairo/);
   });
 
