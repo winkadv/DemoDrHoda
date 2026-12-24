@@ -9,7 +9,7 @@ import { RESULTS_PAGE_SIZE } from "@/lib/results";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Results } from "@/components/sections/Later";
-import { PageIntro, Pagination } from "@/components/templates/Inner";
+import { PageIntro, Pagination, Prose } from "@/components/templates/Inner";
 import { getSiteData } from "@/server/content/site";
 import { seoContext } from "@/server/content/page";
 import * as c from "@/server/content/cached";
@@ -17,7 +17,7 @@ import * as c from "@/server/content/cached";
 
 /**
  * /results and /results/page/[n] (plan v0.5, decision 4): the homepage Results section with every
- * published testimonial, from the same rows. Always indexable (v0.6 decision 4); the launch check
+ * published testimonial, from the same rows. Indexable once it has a review; the launch check
  * still fails while sample reviews are published (D-20).
  */
 async function resolve(locale: Locale, rawPage: string | undefined) {
@@ -40,7 +40,7 @@ export async function resultsMetadata(locale: Locale, rawPage?: string): Promise
   const site = await getSiteData(locale);
   const [{ siteUrl, brand }, page, r] = await Promise.all([seoContext(site), c.getPage("results", locale), resolve(locale, rawPage)]);
   const title = [page?.metaTitle ?? page?.title ?? "", r.page > 1 ? `${r.page}` : ""].filter(Boolean).join(" · ");
-  return buildMetadata({ siteUrl, locale, alternates: r.alternates, brand, title, description: page?.metaDescription ?? "" });
+  return buildMetadata({ siteUrl, locale, alternates: r.alternates, brand, title, description: page?.metaDescription ?? "", noindex: !r.items.length });
 }
 
 export async function ResultsList({ locale, rawPage }: { locale: Locale; rawPage?: string }) {
@@ -52,9 +52,9 @@ export async function ResultsList({ locale, rawPage }: { locale: Locale; rawPage
     <>
       <SiteShell site={site} onHome={false} alternates={r.alternates}>
         <PageIntro locale={locale} eyebrow={brand} title={page?.title ?? ""} />
-        <Results site={site} testimonials={r.items} allHref={null}>
+        {r.items.length > 0 ? <Results site={site} testimonials={r.items} allHref={null}>
           <Pagination locale={locale} page={r.page} pages={r.pages} href={(n) => routes.results(locale, n)} labels={{ previous: ui["pagination.previous"] ?? "", next: ui["pagination.next"] ?? "", label: ui["pagination.label"] ?? "" }} />
-        </Results>
+        </Results> : <Prose locale={locale} paragraphs={[locale === "ar" ? "سننشر هنا تجارب المرضى قريبًا، بعد موافقتهم." : "Patient experiences will be published here soon, with their consent."]} />}
       </SiteShell>
       <JsonLd nodes={[
         ...graph,
