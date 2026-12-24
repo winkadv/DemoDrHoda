@@ -64,7 +64,7 @@ Create these under **My Profile → API Tokens → Create Custom Token**, each r
 |---|---|---|
 | Setup token (`CF_SETUP_TOKEN`) | Zone → Zone Settings: Edit; Zone → Cache Rules: Edit; Zone → Zone WAF: Edit; Zone → Bot Management: Edit; Zone → DNS: Edit; Account → Workers R2 Storage: Edit | Only on your machine for `scripts/cloudflare/setup.mjs`. **Revoke after setup.** |
 | Purge token (`CF_PURGE_TOKEN`) | Zone → Cache Purge: Purge | App runtime (Dokploy env) |
-| R2 media key | R2 → Manage R2 API Tokens → Object Read & Write, buckets `media-public` and `media-private` only | App runtime |
+| R2 media key | R2 → Manage R2 API Tokens → Object Read & Write, buckets `media-public` and `media-private` only | App runtime, as `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` |
 | R2 backup key | Object Read & Write limited to bucket `backups` (the app never calls delete) | Backup job |
 
 ## 3. Cloudflare setup
