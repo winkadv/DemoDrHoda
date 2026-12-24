@@ -93,7 +93,8 @@ try {
   const columns = await db.query(`
     SELECT table_name, column_name FROM information_schema.columns
     WHERE table_schema = 'public' AND data_type = 'uuid'
-      AND column_name IN ('image_id', 'hero_media_id', 'cover_media_id', 'og_image_id')
+      AND (column_name IN ('image_id', 'hero_media_id', 'cover_media_id', 'og_image_id')
+        OR (table_name = 'process_step' AND column_name = 'media_id'))
   `);
   let changedReferences = 0;
   for (const { table_name: table, column_name: column } of columns.rows) {
