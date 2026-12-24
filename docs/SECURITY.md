@@ -8,7 +8,7 @@ How the website and dashboard protect patient data and the site itself. Plan ref
 |---|---|---|
 | Booking requests (name, phone, age, health conditions, staff notes) | `booking_request`, `booking_status_event`, `booking_note` | Encrypted in the application (AES-256-GCM) before it reaches the database; keys only in the server environment (`PII_ENC_KEYS`, `PII_BIDX_KEY`); phone search through a keyed hash; decrypted only for staff with the "see personal data" permission for that clinic |
 | Phone leads | `phone_lead`, `phone_lead_status_event`, `phone_lead_note` | Same encryption; separate permissions from bookings |
-| Patient photos | Private storage bucket (`media-private`) | Never public; served only through `/admin/media/private/<id>` to staff with `media.view_private`; consent date required to upload |
+| Patient photos | Cloudinary, delivery type `authenticated` (local: `media-private` bucket) | Never public; served only through `/admin/media/private/<id>` to staff with `media.view_private`; consent date required to upload |
 | Staff passwords | `user.password_hash` | Argon2id (19 MiB, 2 passes); temporary passwords shown once, never stored in clear |
 | Sessions | `admin_session` | Only the SHA-256 of a random token is stored; 24 hours without activity or 7 days at most; revoked on sign-out, password reset, deactivation and permission changes |
 
