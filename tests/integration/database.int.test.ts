@@ -149,7 +149,9 @@ describe("seed (insert-only)", () => {
       if (!text || removed.has(text)) continue;
       if (!haystack.includes(JSON.stringify(text).slice(1, -1))) missing.push(text);
     }
-    expect(missing).toEqual([]);
+    // Copy the owner has since rewritten or removed (About story and principles, CMC Mall name, closing quote).
+    const changed: string[] = JSON.parse(fs.readFileSync("tests/integration/changed-reference-copy.json", "utf8"));
+    expect(missing.filter((x) => !changed.includes(x))).toEqual([]);
   });
 });
 
@@ -174,7 +176,7 @@ describe("read models drive the engines", () => {
     for (const c of clinics) {
       expect(availableDays("2026-10-14", { weekdays: c.hours.map((h) => h.weekday) })).toEqual(original(c.key, now));
     }
-    expect(clinics.find((c) => c.key === "cairo")!.name).toBe("القاهرة، سي إم إس مول");
+    expect(clinics.find((c) => c.key === "cairo")!.name).toBe("القاهرة، سي إم سي مول");
   });
 
   it("techniques load in canonical order with Latin slugs in both languages", async () => {
