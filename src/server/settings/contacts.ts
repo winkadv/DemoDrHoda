@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import * as s from "@/server/db/schema";
 import type { Db } from "@/server/queries";
 import { contactsInputSchema, type ContactsInput } from "@/lib/content/settings";
@@ -19,10 +19,13 @@ export async function saveContacts(db: Db, input: ContactsInput): Promise<SaveCo
     return { ok: false, errors: Object.fromEntries(parsed.error.issues.map((i) => [i.path.join("."), i.message])) };
   }
   const contacts = { phoneE164: parsed.data.phone, whatsappE164: parsed.data.whatsapp };
+  const more = parsed.data.morePhones;
   const socials = parsed.data.socials;
   await db.transaction(async (tx) => {
-    for (const [key, value] of [["contacts", contacts], ["socials", socials]] as const) {
-      const updated = await tx.update(s.setting).set({ value }).where(eq(s.setting.key, key)).returning({ key: s.setting.key });
+    for (const [key, value] of [["contacts", more ? { ...contacts, morePhones: more } : contacts], ["socials", socials]] as const) {
+      // Contacts are merged so a caller that does not send morePhones keeps the stored list.
+      const next = key === "contacts" ? sql`${s.setting.value} || ${JSON.stringify(value)}::jsonb` : value;
+      const updated = await tx.update(s.setting).set({ value: next }).where(eq(s.setting.key, key)).returning({ key: s.setting.key });
       if (!updated.length) await tx.insert(s.setting).values({ key, value });
     }
   });
