@@ -102,40 +102,8 @@
       },
       "body": {
         "en": "She built them after seeing the same story repeat in her clinic: people who had tried every diet and still felt they were failing. Her answer was to stop fighting hunger and start treating appetite, under medical supervision, one case at a time.",
-        "ar": "بنت تقنياتها بعد ما شافت نفس القصة بتتكرر في عيادتها: ناس جربت كل أنواع الرجيم وبرضه حاسة إنها فاشلة. فكان الحل إنها توقف الحرب مع الجوع وتبدأ تعالج الشهية نفسها، تحت إشراف طبي، وكل حالة لوحدها."
+        "ar": "ابتكرت د. هدى تقنيات إيليت بعدما تكررت أمامها القصة نفسها في العيادة: أشخاص جرّبوا أنظمة غذائية كثيرة، وظلوا يشعرون بأن المشكلة فيهم. فكان الحل أن تتوقف الحرب مع الجوع، وأن يبدأ العلاج من الشهية نفسها، تحت إشراف طبي، وبخطة خاصة لكل حالة."
       },
-      "principles": [
-        {
-          "title": {
-            "en": "Appetite before restriction",
-            "ar": "الشهية قبل الحرمان"
-          },
-          "text": {
-            "en": "Calm the urge to eat, and eating less follows.",
-            "ar": "لما الشهية تهدى، الأكل بيقل لوحده."
-          }
-        },
-        {
-          "title": {
-            "en": "Medicine before marketing",
-            "ar": "الطب قبل التسويق"
-          },
-          "text": {
-            "en": "Every technique starts with a consultation, never a package.",
-            "ar": "كل تقنية بتبدأ باستشارة، مش بباكدج جاهزة."
-          }
-        },
-        {
-          "title": {
-            "en": "A case, not a program",
-            "ar": "حالة، مش برنامج"
-          },
-          "text": {
-            "en": "Your age, health and history shape the plan.",
-            "ar": "سنك وصحتك وتاريخك الطبي هما اللي بيحددوا الخطة."
-          }
-        }
-      ],
       "signName": {
         "en": "Dr. Hoda Hatem",
         "ar": "د. هدى حاتم"
@@ -382,7 +350,7 @@
     "closing": {
       "quote": {
         "en": "“Come as you are. We start with a conversation, not a diet.”",
-        "ar": "«تعالى زي ما انت. هنبدأ بحوار، مش برجيم.»"
+        "ar": "«أهلًا بك كما أَنْتَ. نبدأ بالاستماع إليك، ثم نضع معًا خطةً غذائية تناسبك.»"
       },
       "name": {
         "en": "Dr. Hoda Hatem",
@@ -1083,8 +1051,8 @@
         "ar": "الزقازيق"
       },
       "cairo": {
-        "en": "Cairo, CMS Mall",
-        "ar": "القاهرة، سي إم إس مول"
+        "en": "Cairo, CMC Mall",
+        "ar": "القاهرة، سي إم سي مول"
       }
     },
     "schedule": {
@@ -1094,7 +1062,7 @@
         ],
         "from": 12,
         "to": 19,
-        "q": "CMS Mall, Cairo"
+        "q": "CMC Mall, Cairo"
       },
       "tanta": {
         "dow": [
@@ -1163,8 +1131,8 @@
           "ar": "القاهرة"
         },
         "description": {
-          "en": "Inside CMS Mall, for patients across Greater Cairo.",
-          "ar": "داخل سي إم إس مول، لمرضى القاهرة الكبرى."
+          "en": "Inside CMC Mall, for patients across Greater Cairo.",
+          "ar": "داخل سي إم سي مول، لمرضى القاهرة الكبرى."
         },
         "daysLabel": {
           "en": "Saturday",
@@ -1174,7 +1142,7 @@
           "en": "From 12:00 PM",
           "ar": "من ١٢ الظهر"
         },
-        "mapHref": "https://www.google.com/maps/search/?api=1&query=CMS%20Mall%2C%20Cairo"
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=CMC%20Mall%2C%20Cairo"
       }
     ],
     "booking": [
@@ -1201,8 +1169,8 @@
           "ar": "القاهرة"
         },
         "subLabel": {
-          "en": "CMS Mall",
-          "ar": "سي إم إس مول"
+          "en": "CMC Mall",
+          "ar": "سي إم سي مول"
         }
       }
     ],
@@ -1232,8 +1200,8 @@
       {
         "key": "cairo",
         "name": {
-          "en": "Cairo, CMS Mall",
-          "ar": "القاهرة، سي إم إس مول"
+          "en": "Cairo, CMC Mall",
+          "ar": "القاهرة، سي إم سي مول"
         },
         "days": {
           "en": "Saturday",
@@ -1583,8 +1551,8 @@
         "ar": "أحجز إزاي، والعيادات بتشتغل إمتى؟"
       },
       "answer": {
-        "en": "Book online here or on WhatsApp. Cairo (CMS Mall) on Saturday, Tanta on Sunday, Monday and Wednesday, and Zagazig on Tuesday.",
-        "ar": "تقدر تحجز أونلاين من هنا أو على واتساب. القاهرة (سي إم إس مول) يوم السبت، طنطا الأحد والاثنين والأربعاء، والزقازيق يوم الثلاثاء."
+        "en": "Book online here or on WhatsApp. Cairo (CMC Mall) on Saturday, Tanta on Sunday, Monday and Wednesday, and Zagazig on Tuesday.",
+        "ar": "تقدر تحجز أونلاين من هنا أو على واتساب. القاهرة (سي إم سي مول) يوم السبت، طنطا الأحد والاثنين والأربعاء، والزقازيق يوم الثلاثاء."
       }
     }
   ],
@@ -1645,8 +1613,8 @@
           "ar": "القاهرة"
         },
         "subLabel": {
-          "en": "CMS Mall",
-          "ar": "سي إم إس مول"
+          "en": "CMC Mall",
+          "ar": "سي إم سي مول"
         }
       }
     ],
