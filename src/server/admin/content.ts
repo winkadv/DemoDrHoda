@@ -333,7 +333,7 @@ export async function uploadMedia(db: Db, p: Principal, file: { bytes: Uint8Arra
   let out: Buffer, meta: { width?: number; height?: number };
   try {
     const img = sharp(file.bytes, { limitInputPixels: 50_000_000 }).rotate();
-    out = kind[0] === "image/png" ? await img.png().toBuffer() : kind[0] === "image/webp" ? await img.webp({ quality: 88 }).toBuffer() : await img.jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+    out = kind[0] === "image/png" ? await img.png().toBuffer() : kind[0] === "image/webp" ? await img.webp({ quality: 90 }).toBuffer() : await img.jpeg({ quality: 90, mozjpeg: true }).toBuffer();
     meta = await sharp(out).metadata();
   } catch {
     return { ok: false, error: "badType" };

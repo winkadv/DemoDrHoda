@@ -34,11 +34,11 @@ describe("revalidation graph (plan 8.9)", () => {
 describe("image loader (plan 8.6)", () => {
   it("builds Cloudflare transformation URLs", () => {
     expect(cloudflareImageUrl("https://media.example.com", { src: "media/ab12.png", width: 828 }))
-      .toBe("https://media.example.com/cdn-cgi/image/width=828,quality=85,format=webp/media/ab12.png");
+      .toBe("https://media.example.com/cdn-cgi/image/width=828,quality=90,format=webp/media/ab12.png");
   });
   it("falls back to the built-in optimizer", () => {
     expect(nextOptimizerUrl("https://media.example.com", { src: "/media/ab12.png", width: 640 }))
-      .toBe("/_next/image?url=https%3A%2F%2Fmedia.example.com%2Fmedia%2Fab12.png&w=640&q=85");
+      .toBe("/_next/image?url=https%3A%2F%2Fmedia.example.com%2Fmedia%2Fab12.png&w=640&q=90");
   });
 });
 

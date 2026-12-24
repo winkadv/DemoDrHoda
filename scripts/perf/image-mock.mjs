@@ -30,7 +30,7 @@ createServer(async (req, res) => {
     let body = cache.get(id);
     if (!body) {
       const img = sharp(original).resize({ width: Number(opts.width) || undefined, withoutEnlargement: true });
-      const q = Number(opts.quality) || 85;
+      const q = Number(opts.quality) || 90;
       body = await (format === "png" ? img.png() : format === "avif" ? img.avif({ quality: Math.round(q * 0.6) }) : format === "webp" ? img.webp({ quality: q }) : img.jpeg({ quality: q, mozjpeg: true })).toBuffer();
       cache.set(id, body);
     }

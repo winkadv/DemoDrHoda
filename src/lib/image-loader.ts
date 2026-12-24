@@ -6,12 +6,12 @@
 export interface LoaderInput { src: string; width: number }
 
 /**
- * Owner requirement (v0.11): every image is delivered as WebP at quality 85. The quality is fixed
+ * Owner requirement (v0.11, raised from 85): every image is delivered as WebP at quality 90. The quality is fixed
  * here and never lowered to meet performance targets; performance work goes into delivery,
  * caching and avoiding unnecessary downloads instead. tests/unit/image-sizes.test.ts guards both.
  */
 export const IMAGE_FORMAT = "webp";
-export const IMAGE_QUALITY = 85;
+export const IMAGE_QUALITY = 90;
 
 export function cloudflareImageUrl(mediaOrigin: string, { src, width }: LoaderInput): string {
   const key = src.replace(/^\/+/, "");

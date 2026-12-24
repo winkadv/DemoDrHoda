@@ -47,9 +47,9 @@ describe("image sizes per slot", () => {
     });
   }
 
-  it("images are WebP at quality 85 (owner requirement, not to be lowered)", () => {
+  it("images are WebP at quality 90 (owner requirement, not to be lowered)", () => {
     expect(IMAGE_FORMAT).toBe("webp");
-    expect(IMAGE_QUALITY).toBe(85);
+    expect(IMAGE_QUALITY).toBe(90);
   });
 
   it("srcset widths never exceed the original and always include it", () => {
@@ -66,14 +66,14 @@ describe("image sizes per slot", () => {
       expect(mediaImg(m, "heroPhoto")).toEqual({ src: "https://media.example/media/abc.png" });
       process.env.IMAGE_TRANSFORMS = "cloudflare";
       const p = mediaImg(m, "heroPhoto");
-      expect(p.src).toBe("https://media.example/cdn-cgi/image/width=1080,quality=85,format=webp/media/abc.png");
-      expect(p.srcSet).toContain("https://media.example/cdn-cgi/image/width=1400,quality=85,format=webp/media/abc.png 1400w");
+      expect(p.src).toBe("https://media.example/cdn-cgi/image/width=1080,quality=90,format=webp/media/abc.png");
+      expect(p.srcSet).toContain("https://media.example/cdn-cgi/image/width=1400,quality=90,format=webp/media/abc.png 1400w");
       expect(p.sizes).toBe(IMAGE_SIZES.heroPhoto);
       expect(mediaImg(undefined, "heroPhoto")).toEqual({});
-      // Owner requirement (v0.11): every delivered variant is WebP at quality 85, never lower.
+      // Owner requirement (v0.11): every delivered variant is WebP at quality 90, never lower.
       for (const slot of Object.keys(IMAGE_SIZES) as ImageSlot[]) {
         const q = mediaImg(m, slot);
-        for (const url of [q.src, ...q.srcSet!.split(", ").map((e) => e.split(" ")[0]!)]) expect(url).toMatch(/\/cdn-cgi\/image\/width=\d+,quality=85,format=webp\//);
+        for (const url of [q.src, ...q.srcSet!.split(", ").map((e) => e.split(" ")[0]!)]) expect(url).toMatch(/\/cdn-cgi\/image\/width=\d+,quality=90,format=webp\//);
       }
     } finally {
       if (prev.t === undefined) delete process.env.IMAGE_TRANSFORMS; else process.env.IMAGE_TRANSFORMS = prev.t;

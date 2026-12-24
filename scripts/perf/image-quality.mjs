@@ -1,8 +1,8 @@
-// Phase 8 image quality check (owner requirement v0.11: WebP, quality 85, visual quality preserved).
+// Phase 8 image quality check (owner requirement v0.11: WebP, quality 90, visual quality preserved).
 // Captures every visible image as the browser renders it, in three runs of the same pages:
 //   original  - the full original file (IMAGE_TRANSFORMS off)
 //   lossless  - the production pipeline (srcset/sizes, resize) but encoded as PNG (image-mock --lossless)
-//   webp      - the production pipeline as delivered: WebP at quality 85
+//   webp      - the production pipeline as delivered: WebP at quality 90
 // then compares them per image: "webp vs lossless" is what the WebP encoding alone changes,
 // "webp vs original" is the whole visual change a visitor could see.
 // Usage:
