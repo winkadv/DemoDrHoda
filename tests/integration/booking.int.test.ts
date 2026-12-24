@@ -46,7 +46,10 @@ describe("createBookingRequest", () => {
     expect(row.techniqueKey).toBe("less");
     // No plaintext in any encrypted column; the phone is stored normalized (E.164).
     const encrypted = [row.nameEnc, row.phoneEnc, row.ageEnc, row.conditionsEnc].join(" ");
-    for (const plain of ["Mona", "Ahmed", "1201234567", "34", "diabetes"]) expect(encrypted).not.toContain(plain);
+    for (const plain of ["Mona", "Ahmed", "1201234567", "diabetes"]) expect(encrypted).not.toContain(plain);
+    // "34" can occur in random ciphertext by chance, so the age is checked by format and decryption.
+    expect(row.ageEnc).toMatch(/^v1:k1:/);
+    expect(decrypt(row.ageEnc, ring)).toBe("34");
     expect(decrypt(row.phoneEnc, ring)).toBe("+201201234567");
     expect(decrypt(row.nameEnc, ring)).toBe("Mona Ahmed");
     expect(JSON.parse(decrypt(row.conditionsEnc, ring))).toEqual(["diabetes"]);
