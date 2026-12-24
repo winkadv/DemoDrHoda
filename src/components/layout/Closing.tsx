@@ -4,7 +4,7 @@ import { mediaImg } from "@/lib/media-url";
 import { btn, flip, link, srOnly, wrap } from "@/components/c1/styles";
 import { makeT, pick, type Localized } from "@/components/c1/t";
 import { Icon, WaIcon } from "@/components/c1/icons";
-import { liveSocials, readContacts, telLink, waLink } from "@/lib/content/settings";
+import { displayPhone, liveSocials, readContacts, readMorePhones, telLink, waLink } from "@/lib/content/settings";
 import type { SiteData } from "@/server/content/site";
 
 type ClosingContent = { quote: Localized; name: Localized; title: Localized; book: Localized; whatsapp: Localized; faceAlt: Localized; faceImageId: string };
@@ -24,6 +24,7 @@ export function Closing({ site, onHome }: { site: SiteData; onHome: boolean }) {
   const contacts = readContacts(site.settings);
   const wa = waLink(contacts.whatsappE164);
   const tel = telLink(contacts.phoneE164);
+  const morePhones = readMorePhones(site.settings);
   const socials = liveSocials(site.settings);
   const ui = site.ui;
   const L = (x: string | undefined) => ({ ar: x ?? "", en: x ?? "" });
@@ -56,9 +57,10 @@ export function Closing({ site, onHome }: { site: SiteData; onHome: boolean }) {
             <div className="c1-foot__brand max-1100:[grid-column:1/-1] [&_img]:h-[52px] [&_img]:w-auto [&_p]:mt-[20px] [&_p]:leading-[1.7] [&_p]:opacity-[.65] [&_p]:max-w-[30ch]">
               <img {...mediaImg(logo, "footerLogo")} alt={f.logoAlt} />
               <p>{t(f.brandText)}</p>
-              {(wa || tel) && <div className="c1-foot__contact mt-[20px] flex flex-col gap-[8px] [&_a]:inline-flex [&_a]:items-center [&_a]:gap-[10px] [&_a]:opacity-[.85] [&_a:hover]:opacity-100">
+              {(wa || tel || morePhones.length > 0) && <div className="c1-foot__contact mt-[20px] flex flex-col gap-[8px] [&_a]:inline-flex [&_a]:items-center [&_a]:gap-[10px] [&_a]:opacity-[.85] [&_a:hover]:opacity-100">
                 {wa && <a data-wa href={wa} target="_blank" rel="noopener"><WaIcon />{t(f.whatsapp)}</a>}
-                {tel && <a data-tel href={tel}><Icon name="phone" />{t(f.call)}</a>}
+                {tel && <a data-tel href={tel}><Icon name="phone" />{t(f.call)} <span dir="ltr">{displayPhone(contacts.phoneE164!)}</span></a>}
+                {morePhones.map((n) => <a key={n} href={telLink(n)!}><Icon name="phone" /><span dir="ltr">{displayPhone(n)}</span></a>)}
               </div>}
             </div>
             <div><h4>{t(f.columns[0])}</h4><ul>
