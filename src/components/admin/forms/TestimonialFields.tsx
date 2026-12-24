@@ -2,10 +2,10 @@ import type { AdminTranslator } from "@/i18n/admin";
 import { Field, ui } from "../ui";
 import { LanguageFields } from "../LanguageFields";
 
-type Value = { quote: { ar: string; en: string }; displayName: { ar: string; en: string }; techniqueId: string | null; showOnHome: boolean; sort: number; isSample: boolean };
+type Value = { quote: { ar: string; en: string }; displayName: { ar: string; en: string }; techniqueId: string | null; showOnHome: boolean; sort: number; isSample: boolean; beforeMediaId: string | null; afterMediaId: string | null; photoConsentRecordId: string | null };
 
 /** Review fields, Arabic and English side by side (plan 9.1). */
-export function TestimonialFields({ t, locale = "ar", value, techniques }: { t: AdminTranslator; locale?: "ar" | "en"; value: Value | null; techniques: { id: string; brandName: string }[] }) {
+export function TestimonialFields({ t, locale = "ar", value, techniques, media }: { t: AdminTranslator; locale?: "ar" | "en"; value: Value | null; techniques: { id: string; brandName: string }[]; media: { id: string; key: string; alt: string }[] }) {
   return (
     <div className="space-y-4">
       <LanguageFields locale={locale} ar={<div className="space-y-3" dir="rtl">
@@ -31,6 +31,20 @@ export function TestimonialFields({ t, locale = "ar", value, techniques }: { t: 
         </div>
       </div>
       <p className={ui.hint}>{t("content.sampleHint")}</p>
+      <div className="grid gap-4 md:grid-cols-3">
+        {([["beforeMediaId", "testimonial.before"], ["afterMediaId", "testimonial.after"]] as const).map(([name, label]) => (
+          <Field key={name} label={t(label)}>
+            <select className={ui.input} name={name} defaultValue={value?.[name] ?? ""}>
+              <option value="">{t("app.none")}</option>
+              {media.map((m) => <option key={m.id} value={m.id}>{m.alt || m.key}</option>)}
+            </select>
+          </Field>
+        ))}
+        {value?.photoConsentRecordId
+          ? <p className={`${ui.badge} self-end justify-self-start`}>{t("testimonial.photoConsentOnFile")}</p>
+          : <Field label={t("testimonial.photoConsentDate")}><input className={ui.input} type="date" name="photoConsentDate" /></Field>}
+      </div>
+      <p className={ui.hint}>{t("testimonial.photosHint")}</p>
     </div>
   );
 }
