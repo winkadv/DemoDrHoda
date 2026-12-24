@@ -16,7 +16,10 @@ export async function quizProps(site: SiteData): Promise<QuizProps> {
     markImage: mediaImg(site.media[section.markImageId], "quizMark"),
     definition: quiz.definition,
     questions: quiz.questions,
-    outcomes: Object.fromEntries(Object.entries(quiz.outcomes).map(([id, o]) => [id, { ...o, name: site.techniques.find((t) => t.key === o.techniqueKey)?.name ?? "" }])),
+    outcomes: Object.fromEntries(Object.entries(quiz.outcomes).map(([id, o]) => {
+      const technique = site.techniques.find((t) => t.key === o.techniqueKey);
+      return [id, { ...o, name: technique?.name ?? "", tag: technique?.tag }];
+    })),
     ui: { counter: ui["quiz.counter"] ?? "", result: ui["quiz.result"] ?? "", previous: ui["quiz.previous"] ?? "", retake: ui["quiz.retake"] ?? "", note: ui["quiz.note"] ?? "", bookFor: ui["quiz.bookFor"] ?? "" },
   };
 }
