@@ -13,6 +13,7 @@ export const IMAGE_SIZES = {
   quizMark: "(max-width: 960px) 100vw, 880px",
   processFigure: "(max-width: 1440px) 38vw, 545px",
   journalFeature: "(max-width: 960px) 90vw, (max-width: 1440px) 47vw, 670px",
+  beforeAfter: "(max-width: 960px) 90vw, (max-width: 1440px) 40vw, 560px",
   navLogo: "104px",
   footerLogo: "128px",
   closingFace: "178px",
