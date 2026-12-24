@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { breadcrumbs, webPage } from "@/lib/seo/jsonld";
+import { breadcrumbs, ids, webPage } from "@/lib/seo/jsonld";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuizSection } from "@/components/features/quiz/QuizSection";
@@ -36,7 +36,10 @@ export default async function QuizPage({ params }: Props) {
       </SiteShell>
       <JsonLd nodes={[
         ...graph,
-        webPage(siteUrl, path, page?.title ?? "", locale),
+        webPage(siteUrl, path, page?.title ?? "", locale, "WebPage", {
+          ...(page?.metaDescription ? { description: page.metaDescription } : {}),
+          about: site.techniques.map((x) => ({ "@id": ids.service(siteUrl, x.slug) })),
+        }),
         breadcrumbs(siteUrl, [{ name: brand, path: routes.home(locale) }, { name: techniquesPage?.title ?? "", path: routes.techniques(locale) }, { name: page?.title ?? "", path }]),
       ]} />
     </>
