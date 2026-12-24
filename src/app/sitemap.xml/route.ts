@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const siteUrl = env().SITE_URL;
   const both = (f: (l: Locale) => string) => ({ ar: f("ar"), en: f("en") });
-  const entries: SitemapEntry[] = [both(routes.home), both(routes.techniques), both(routes.clinics), both((l) => routes.journal(l)), both(routes.faq)].map((alternates) => ({ alternates }));
+  const entries: SitemapEntry[] = [both(routes.home), both(routes.techniques), both(routes.clinics), both(routes.faq)].map((alternates) => ({ alternates }));
 
   // Pages backed by a page row: listed unless the row is noindex (privacy placeholder, v0.5).
   const pageRoutes: [string, (l: Locale) => string][] = [
@@ -27,9 +27,9 @@ export async function GET() {
     const alternates = { ...(ar && !ar.noindex ? { ar: route("ar") } : {}), ...(en && !en.noindex ? { en: route("en") } : {}) };
     if (Object.keys(alternates).length) entries.push({ alternates, lastmod: String((en ?? ar)!.contentUpdatedAt) });
   }
-  // Results: always listed (v0.6 decision 4), one entry per numbered page.
+  // Results: listed once there is a review, one entry per numbered page.
   const testimonials = await c.getTestimonials(false);
-  for (let n = 1; n <= pageCount(testimonials.length, RESULTS_PAGE_SIZE); n++) entries.push({ alternates: both((l) => routes.results(l, n)) });
+  if (testimonials.length) for (let n = 1; n <= pageCount(testimonials.length, RESULTS_PAGE_SIZE); n++) entries.push({ alternates: both((l) => routes.results(l, n)) });
   const [clinicsAr, clinicsEn] = await Promise.all([c.getClinics("ar"), c.getClinics("en")]);
   for (const cl of clinicsEn) {
     const ar = clinicsAr.find((x) => x.key === cl.key);
@@ -49,11 +49,15 @@ export async function GET() {
     entries.push({ alternates: Object.fromEntries(Object.entries(s).map(([l, slug]) => [l, routes.technique(l as Locale, slug!)])) });
   }
   const [catAr, catEn] = await Promise.all([c.getCategories("ar"), c.getCategories("en")]);
+  // The journal and its categories are listed only while they have articles.
+  const [artAr, artEn] = await Promise.all([c.getArticles("ar", "", 0, 0), c.getArticles("en", "", 0, 0)]);
+  const articles = [...artAr.items, ...artEn.items];
+  if (articles.length) entries.push({ alternates: both((l) => routes.journal(l)) });
   for (const cat of catEn) {
+    if (!articles.some((a) => a.categoryKey === cat.key)) continue;
     const ar = catAr.find((x) => x.key === cat.key);
     entries.push({ alternates: { en: routes.category("en", cat.slug), ...(ar ? { ar: routes.category("ar", ar.slug) } : {}) } });
   }
-  const [artAr, artEn] = await Promise.all([c.getArticles("ar", "", 0, 0), c.getArticles("en", "", 0, 0)]);
   const byArticle = new Map<string, { ar?: (typeof artAr.items)[number]; en?: (typeof artEn.items)[number] }>();
   for (const a of artAr.items) byArticle.set(a.articleId, { ...byArticle.get(a.articleId), ar: a });
   for (const a of artEn.items) byArticle.set(a.articleId, { ...byArticle.get(a.articleId), en: a });
