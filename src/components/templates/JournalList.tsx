@@ -8,7 +8,7 @@ import { offsetFor, pageCount, parsePageParam, PAGE_SIZE } from "@/lib/paginatio
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostRow, tabLinks } from "@/components/sections/Later";
-import { PageIntro, Pagination } from "@/components/templates/Inner";
+import { PageIntro, Pagination, Prose } from "@/components/templates/Inner";
 import { wrap } from "@/components/c1/styles";
 import { getSiteData } from "@/server/content/site";
 import { seoContext } from "@/server/content/page";
@@ -41,8 +41,8 @@ async function resolve(locale: Locale, categorySlug: string | undefined, rawPage
 export async function journalMetadata(locale: Locale, categorySlug?: string, rawPage?: string): Promise<Metadata> {
   const site = await getSiteData(locale);
   const [{ siteUrl, brand }, journalPage, r] = await Promise.all([seoContext(site), c.getPage("journal", locale), resolve(locale, categorySlug, rawPage)]);
-  const title = [r.category?.name ?? journalPage?.title ?? "", r.page > 1 ? `${r.page}` : ""].filter(Boolean).join(" · ");
-  return buildMetadata({ siteUrl, locale, alternates: r.alternates, brand, title, description: journalPage?.metaDescription ?? "" });
+  const title = [r.category?.name ?? journalPage?.metaTitle ?? journalPage?.title ?? "", r.page > 1 ? `${r.page}` : ""].filter(Boolean).join(" · ");
+  return buildMetadata({ siteUrl, locale, alternates: r.alternates, brand, title, description: journalPage?.metaDescription ?? "", noindex: !r.list.items.length });
 }
 
 export async function JournalList({ locale, categorySlug, rawPage }: { locale: Locale; categorySlug?: string; rawPage?: string }) {
@@ -59,7 +59,7 @@ export async function JournalList({ locale, categorySlug, rawPage }: { locale: L
     <>
       <SiteShell site={site} onHome={false} alternates={r.alternates}>
         <PageIntro locale={locale} eyebrow={brand} title={title} lead={journalPage?.metaDescription} />
-        <section className="c1-journal pb-section">
+        {!items.length ? <Prose locale={locale} paragraphs={[locale === "ar" ? "سننشر المقالات هنا قريبًا." : "Articles will be published here soon."]} /> : <section className="c1-journal pb-section">
           <div className={wrap}>
             <nav className={tabLinks} aria-label={title}>
               <a href={routes.journal(locale)} aria-current={current(!r.category)}><span className={locale}>{j.allTab[locale]}</span></a>
@@ -70,7 +70,7 @@ export async function JournalList({ locale, categorySlug, rawPage }: { locale: L
             </ul>
             <Pagination locale={locale} page={r.page} pages={r.pages} href={r.base} labels={{ previous: ui["pagination.previous"] ?? "", next: ui["pagination.next"] ?? "", label: ui["pagination.label"] ?? "" }} />
           </div>
-        </section>
+        </section>}
       </SiteShell>
       <JsonLd nodes={[
         ...graph,
