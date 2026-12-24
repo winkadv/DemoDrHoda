@@ -112,6 +112,15 @@ The script is idempotent, never deletes anything and leaves rules it does not ow
    - **After every deploy (Phase 8):** once `/api/ready` answers, in the application container's terminal run `node scripts/cloudflare/purge.mjs` (clears the Cloudflare cache so no page from the previous version is served), then `node scripts/warmup.mjs` (requests every sitemap URL once so visitors get cached pages). Admin saves purge only the pages they change, automatically, when `CF_ZONE_ID` and `CF_PURGE_TOKEN` are set.
 10. **Rollback:** redeploy the previous commit from Dokploy. Migrations are backward compatible.
 
+### First content
+
+When the container starts on a completely empty database it loads `scripts/content.sql` (texts, clinics, techniques,
+FAQs, menus; no reviews, articles, users or patient data). If any page, setting or clinic exists it does nothing.
+To regenerate the file: migrate an empty local database, run the seed with `--no-media` (no `--samples`), then
+`content:elite`, `content:contacts`, `content:profile`, `content:seo` and `content:launch` with `--apply`, then
+`pg_dump --data-only --inserts --schema=public`, without comment lines and lines starting with a backslash.
+Photos are uploaded separately to Cloudinary.
+
 ## 5. Data preservation (plan 10.1)
 
 - The app role `app_rw` cannot DELETE or TRUNCATE any table.
