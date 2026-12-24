@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CLOUDINARY_URL_FORMAT } from "@/lib/cloudinary";
 
 /**
  * Validated environment (plan 8.5). The app refuses to start on a missing or malformed value.
@@ -13,7 +14,9 @@ const siteUrl = z
 export const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   SITE_URL: siteUrl,
-  /** Public media base: an origin (R2 custom domain) or an origin plus a bucket path locally. */
+  /** Production image storage. Set it and MEDIA_URL is not used. */
+  CLOUDINARY_URL: z.string().regex(CLOUDINARY_URL_FORMAT, "CLOUDINARY_URL must look like cloudinary://<api key>:<api secret>@<cloud name>").optional(),
+  /** Public media base without Cloudinary: the local S3 bucket. */
   MEDIA_URL: z.string().url().refine((v) => !v.endsWith("/"), "MEDIA_URL must not end with a slash").optional(),
   DATABASE_URL: z.string().url().optional(),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters").optional(),

@@ -6,7 +6,7 @@ import path from "node:path";
 const ROOTS = ["src", "scripts", "tailwind.config.ts", "next.config.ts"];
 const SKIP = [/[\\/]vendor[\\/]/, /\.test\.tsx?$/, /[\\/]parity[\\/]/, /[\\/]fonts[\\/]fetch-readex\.mjs$/, /[\\/]tokens[\\/]/];
 /** External services the app links to on purpose. */
-const ALLOWED_HOSTS = ["wa.me", "www.google.com", "maps.google.com", "schema.org", "www.w3.org", "www.sitemaps.org", "www.youtube.com", "api.cloudflare.com", "fonts.googleapis.com", "localhost", "127.0.0.1", "nextjs.org", "example.com", "host.docker.internal"]; // example.com: RFC 2606 test host (local QA values); host.docker.internal: Docker's name for the host machine (local k6 run)
+const ALLOWED_HOSTS = ["wa.me", "www.google.com", "maps.google.com", "schema.org", "www.w3.org", "www.sitemaps.org", "www.youtube.com", "api.cloudflare.com", "res.cloudinary.com", "api.cloudinary.com", "fonts.googleapis.com", "localhost", "127.0.0.1", "nextjs.org", "example.com", "host.docker.internal"]; // example.com: RFC 2606 test host (local QA values); host.docker.internal: Docker's name for the host machine (local k6 run)
 
 function files(p: string): string[] {
   if (!fs.existsSync(p)) return [];
