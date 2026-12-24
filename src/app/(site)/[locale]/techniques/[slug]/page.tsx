@@ -11,7 +11,7 @@ import { EliteShot } from "@/components/sections/Elite";
 import { FaqSection, PostRow, Results } from "@/components/sections/Later";
 import { CredsStrip, TechniqueLinks } from "@/components/templates/Inner";
 import { btn, flip, link, wrap } from "@/components/c1/styles";
-import { fill, makeT } from "@/components/c1/t";
+import { makeT } from "@/components/c1/t";
 import { Icon } from "@/components/c1/icons";
 import { getSiteData, type SiteData } from "@/server/content/site";
 import { localeFrom, seoContext } from "@/server/content/page";
@@ -64,9 +64,7 @@ export default async function TechniquePage({ params }: Props) {
   const builtOn = relations.filter((r) => r.techniqueId === x.id && r.kind === "builds_on").map((r) => order.find((o) => o.id === r.relatedId)).filter(Boolean) as typeof order;
   const ownFaqs = faqs.filter((f) => f.techniqueId === x.id);
   const reviews = testimonials.filter((r) => r.techniqueKey === x.key);
-  const conditions = x.key === "less" ? site.conditions.filter((cnd) => cnd.isChronic && cnd.key !== "thyroid").map((cnd) => cnd.label.en) : [];
   const titleWords = x.brandName.split(" ");
-  const lvl = <span className="c1-lvl inline-flex gap-[4px] [&_i]:w-[10px] [&_i]:h-[10px] [&_i]:[border:1px_solid_var(--teal)] [&_i.on]:bg-teal" aria-label={fill(site.ui["compare.intensity"] ?? "{n} of 3", { n: x.intensity }, locale)}>{[1, 2, 3].map((n) => <i key={n} className={n <= x.intensity ? "on" : undefined} />)}</span>;
 
   return (
     <>
@@ -81,7 +79,7 @@ export default async function TechniquePage({ params }: Props) {
         <CredsStrip locale={locale} label={x.brandName} items={[
           { k: cmp.headers[1]!, v: t(L(x.bestSuitedFor)) },
           { k: cmp.headers[2]!, v: t(L(x.goal)) },
-          { k: cmp.headers[3]!, v: lvl },
+          { k: cmp.headers[4]!, v: t(L(site.ui[x.bodyContouring ? "compare.yes" : "compare.no"] ?? "")) },
           { k: cmp.headers[5]!, v: t(L(x.chronicConditions === "suitable" ? site.ui["compare.yes"] ?? "" : site.ui["compare.chronic.after_assessment"] ?? "")) },
         ]} />
         <section className="c1-about c1-sec py-section">
@@ -129,10 +127,10 @@ export default async function TechniquePage({ params }: Props) {
       </SiteShell>
       <JsonLd nodes={[
         ...graph,
-        webPage(siteUrl, path, `${x.brandName} (${x.name})`, locale, "MedicalWebPage", { about: { "@id": ids.service(siteUrl, x.slug) }, mainEntity: { "@id": ids.service(siteUrl, x.slug) }, audience: { "@type": "Patient" }, ...(x.reviewedAt ? { lastReviewed: String(x.reviewedAt), reviewedBy: { "@id": ids.person(siteUrl) } } : {}) }),
+        webPage(siteUrl, path, x.brandName === x.name ? x.name : `${x.brandName} (${x.name})`, locale, "MedicalWebPage", { about: { "@id": ids.service(siteUrl, x.slug) }, mainEntity: { "@id": ids.service(siteUrl, x.slug) }, audience: { "@type": "Patient" }, ...(x.reviewedAt ? { lastReviewed: String(x.reviewedAt), reviewedBy: { "@id": ids.person(siteUrl) } } : {}) }),
         service({
           siteUrl, key: x.key, slug: x.slug, path, brandName: x.brandName, localName: x.name, description: x.summary ?? x.description,
-          serviceType: x.serviceType, category: x.tag, relatedKeys: related.map((r) => r.slug), healthConditions: conditions,
+          serviceType: x.serviceType, category: x.tag, relatedKeys: related.map((r) => r.slug), healthConditions: [],
           clinicKeys: site.clinics.map((cl) => cl.slug), areaServed: site.clinics.map((cl) => cl.shortName), image: heroImage(site, x.heroMediaId),
         }),
         ...(ownFaqs.length ? [faqPage(siteUrl, path, locale, ownFaqs.map((f) => ({ question: f.question, answer: f.shortAnswer })))] : []),
