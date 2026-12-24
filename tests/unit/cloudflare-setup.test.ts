@@ -59,8 +59,8 @@ describe("cloudflare setup", () => {
     expect(cf.state.settings.ssl).toBe("strict");
     expect(cf.state.settings.rocket_loader).toBe("off");
     expect(cf.state.bot).toMatchObject({ ai_bots_protection: "disabled", is_robots_txt_managed: false });
-    expect(cf.state.buckets.map((b) => b.name).sort()).toEqual(["backups", "media-private", "media-public"]);
-    expect(cf.state.domains).toEqual([{ domain: "media.drhodahatem.example" }]);
+    expect(cf.state.buckets.map((b) => b.name).sort()).toEqual(["backups"]);
+    expect(cf.state.domains).toEqual([]); // images are on Cloudinary
     const second = await run({ env: ENV, apply: true, fetchImpl: cf.fetchImpl, log: () => {} });
     expect(second).toEqual([]);
   });
@@ -72,7 +72,7 @@ describe("cloudflare setup", () => {
     const rules = cf.state.rulesets.http_request_cache_settings!;
     expect(rules[0]).toMatchObject({ description: "owner rule" });
     expect(rules.at(-1)!.description).toMatch(/bypass/);
-    expect(rules.filter((r) => String(r.description).startsWith(DESCRIPTION_PREFIX))).toHaveLength(5);
+    expect(rules.filter((r) => String(r.description).startsWith(DESCRIPTION_PREFIX))).toHaveLength(4);
   });
 
   it("uses a 10 second window on the Free plan", async () => {

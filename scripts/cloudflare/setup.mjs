@@ -81,17 +81,6 @@ export async function run({ env, apply = false, fetchImpl = fetch, log = console
     if (!have.has(name)) await change(`R2 bucket ${name}: create`, () => cf("POST", `${account}/r2/buckets`, { name }));
   }
 
-  const { bucket, domain } = want.mediaCustomDomain;
-  const domains = have.has(bucket) ? await cf("GET", `${account}/r2/buckets/${bucket}/domains/custom`) : { domains: [] };
-  if (!(domains?.domains || []).some((d) => d.domain === domain)) {
-    await change(`R2 custom domain ${domain} -> ${bucket}`, () => cf("POST", `${account}/r2/buckets/${bucket}/domains/custom`, { domain, zoneId: env.CF_ZONE_ID, enabled: true, minTLS: "1.2" }));
-  }
-
-  const tf = await cf("GET", `${zone}/settings/transformations`);
-  if (!tf?.notFound && tf?.value !== want.imageTransformations) {
-    await change(`image transformations: ${JSON.stringify(tf?.value)} -> "on"`, () => cf("PATCH", `${zone}/settings/transformations`, { value: "on" }));
-  }
-
   log(changes.length ? `\n${changes.length} change(s) ${apply ? "applied" : "planned (dry run; re-run with --apply)"}.` : "\nNothing to change: configuration already matches.");
   return changes;
 }

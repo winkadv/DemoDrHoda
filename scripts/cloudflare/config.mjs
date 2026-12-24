@@ -29,7 +29,7 @@ export function botManagement() {
  * Cache rules (phase http_request_cache_settings). Cloudflare applies every matching rule in
  * order and later rules override earlier ones, so the bypass rule must be LAST.
  */
-export function cacheRules({ host, mediaHost }) {
+export function cacheRules({ host }) {
   const path = "http.request.uri.path";
   return [
     {
@@ -59,13 +59,6 @@ export function cacheRules({ host, mediaHost }) {
       expression: `(http.host eq "${host}" and (starts_with(${path}, "/sitemap") or ${path} eq "/robots.txt" or starts_with(${path}, "/llms") or ends_with(${path}, "/feed.xml")))`,
       action: "set_cache_settings",
       action_parameters: { cache: true, edge_ttl: { mode: "override_origin", default: 3600 } },
-      enabled: true,
-    },
-    {
-      description: `${DESCRIPTION_PREFIX} media 1 year`,
-      expression: `(http.host eq "${mediaHost}")`,
-      action: "set_cache_settings",
-      action_parameters: { cache: true, edge_ttl: { mode: "override_origin", default: YEAR }, browser_ttl: { mode: "override_origin", default: YEAR } },
       enabled: true,
     },
     {
@@ -105,20 +98,17 @@ export function rateLimitRules({ host, plan = "free" }) {
   ];
 }
 
-export const R2_BUCKETS = ["media-public", "media-private", "backups"];
+/** Images live in Cloudinary; R2 only holds database backups. */
+export const R2_BUCKETS = ["backups"];
 
 export function desired({ siteUrl, plan }) {
   const host = new URL(siteUrl).host;
-  const mediaHost = `media.${host}`;
   return {
     host,
-    mediaHost,
     zoneSettings: zoneSettings(),
     botManagement: botManagement(),
-    cacheRules: cacheRules({ host, mediaHost }),
+    cacheRules: cacheRules({ host }),
     rateLimitRules: rateLimitRules({ host, plan }),
     buckets: R2_BUCKETS,
-    mediaCustomDomain: { bucket: "media-public", domain: mediaHost },
-    imageTransformations: "on",
   };
 }
