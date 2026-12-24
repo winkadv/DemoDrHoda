@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbs, clinic as clinicNode, webPage } from "@/lib/seo/jsonld";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CLINIC_REGION, clinicCity } from "@/lib/seo/entity";
 import { Clinics } from "@/components/sections/Later";
 import { PageIntro } from "@/components/templates/Inner";
 import { readContacts } from "@/lib/content/settings";
@@ -48,6 +49,7 @@ export default async function ClinicsPage({ params }: Props) {
           siteUrl, slug: cl.slug, path: routes.clinic(locale, cl.slug), name: cl.name, description: cl.description, mapUrl: cl.mapUrl, gbpUrl: cl.gbpUrl,
           telephone: cl.phoneE164 ?? contacts.phoneE164, hours: cl.hours.map((h) => ({ weekday: h.weekday, opensAt: String(h.opensAt), closesAt: String(h.closesAt) })),
           serviceSlugs: site.techniques.map((x) => x.slug),
+          locality: clinicCity(cl.name), region: CLINIC_REGION[cl.key]?.[locale], streetAddress: cl.address, lat: cl.lat, lng: cl.lng,
         })),
         breadcrumbs(siteUrl, [{ name: brand, path: routes.home(locale) }, { name: page?.title ?? "", path }]),
       ]} />
