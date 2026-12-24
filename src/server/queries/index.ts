@@ -120,7 +120,7 @@ export async function loadTestimonials(db: Db, opts: { homeOnly?: boolean } = {}
   const rows = await db
     .select({ t: s.testimonial, techniqueKey: s.technique.key, brandName: s.technique.brandName })
     .from(s.testimonial)
-    .leftJoin(s.technique, eq(s.technique.id, s.testimonial.techniqueId))
+    .leftJoin(s.technique, and(eq(s.technique.id, s.testimonial.techniqueId), isNull(s.technique.archivedAt)))
     .where(and(isNull(s.testimonial.archivedAt), eq(s.testimonial.status, "published")))
     .orderBy(asc(s.testimonial.sort));
   return rows.filter((r) => !opts.homeOnly || r.t.showOnHome).map(({ t, techniqueKey, brandName }) => ({ ...t, techniqueKey, brandName }));
