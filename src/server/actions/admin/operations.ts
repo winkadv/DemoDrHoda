@@ -63,7 +63,7 @@ export async function contactsAction(_prev: FormState, form: FormData): Promise<
   const p = await authorize("settings.edit");
   const names = form.getAll("socialName").map(String);
   const urls = form.getAll("socialUrl").map(String);
-  const res = await saveContactSettings(db(), p, { phone: str(form, "phone"), whatsapp: str(form, "whatsapp"), socials: names.map((name, i) => ({ name, url: urls[i] ?? "" })) });
+  const res = await saveContactSettings(db(), p, { phone: str(form, "phone"), whatsapp: str(form, "whatsapp"), morePhones: str(form, "morePhones"), socials: names.map((name, i) => ({ name, url: urls[i] ?? "" })) });
   if (!res.ok) return { error: Object.values(res.errors)[0] ?? "notFound" };
   applyChange({ type: "settings" });
   revalidatePath("/admin/settings");
