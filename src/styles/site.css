@@ -88,6 +88,15 @@
   .is-done [data-hide-on-done] { display: none !important; }
   summary::-webkit-details-marker { display: none; }
 
+  /* Let the page's sand colour show through the light studio backdrop. */
+  :is(.c1-hero__photo, .c1-about__portrait, .c1-cc__aside, .c1-shot__figure, .c1-sig__face) img,
+  .c1-process__fig img, .c1-feature__img img[data-portrait] {
+    filter: url("#studio-portrait");
+  }
+  .c1-process__fig img, .c1-feature__img img[data-portrait] {
+    mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent);
+  }
+
   /* Hero entrance (plan 1.11 T4, Phase 8): the reference's GSAP load timeline as CSS keyframes, so
      it starts at first paint instead of after hydration (the hero photo is the LCP element).
      Durations and eases are the reference's (power3.out, expo.out); the start times come from the
