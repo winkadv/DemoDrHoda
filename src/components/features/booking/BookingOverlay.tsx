@@ -29,7 +29,7 @@ export interface BookingProps {
     asideCaption: L; dialogLabel: string; closeLabel: string;
     steps: { clinic: L; technique: L; date: L; dateNote: L; health: L; contact: L };
     techniques: { value: string; subtitle: L | null; label: L | null }[];
-    health: { ageLabel: L; conditionsPrompt: L; lessHint: L; switchToLess: L; pregnancyHint: L; consent: L };
+    health: { ageLabel: L; conditionsPrompt: L; pregnancyHint: L; consent: L };
     contact: { nameLabel: L; phoneLabel: L; phonePlaceholder: string; confirm: L };
     success: { title: L; text: L; refLabel: L; addToCalendar: L; confirmWhatsapp: L; directions: L };
     back: L; next: L;
@@ -137,7 +137,7 @@ export function BookingOverlay(props: BookingProps) {
     return () => { window.removeEventListener("c1:book", onBook); document.removeEventListener("keydown", onKey); };
   }, [doOpen, doClose, open, inline]);
 
-  // /book deep links: ?clinic=tanta&technique=less preselects both and opens on the day step.
+  // /book deep links: ?clinic=tanta&technique=plus preselects both and opens on the day step.
   useEffect(() => {
     if (!inline) return;
     startedAt.current = Date.now();
@@ -243,13 +243,18 @@ export function BookingOverlay(props: BookingProps) {
   const field = "c1-field flex flex-col gap-[8px] mb-[24px] max-w-[520px] [&_label]:text-[14px] [&_input]:h-[54px] [&_input]:[border-style:none_none_solid_none] [&_input]:[border-width:0_0_1px_0] [&_input]:[border-color:currentColor_currentColor_var(--teal-50)_currentColor] [&_input]:bg-transparent [&_input]:text-[20px] [&_input]:p-0 [&_input]:[outline:none] [&_input:focus]:[border-color:var(--teal)] [&_input:focus]:[box-shadow:var(--shadow-field-focus)] [&_input::placeholder]:text-teal-50";
   const pressed = (v: boolean) => (v ? "true" : "false");
 
+  // Grid tracks follow the document direction. Keep the wider form on the physical left.
+  const columns = locale === "ar"
+    ? "grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+    : "grid-cols-[minmax(0,7fr)_minmax(0,5fr)]";
+
   return (
     <div
       ref={rootRef}
-      className={`${inline ? "c1-cc c1-cc--inline relative bg-sand" : "c1-cc fixed inset-0 z-overlay grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] bg-sand invisible [&.is-open]:visible max-860:grid-cols-[1fr]"} [&_h3]:text-[clamp(30px,3.4vw,50px)] [&_h3]:font-[300] [&_h3]:tracking-[-.03em] [&_h3]:text-teal [&_h3]:leading-[1.15] [&_h3]:mb-[40px] ar:[&_h3]:leading-[1.5]${open ? " is-open" : ""}`}
+      className={`${inline ? "c1-cc c1-cc--inline relative bg-sand" : `c1-cc fixed inset-0 z-overlay grid ${columns} bg-sand invisible [&.is-open]:visible max-860:grid-cols-[1fr]`} [&_h3]:text-[clamp(30px,3.4vw,50px)] [&_h3]:font-[300] [&_h3]:tracking-[-.03em] [&_h3]:text-teal [&_h3]:leading-[1.15] [&_h3]:mb-[40px] ar:[&_h3]:leading-[1.5]${open ? " is-open" : ""}`}
       {...(inline ? { id: "book", "data-c1-book-inline": "" } : { "data-c1-cc": "", role: "dialog", "aria-modal": true, "aria-label": copy.dialogLabel, inert: !open })}
     >
-      {!inline && <div className="c1-cc__aside duo relative bg-sand overflow-hidden max-860:hidden [&_img]:absolute [&_img]:inset-0 [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_img]:object-[50%_20%] [&_p]:z-1 [&_p]:absolute [&_p]:[inset:auto_40px_40px] [&_p]:text-teal-ink [&_p]:py-[18px] [&_p]:px-[22px] [&_p]:bg-caption-veil [&_p]:text-[22px] [&_p]:leading-[1.5] [&_p]:font-[300] [&_p]:max-w-[22ch]">
+      {!inline && <div className="c1-cc__aside duo ltr:[order:1] relative bg-sand overflow-hidden max-860:hidden [&_img]:absolute [&_img]:inset-0 [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_img]:object-[50%_20%] [&_p]:z-1 [&_p]:absolute [&_p]:[inset:auto_40px_40px] [&_p]:text-teal-ink [&_p]:py-[18px] [&_p]:px-[22px] [&_p]:bg-caption-veil [&_p]:text-[22px] [&_p]:leading-[1.5] [&_p]:font-[300] [&_p]:max-w-[22ch]">
         <img {...(asideWanted ? props.asideImage : {})} alt="" aria-hidden="true" loading="lazy" />
         <p>{T(copy.asideCaption)}</p>
       </div>}
@@ -307,9 +312,9 @@ export function BookingOverlay(props: BookingProps) {
               <button key={c.key} type="button" className="c1-chip h-[44px] px-[16px] [border:1px_solid_var(--teal-15)] text-[15px] [transition:background_.3s,color_.3s,border-color_.3s] [&:not([aria-pressed=true]):hover]:[border-color:var(--teal-50)] aria-pressed:bg-teal aria-pressed:text-sand aria-pressed:[border-color:var(--teal)]" data-cond={c.key} aria-pressed={pressed(conds.includes(c.key))} onClick={() => toggleCond(c.key)}>{T(c.label)}</button>
             ))}
           </div>
-          <div className="c1-hint mt-[18px] py-[14px] px-[16px] bg-sand-soft text-[14px] leading-[1.6] flex flex-wrap gap-[6px_14px] items-center" data-c1-less hidden={!(chronic && state.technique !== "less")}>
-            <span>{T(copy.health.lessHint)}</span>
-            <button type="button" className={link.hint} data-c1-to-less onClick={() => set({ technique: "less" })}>{T(copy.health.switchToLess)}</button>
+          <div className="c1-hint mt-[18px] py-[14px] px-[16px] bg-sand-soft text-[14px] leading-[1.6] flex flex-wrap gap-[6px_14px] items-center" hidden={!(chronic && state.technique !== "advise")}>
+            <span>{ui["compare.chronic.after_assessment"]}</span>
+            <button type="button" className={link.hint} onClick={() => set({ technique: "advise" })}>{ui["booking.adviseName"]}</button>
           </div>
           <div className="c1-hint mt-[18px] py-[14px] px-[16px] bg-sand-soft text-[14px] leading-[1.6] flex flex-wrap gap-[6px_14px] items-center" data-c1-preg hidden={!pregnancy}><span>{T(copy.health.pregnancyHint)}</span></div>
           <label className="c1-check mt-[26px] flex gap-[12px] items-start text-[14px] leading-[1.6] max-w-[56ch] cursor-pointer [&_input]:w-[20px] [&_input]:h-[20px] [&_input]:mt-[2px] [&_input]:mb-0 [&_input]:mx-0 [&_input]:[accent-color:var(--teal)] [&_input]:flex-none">
@@ -345,7 +350,7 @@ export function BookingOverlay(props: BookingProps) {
 
         <p ref={errRef} className="c1-cc__err text-[14px] text-error min-h-[1.4em] mt-[16px]" data-step-error aria-live="polite">{stepError}</p>
         <div className="c1-cc__nav mt-[48px] flex gap-[28px] items-center" data-hide-on-done>
-          <button className={link.base} data-back style={{ visibility: step === 1 ? "hidden" : "visible" }} onClick={() => go(step - 1, -1)}><Icon name="arrow-left" className={flip} />{T(copy.back)}</button>
+          <button className={link.base} data-back hidden={step === 1} onClick={() => go(step - 1, -1)}><Icon name="arrow-left" className={flip} />{T(copy.back)}</button>
           <button className={btn.base} data-next style={{ display: step === STEPS ? "none" : "" }} onClick={next}>{T(copy.next)}<Icon name="arrow-right" className={flip} /></button>
         </div>
       </div>
