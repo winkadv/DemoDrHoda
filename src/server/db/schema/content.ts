@@ -171,6 +171,10 @@ export const testimonial = pgTable("testimonial", {
   isSample: boolean("is_sample").notNull().default(false),
   quote: localized("quote").notNull(),
   displayName: localized("display_name").notNull(),
+  /** This patient's own before/after pair: both or neither (needs a photo consent record). */
+  beforeMediaId: uuid("before_media_id"),
+  afterMediaId: uuid("after_media_id"),
+  photoConsentRecordId: uuid("photo_consent_record_id").references(() => consentRecord.id),
   ...timestamps,
   ...archive,
 });
