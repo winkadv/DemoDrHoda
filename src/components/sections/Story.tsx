@@ -43,16 +43,14 @@ export function Hero({ site }: Ctx) {
         {/* Phones keep both calls to action on one row: tighter gap and padding, no arrow icon. */}
         <div className="c1-hero__cta mt-[40px] flex flex-wrap gap-[28px] items-center max-560:flex-nowrap max-560:gap-[18px] max-480:gap-[12px]" style={idx(2)} data-fade>
           <button className={`${btn.base} max-560:shrink-0 max-560:px-[18px] max-560:text-[14px] max-480:px-[14px] max-480:text-[13.5px]`} data-book>{t(c.book)}<Icon name="arrow-right" className={`${flip} max-560:hidden`} /></button>
-          <a className={`${link.base} max-560:shrink-0 max-560:text-[14px] max-480:text-[13.5px]`} href="#c1-shot">{t(c.discover)}</a>
+          <a className={`${link.base} max-560:shrink-0 max-560:text-[14px] max-480:text-[13.5px]`} href="#c1-index">{t(c.discover)}</a>
         </div>
       </div>
       <div className="c1-hero__media relative h-full min-h-[560px] flex items-stretch self-stretch max-960:min-h-0">
         <img className="c1-hero__mark absolute w-[74%] top-[8%] end-[6%] opacity-[.07]" {...img(site, c.markImageId, "heroMark")} alt="" aria-hidden="true" />
         <figure className="c1-hero__photo relative w-full h-[100dvh] min-h-[560px] bg-sand overflow-hidden pt-[12px] flex justify-center items-end [container-type:size] max-960:h-[clamp(480px,70vh,620px)] max-960:min-h-0 max-960:pt-0 max-960:items-center">
-          {/* Room light: a warm glow on the wall behind the chair and a darker floor plane below it. */}
-          <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_42%_40%,rgba(255,248,238,.38),transparent_75%)] pointer-events-none" />
           <div className="relative shrink-0 w-[min(88cqh,100cqw)] aspect-square [transform:translateY(18px)] max-960:w-full max-960:h-full max-960:aspect-auto max-960:[transform:none]">
-            <img className="absolute inset-0 w-full h-full object-contain [filter:sepia(.07)_saturate(.94)] max-960:object-cover max-960:[transform:scale(1.08)] max-960:origin-[50%_95%]" {...img(site, c.imageId, "heroPhoto")} alt={pick(c.imageAlt, site.locale)} fetchPriority="high" />
+            <img className="absolute inset-0 w-full h-full object-contain max-960:object-cover max-960:[transform:scale(1.08)] max-960:origin-[50%_95%]" {...img(site, c.imageId, "heroPhoto")} alt={pick(c.imageAlt, site.locale)} fetchPriority="high" />
           </div>
         </figure>
       </div>
@@ -76,9 +74,9 @@ export function Credentials({ site }: Ctx) {
 }
 
 /** section.c1-about */
-export function About({ site }: Ctx) {
+export function About({ site, qualifications = [] }: Ctx & { qualifications?: { title: Localized; issuer: Localized | null }[] }) {
   const t = makeT(site.locale);
-  const c = site.sections.about as unknown as { h2: Localized; lead: Localized; body: Localized; principles: { title: Localized; text: Localized }[]; signName: Localized; signTitle: Localized; portraitAlt: Localized; portraitId: string; signImageId: string };
+  const c = site.sections.about as unknown as { h2: Localized; lead: Localized; body: Localized; signName: Localized; signTitle: Localized; portraitAlt: Localized; portraitId: string; signImageId: string };
   return (
     <section className={`c1-about ${sec} max-760:pt-[48px] max-760:pb-[64px]`} id="c1-about">
       <div className={`${wrap} grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-[clamp(40px,7vw,120px)] items-center max-860:grid-cols-[1fr]`}>
@@ -89,9 +87,14 @@ export function About({ site }: Ctx) {
           <h2 className={h2}>{t(c.h2)}</h2>
           <p className="c1-about__lead mt-[32px] text-[clamp(20px,1.7vw,24px)] leading-[1.55] font-[300] text-teal-ink max-w-[40ch]">{t(c.lead)}</p>
           <p className="mt-[20px] text-[16px] leading-[1.85] max-w-[52ch] opacity-[.85]">{t(c.body)}</p>
-          <ol className="c1-principles mt-[44px] [border-top:1px_solid_var(--teal-15)] [&_li]:grid [&_li]:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] [&_li]:gap-[24px] [&_li]:py-[20px] [&_li]:[border-bottom:1px_solid_var(--teal-15)] [&_b]:font-[400] [&_b]:text-[19px] [&_b]:text-teal [&_span]:text-[15px] [&_span]:leading-[1.6] [&_span]:opacity-[.8] max-860:[&_li]:grid-cols-[1fr] max-860:[&_li]:gap-[6px]">
-            {c.principles.map((p, i) => <li key={i}><b>{t(p.title)}</b><span>{t(p.text)}</span></li>)}
-          </ol>
+          {qualifications.length > 0 && (
+            <div className="c1-about__quals mt-[36px]">
+              <h3 className="text-[13px] font-[400] opacity-[.6]">{t({ ar: "المؤهلات العلمية", en: "Qualifications" })}</h3>
+              <ul className="mt-[14px] grid gap-[14px] [border-inline-start:2px_solid_var(--teal)] ps-[18px] [&_b]:block [&_b]:font-[400] [&_b]:text-[17px] [&_b]:text-teal [&_span]:text-[14px] [&_span]:opacity-[.75]">
+                {qualifications.map((q) => <li key={q.title.en}><b>{t(q.title)}</b>{q.issuer && <span>{t(q.issuer)}</span>}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="c1-about__sign mt-[40px] flex items-center gap-[16px] [&_img]:w-[44px] [&_img]:h-auto [&_b]:block [&_b]:font-[500] [&_b]:text-[16px] [&_small]:text-[13px] [&_small]:opacity-[.7]">
             <img {...img(site, c.signImageId, "aboutSign")} alt="" loading="lazy" />
             <div><b>{t(c.signName)}</b><small>{t(c.signTitle)}</small></div>
