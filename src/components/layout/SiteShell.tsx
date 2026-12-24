@@ -10,6 +10,8 @@ import { C1Runtime } from "@/components/features/C1Runtime";
 import { readContacts } from "@/lib/content/settings";
 import type { SiteData } from "@/server/content/site";
 
+const portraitToneCurve = "0 .125 .25 .36 .46 .56 .66 .76 .91";
+
 /**
  * The reference's page wrapper (main.concept.c1 > header, menu, content, closing, WhatsApp,
  * booking overlay). Shared by the homepage and every inner page.
@@ -18,6 +20,20 @@ export function SiteShell({ site, onHome, alternates, children, overlay = true }
   const booking = bookingProps(site);
   return (
     <main className="concept c1 is-active block min-h-[100dvh] bg-sand text-teal-ink vars-c1 [&_section[id]]:scroll-mt-scroll-offset" id="c1" data-concept="c1">
+      {/* Give pale neutral pixels less opacity while retaining warm skin tones and dark detail. */}
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <defs>
+          <filter id="studio-portrait" colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  5.5 -3.5 -5.4 2.55 0" />
+            {/* Lower bright midtones without darkening the shadows or the page background. */}
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues={portraitToneCurve} />
+              <feFuncG type="table" tableValues={portraitToneCurve} />
+              <feFuncB type="table" tableValues={portraitToneCurve} />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       <Header site={site} onHome={onHome} alternates={alternates} />
       {children}
       <Closing site={site} onHome={onHome} />
@@ -43,7 +59,7 @@ export function bookingProps(site: SiteData): BookingProps {
   return {
     locale: site.locale,
     asideImage: mediaImg(shotImage, "bookingAside"),
-    copy,
+    copy: { ...copy, techniques: copy.techniques.filter((item) => item.value === "advise") },
     clinics: site.clinics.map((c) => ({
       key: c.key, name: c.name, shortName: c.shortName, subLabel: c.subLabel, mapQuery: c.mapQuery, mapUrl: c.mapUrl,
       weekdays: c.hours.map((h) => h.weekday), closures: c.closures.map(String), phoneE164: c.phoneE164, whatsappE164: c.whatsappE164,
