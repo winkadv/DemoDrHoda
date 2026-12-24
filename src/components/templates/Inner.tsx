@@ -64,13 +64,13 @@ export function Pagination({ locale, page, pages, href, labels }: { locale: Loca
   );
 }
 
-/** NEW 4. Prose: plain paragraphs in the .c1-about__body p style (privacy, article body). */
+/** NEW 4. Prose: plain paragraphs, with "## " starting a heading, in the .c1-about__body p style (privacy, article body). */
 export function Prose({ locale, paragraphs }: { locale: Locale; paragraphs: string[] }) {
   const t = makeT(locale);
   return (
     <section className="c1-prose pb-section">
-      <div className={`${wrap} [&_p]:mt-[20px] [&_p]:text-[16px] [&_p]:leading-[1.85] [&_p]:max-w-[64ch] [&_p]:opacity-[.85]`}>
-        {paragraphs.map((p, i) => <p key={i}>{t({ ar: p, en: p })}</p>)}
+      <div className={`${wrap} [&_p]:mt-[20px] [&_p]:text-[16px] [&_p]:leading-[1.85] [&_p]:max-w-[64ch] [&_p]:opacity-[.85] [&_h2]:mt-[44px] [&_h2]:text-[clamp(20px,1.8vw,26px)] [&_h2]:font-[400] [&_h2]:text-teal`}>
+        {paragraphs.map((p, i) => (p.startsWith("## ") ? <h2 key={i}>{t({ ar: p.slice(3), en: p.slice(3) })}</h2> : <p key={i}>{t({ ar: p, en: p })}</p>))}
       </div>
     </section>
   );
