@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const locale = await localeFrom(params);
   const site = await getSiteData(locale);
-  const [{ siteUrl, graph, brand }, page] = await Promise.all([seoContext(site), c.getPage("about", locale)]);
+  const [{ siteUrl, graph, brand, person }, page] = await Promise.all([seoContext(site), c.getPage("about", locale)]);
   const path = routes.about(locale);
   return (
     <>
       <SiteShell site={site} onHome={false} alternates={alternates}>
         <PageIntro locale={locale} eyebrow={brand} title={page?.title ?? ""} />
-        <About site={site} />
+        <About site={site} qualifications={person?.credentials} />
         <Credentials site={site} />
         <Philosophy site={site} />
       </SiteShell>
