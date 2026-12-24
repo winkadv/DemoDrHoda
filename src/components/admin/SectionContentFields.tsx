@@ -43,10 +43,10 @@ export function SectionContentFields({ sectionId, type, fields, values, language
       }
       if (block.kind === "collection") return <section key={block.key} className="cms-content-group"><h3>{s(block.title)}</h3><div className="cms-entry-list">
         {block.entries.map((entry) => {
-          const title = valueAt(entry.titlePath) || s(block.root === "items" ? "fact" : block.root === "principles" ? "principle" : "link");
+          const title = valueAt(entry.titlePath) || s(block.root === "items" ? "fact" : "link");
           const description = entry.fields.find((path) => path.endsWith(".v") || path.endsWith(".text"));
           return <details className="cms-entry" key={entry.key}><summary><span><strong>{title}</strong>{description && <small>{valueAt(description)}</small>}</span><span className="cms-entry-chevron" aria-hidden="true" /></summary><div className={`cms-entry-fields${block.root === "items" ? " cms-fact-fields" : ""}`}>
-            {entry.fields.map((path) => path.endsWith(".anchor") ? <details className="cms-link-destination" key={path}><summary>{s("destination")}</summary>{render(path, s("destination"))}</details> : render(path, s(path.endsWith(".k") ? "factName" : path.endsWith(".v") || path.endsWith(".text") ? "description" : block.root === "principles" ? "principleTitle" : "linkLabel")))}
+            {entry.fields.map((path) => path.endsWith(".anchor") ? <details className="cms-link-destination" key={path}><summary>{s("destination")}</summary>{render(path, s("destination"))}</details> : render(path, s(path.endsWith(".k") ? "factName" : path.endsWith(".v") || path.endsWith(".text") ? "description" : "linkLabel")))}
           </div></details>;
         })}
       </div></section>;
