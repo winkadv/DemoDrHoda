@@ -5,6 +5,8 @@ set -e
 if [ -n "$MIGRATOR_DATABASE_URL" ]; then
   node scripts/check-migrations.mjs drizzle
   node scripts/migrate.mjs
+  # First start only: an empty database gets the site content. A failure is logged and does not stop the site.
+  node scripts/load-content.mjs || true
 else
   echo "MIGRATOR_DATABASE_URL not set: skipping migrations"
 fi

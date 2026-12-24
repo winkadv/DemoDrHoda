@@ -23,7 +23,7 @@ COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=build --chown=nextjs:nodejs /app/public ./public
 COPY --from=build --chown=nextjs:nodejs /app/docker ./docker
-COPY --from=build --chown=nextjs:nodejs /app/scripts/migrate.mjs /app/scripts/check-migrations.mjs /app/scripts/owner.mjs /app/scripts/launch-check.mjs /app/scripts/warmup.mjs ./scripts/
+COPY --from=build --chown=nextjs:nodejs /app/scripts/migrate.mjs /app/scripts/check-migrations.mjs /app/scripts/owner.mjs /app/scripts/launch-check.mjs /app/scripts/warmup.mjs /app/scripts/load-content.mjs /app/scripts/content.sql ./scripts/
 COPY --from=build --chown=nextjs:nodejs /app/scripts/cloudflare/purge.mjs ./scripts/cloudflare/
 COPY --from=build --chown=nextjs:nodejs /app/drizzle ./drizzle
 USER nextjs
