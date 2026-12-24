@@ -3,11 +3,11 @@ import type { Locale } from "@/lib/i18n/locales";
 import { routes } from "@/lib/routes";
 import { mediaSrc } from "@/lib/media-url";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { webPage, ids } from "@/lib/seo/jsonld";
+import { itemList, webPage, ids } from "@/lib/seo/jsonld";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { About, Credentials, Difference, Hero, Philosophy } from "@/components/sections/Story";
-import { EliteIndex, EliteShot } from "@/components/sections/Elite";
+import { EliteIndex } from "@/components/sections/Elite";
 import { Clinics, FaqSection, Journal, Process, Results } from "@/components/sections/Later";
 import { QuizSection } from "@/components/features/quiz/QuizSection";
 import { getSiteData } from "@/server/content/site";
@@ -37,30 +37,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const locale = await localeFrom(params);
   const site = await getSiteData(locale);
-  const [{ siteUrl, graph, brand }, steps, testimonials, articles, categories, faqs, quiz, highlights] = await Promise.all([
+  const [{ siteUrl, graph, brand, person }, steps, testimonials, articles, categories, faqs, quiz, page] = await Promise.all([
     seoContext(site), c.getProcessSteps(), c.getTestimonials(true), c.getArticles(locale, "", 5, 0), c.getCategories(locale),
-    c.getFaqs(locale, true), quizProps(site), c.getTechniqueHighlights(),
+    c.getFaqs(locale, true), quizProps(site), c.getPage("home", locale),
   ]);
-  const shot = site.techniques.find((t) => t.isCore);
 
   return (
     <>
       <SiteShell site={site} onHome alternates={alternates}>
         <Hero site={site} />
         <Credentials site={site} />
-        <About site={site} />
+        <About site={site} qualifications={person?.credentials} />
         <Philosophy site={site} />
         <Difference site={site} />
-        <EliteShot site={site} content={site.sections.shot as never} highlights={highlights.filter((h) => h.techniqueId === shot?.id)} />
         <EliteIndex site={site} />
         <QuizSection {...quiz} />
         <Process site={site} steps={steps} />
-        <Results site={site} testimonials={testimonials} allHref={routes.results(locale)} />
+        {testimonials.length > 0 && <Results site={site} testimonials={testimonials} allHref={routes.results(locale)} />}
         <Clinics site={site} />
-        <Journal site={site} articles={articles.items} categories={categories} />
+        {articles.items.length > 0 && <Journal site={site} articles={articles.items} categories={categories} />}
         <FaqSection site={site} faqs={faqs} />
       </SiteShell>
-      <JsonLd nodes={[...graph, webPage(siteUrl, routes.home(locale as Locale), brand, locale, "WebPage", { about: { "@id": ids.org(siteUrl) }, mainEntity: { "@id": ids.person(siteUrl) } })]} />
+      <JsonLd nodes={[
+        ...graph,
+        webPage(siteUrl, routes.home(locale as Locale), page?.metaTitle ?? brand, locale, "WebPage", {
+          ...(page?.metaDescription ? { description: page.metaDescription } : {}),
+          about: { "@id": ids.org(siteUrl) },
+          mainEntity: { "@id": ids.person(siteUrl) },
+        }),
+        // The five Elite techniques in canonical order, so answer engines can list them.
+        itemList(siteUrl, site.techniques.map((x) => ({ path: routes.technique(locale, x.slug), name: x.brandName }))),
+      ]} />
     </>
   );
 }
