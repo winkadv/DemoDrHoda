@@ -13,7 +13,7 @@ export default async function SettingsPage() {
   const p = await authorize("settings.view");
   const t = adminT(p.adminLocale);
   const dict = adminDict(p.adminLocale);
-  const { contacts, socials, templates } = await settingsForm(db());
+  const { contacts, morePhones, socials, templates } = await settingsForm(db());
   const editable = can(p, "settings.edit");
   return (
     <>
@@ -27,6 +27,7 @@ export default async function SettingsPage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <Field label={t("settings.phone")}><input className={ui.input} name="phone" defaultValue={contacts.phoneE164 ?? ""} dir="ltr" inputMode="tel" /></Field>
                 <Field label={t("settings.whatsapp")}><input className={ui.input} name="whatsapp" defaultValue={contacts.whatsappE164 ?? ""} dir="ltr" inputMode="tel" /></Field>
+                <Field label={t("settings.morePhones")} hint={t("settings.morePhonesHint")}><textarea className={ui.input} name="morePhones" rows={3} defaultValue={morePhones.join("\n")} dir="ltr" /></Field>
               </div>
               <details className="admin-advanced"><summary>{t("settings.socials")}</summary><Field label={t("settings.socials")} hint={t("settings.socialsHint")}>
                 <div className="space-y-2">
