@@ -1,18 +1,20 @@
 import { AwsClient } from "aws4fetch";
+import { cloudinaryConfig } from "@/lib/cloudinary";
+import { createCloudinaryStorage } from "./cloudinary-storage";
 
 /**
- * S3-compatible object storage (Cloudflare R2 in production, a mock locally), plan 8.6.
+ * Image storage (plan 8.6): Cloudinary in production (CLOUDINARY_URL), an S3 mock locally and in CI.
  * The app only ever writes and reads objects; there is no delete code path (plan 10.1).
  */
 export interface StorageConfig { endpoint: string; accessKeyId: string; secretAccessKey: string; region?: string }
 
-export function storageFromEnv(env: Record<string, string | undefined> = process.env): StorageConfig {
+function s3FromEnv(env: Record<string, string | undefined> = process.env): StorageConfig {
   const endpoint = env.S3_ENDPOINT;
-  if (!endpoint) throw new Error("S3_ENDPOINT is not set");
+  if (!endpoint) throw new Error("Image storage is not configured: set CLOUDINARY_URL");
   return { endpoint: endpoint.replace(/\/$/, ""), accessKeyId: env.S3_ACCESS_KEY_ID ?? "", secretAccessKey: env.S3_SECRET_ACCESS_KEY ?? "", region: env.S3_REGION ?? "auto" };
 }
 
-export function createStorage(cfg: StorageConfig) {
+export function createStorage(cfg: StorageConfig): Storage {
   const client = new AwsClient({ accessKeyId: cfg.accessKeyId || "anonymous", secretAccessKey: cfg.secretAccessKey || "anonymous", service: "s3", region: cfg.region ?? "auto" });
   const url = (bucket: string, key: string) => `${cfg.endpoint}/${bucket}/${key.split("/").map(encodeURIComponent).join("/")}`;
   return {
@@ -34,4 +36,15 @@ export function createStorage(cfg: StorageConfig) {
     },
   };
 }
-export type Storage = ReturnType<typeof createStorage>;
+
+export interface Storage {
+  put(bucket: string, key: string, body: Uint8Array, contentType: string): Promise<void>;
+  exists(bucket: string, key: string): Promise<boolean>;
+  get(bucket: string, key: string): Promise<Uint8Array | null>;
+}
+
+/** The storage this environment is configured for. */
+export function storageFromEnv(env: Record<string, string | undefined> = process.env): Storage {
+  const cloudinary = cloudinaryConfig(env.CLOUDINARY_URL ?? "");
+  return cloudinary ? createCloudinaryStorage(cloudinary) : createStorage(s3FromEnv(env));
+}

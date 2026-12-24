@@ -12,7 +12,7 @@ import sharp from "sharp";
 import * as s from "../../src/server/db/schema";
 import { loadPrincipal } from "../../src/server/rbac/principal";
 import { uploadMedia } from "../../src/server/admin/content";
-import { createStorage, storageFromEnv } from "../../src/server/media/storage";
+import { storageFromEnv } from "../../src/server/media/storage";
 
 const BASE = process.argv[process.argv.indexOf("--base") + 1]?.startsWith("http") ? process.argv[process.argv.indexOf("--base") + 1]! : "http://localhost:3100";
 if (!/@localhost[:/]/.test(process.env.DATABASE_URL ?? "")) throw new Error("Refusing: DATABASE_URL must point to localhost");
@@ -161,7 +161,7 @@ check(!!nonce1 && nonce1 !== a2.match(/'nonce-([^']+)'/)?.[1] && /'strict-dynami
     const [ownerUser] = await db.select().from(s.user).where(eq(s.user.username, "qa.admin"));
     const p = (await loadPrincipal(db as never, ownerUser!.id))!;
     const jpg = await sharp({ create: { width: 30, height: 30, channels: 3, background: "#999" } }).jpeg().toBuffer();
-    const res = await uploadMedia(db as never, { ...p, isOwner: true }, { bytes: new Uint8Array(jpg), altAr: "", altEn: "qa private", patientPhoto: true, consentDate: "2026-10-01" }, createStorage(storageFromEnv()));
+    const res = await uploadMedia(db as never, { ...p, isOwner: true }, { bytes: new Uint8Array(jpg), altAr: "", altEn: "qa private", patientPhoto: true, consentDate: "2026-10-01" }, storageFromEnv());
     [photo] = await db.select().from(s.media).where(eq(s.media.id, res.ok ? res.id : ""));
   }
   const url = `${BASE}/admin/media/private/${photo!.id}`;

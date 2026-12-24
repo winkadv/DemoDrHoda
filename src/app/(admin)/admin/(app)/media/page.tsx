@@ -4,7 +4,7 @@ import { authorize } from "@/server/rbac/guard";
 import { can } from "@/server/rbac/principal";
 import { mediaSrc } from "@/lib/media-url";
 import { listMediaAdmin } from "@/server/admin/content";
-import { createStorage, storageFromEnv } from "@/server/media/storage";
+import { storageFromEnv } from "@/server/media/storage";
 import { mediaAltAction, mediaArchiveAction, mediaUploadAction } from "@/server/actions/admin/content";
 import { ActionForm } from "@/components/admin/forms/ActionForm";
 import { DataTable } from "@/components/admin/DataTable";
@@ -18,7 +18,7 @@ export default async function MediaPage() {
   const privateItems = can(p, "media.view_private") ? await listMediaAdmin(db(), { private: true }) : [];
   // A private row whose file is gone from storage gets a placeholder instead of a broken image.
   // Checked here, behind media.view_private, so nothing about the file reaches anyone else.
-  const storage = privateItems.length ? createStorage(storageFromEnv()) : null;
+  const storage = privateItems.length ? storageFromEnv() : null;
   const missing = new Set((await Promise.all(privateItems.map(async (m) => ((await storage!.exists("media-private", m.r2Key).catch(() => false)) ? null : m.id)))).filter(Boolean));
   return (
     <>
@@ -58,7 +58,7 @@ export default async function MediaPage() {
       )}
       <DataTable locale={p.adminLocale} columns={[t("sections.image"), t("media.altAr"), t("media.altEn"), t("app.actions")]} rows={items.map((m) => ({
         id: m.id, search: `${m.alt.ar} ${m.alt.en} ${m.r2Key}`, archived: !!m.archivedAt, cells: [
-          <div key="preview" className="flex items-center gap-3"><img src={mediaSrc(m.r2Key)} alt={m.alt[p.adminLocale]} className="h-16 w-20 rounded-md bg-sand-soft object-contain" loading="lazy" /><span className="text-xs text-brand-ink/60">{t("media.dimensions", { w: m.width, h: m.height, kb: Math.round(m.bytes / 1024) })}{m.archivedAt && <span className={ui.badgeMuted}>{t("app.archived")}</span>}</span></div>,
+          <div key="preview" className="flex items-center gap-3"><img src={mediaSrc(m.r2Key, { width: 256 })} alt={m.alt[p.adminLocale]} className="h-16 w-20 rounded-md bg-sand-soft object-contain" loading="lazy" /><span className="text-xs text-brand-ink/60">{t("media.dimensions", { w: m.width, h: m.height, kb: Math.round(m.bytes / 1024) })}{m.archivedAt && <span className={ui.badgeMuted}>{t("app.archived")}</span>}</span></div>,
           <p key="ar" dir="rtl">{m.alt.ar}</p>, <p key="en" dir="ltr">{m.alt.en}</p>,
           <details key="edit" className="admin-disclosure"><summary className="admin-editor-summary">{t("ux.editMetadata")}</summary><div className="min-w-64 space-y-4"><fieldset disabled={!can(p, "media.edit")}>
             <ActionForm action={mediaAltAction} dict={dict} errorPrefix="content.error." submit={t("app.save")} hidden={{ id: m.id }}>

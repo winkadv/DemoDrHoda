@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/server/db/client";
 import { authorize } from "@/server/rbac/guard";
-import { createStorage, storageFromEnv } from "@/server/media/storage";
+import { storageFromEnv } from "@/server/media/storage";
 import {
   saveArticle, saveFaq, saveMediaAlt, savePageTexts, saveTestimonial, saveUiString, setArticleArchived, setArticlePublished, setFaqArchived, setFaqPublished,
   setMediaArchived, setTestimonialArchived, setTestimonialPublished, uploadMedia, type Saved,
@@ -95,7 +95,7 @@ export async function mediaUploadAction(_prev: FormState, f: FormData): Promise<
   const file = f.get("file");
   if (!(file instanceof File)) return { error: "badType" };
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const res = await uploadMedia(db(), p, { bytes, altAr: str(f, "altAr"), altEn: str(f, "altEn"), patientPhoto: flag(f, "patientPhoto"), consentDate: str(f, "consentDate") }, createStorage(storageFromEnv()));
+  const res = await uploadMedia(db(), p, { bytes, altAr: str(f, "altAr"), altEn: str(f, "altEn"), patientPhoto: flag(f, "patientPhoto"), consentDate: str(f, "consentDate") }, storageFromEnv());
   return finish(res, "/admin/media");
 }
 

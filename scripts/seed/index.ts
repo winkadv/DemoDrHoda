@@ -7,13 +7,13 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "../../src/server/db/schema";
-import { createStorage, storageFromEnv } from "../../src/server/media/storage";
+import { storageFromEnv } from "../../src/server/media/storage";
 import { seed } from "./seed";
 
 const url = process.env.DATABASE_URL;
 if (!url) { console.error("DATABASE_URL is required"); process.exit(1); }
 const report = process.argv.includes("--report");
-const storage = process.argv.includes("--no-media") ? null : createStorage(storageFromEnv());
+const storage = process.argv.includes("--no-media") ? null : storageFromEnv();
 
 const pool = new Pool({ connectionString: url });
 try {
