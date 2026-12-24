@@ -3,9 +3,10 @@ import type { Locale } from "@/lib/i18n/locales";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbs, clinic as clinicNode, faqPage, ids, webPage } from "@/lib/seo/jsonld";
-import { readContacts, telLink, waLink } from "@/lib/content/settings";
+import { displayPhone, readContacts, telLink, waLink } from "@/lib/content/settings";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CLINIC_REGION, clinicCity } from "@/lib/seo/entity";
 import { FaqSection } from "@/components/sections/Later";
 import { CredsStrip, PageIntro, TechniqueLinks } from "@/components/templates/Inner";
 import { flip, h2, link, wrap } from "@/components/c1/styles";
@@ -54,7 +55,6 @@ export default async function ClinicPage({ params }: Props) {
   const phone = cl.phoneE164 ?? global.phoneE164;
   const tel = telLink(phone);
   const wa = waLink(cl.whatsappE164 ?? global.whatsappE164);
-  const map = cl.mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cl.mapQuery)}`;
   const path = routes.clinic(locale, cl.slug);
   const ownFaqs = faqs.filter((f) => f.clinicId === cl.id);
   const items = site.techniques.map((x) => ({ key: x.key, href: routes.technique(locale, x.slug), brandName: x.brandName, tag: x.tag }));
@@ -65,7 +65,6 @@ export default async function ClinicPage({ params }: Props) {
         <PageIntro locale={locale} eyebrow={clinicsPage?.title ?? brand} title={cl.name} lead={cl.description}>
           <div className="c1-clinic__actions mt-[40px] flex flex-wrap gap-[8px_24px]">
             <button className={link.base} data-book data-clinic={cl.key}>{t(L(ui["clinic.choose"]))}<Icon name="arrow-right" className={flip} /></button>
-            <a className={link.base} href={map} target="_blank" rel="noopener"><Icon name="map-pin" />{t(L(ui["clinic.directions"]))}</a>
             {tel && <a className={link.base} data-tel href={tel}><Icon name="phone" />{t(footer.call)}</a>}
             {wa && <a className={link.base} data-wa href={wa} target="_blank" rel="noopener"><WaIcon />{t(footer.whatsapp)}</a>}
             {cl.gbpUrl && <a className={link.base} href={cl.gbpUrl} target="_blank" rel="noopener">{t(L(ui["clinic.profile"]))}</a>}
@@ -75,7 +74,7 @@ export default async function ClinicPage({ params }: Props) {
           { k: L(ui["clinic.days"]), v: t(L(cl.daysLabel)) },
           { k: L(ui["clinic.appointments"]), v: t(L(cl.hoursLabel)) },
           ...(cl.address ? [{ k: L(ui["clinic.address"]), v: t(L(cl.address)) }] : []),
-          ...(phone ? [{ k: footer.call, v: <a href={tel!} dir="ltr">{phone}</a> }] : []),
+          ...(phone ? [{ k: footer.call, v: <a href={tel!} dir="ltr">{displayPhone(phone)}</a> }] : []),
         ]} />
         <section className="c1-index py-section">
           <div className={wrap}>
@@ -92,6 +91,7 @@ export default async function ClinicPage({ params }: Props) {
           siteUrl, slug: cl.slug, path, name: cl.name, description: cl.description, mapUrl: cl.mapUrl, gbpUrl: cl.gbpUrl, telephone: phone,
           hours: cl.hours.map((h) => ({ weekday: h.weekday, opensAt: String(h.opensAt), closesAt: String(h.closesAt) })),
           serviceSlugs: site.techniques.map((x) => x.slug),
+          locality: clinicCity(cl.name), region: CLINIC_REGION[cl.key]?.[locale], streetAddress: cl.address, lat: cl.lat, lng: cl.lng,
         }),
         ...(ownFaqs.some((f) => f.primaryPage === "clinic") ? [faqPage(siteUrl, path, locale, ownFaqs.filter((f) => f.primaryPage === "clinic").map((f) => ({ question: f.question, answer: f.shortAnswer })))] : []),
         breadcrumbs(siteUrl, [{ name: brand, path: routes.home(locale) }, { name: clinicsPage?.title ?? "", path: routes.clinics(locale) }, { name: cl.name, path }]),
