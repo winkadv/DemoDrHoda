@@ -56,8 +56,9 @@ export function invalidationFor(change: Change): Invalidation {
       if (change.clinicSlugs) add(...both((l) => routes.clinic(l, change.clinicSlugs![l])));
       break;
     case "article":
+      // "/*": the first or last article adds or removes the Journal menu link on every page.
       t.add(tags.article(change.id)); t.add(tags.articles); t.add(tags.articleCategory(change.categoryKey)); seo();
-      add(...both(routes.home), ...both((l) => routes.journal(l)), ...both((l) => routes.category(l, change.categorySlugs[l])), ...both(routes.feed));
+      add("/*", ...both(routes.home), ...both((l) => routes.journal(l)), ...both((l) => routes.category(l, change.categorySlugs[l])), ...both(routes.feed));
       for (const l of LOCALES) if (change.slugs[l]) add(routes.article(l, change.slugs[l]!));
       break;
     case "section":
@@ -79,9 +80,10 @@ export function invalidationFor(change: Change): Invalidation {
       add("/*");
       break;
     case "testimonials":
+      // The first or last review also adds or removes the menu link, which is on every page ("/*").
       // Homepage section, the results pages and technique pages show testimonials (v0.5).
       t.add(tags.testimonials); seo();
-      add(...both(routes.home), ...both((l) => routes.results(l)), ...both(routes.techniques));
+      add("/*", ...both(routes.home), ...both((l) => routes.results(l)), ...both(routes.techniques));
       break;
     case "process":
       t.add(tags.process);
