@@ -164,9 +164,10 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
       });
     }
 
-    /* ---------------- before / after images: arrows move the row */
+    /* ---------------- before / after images: arrows move the row, a click enlarges the image */
     const track = $("[data-shots-track]") as HTMLElement | null;
-    if (track) {
+    const box = $("[data-shotbox]") as HTMLDialogElement | null;
+    if (track && box) {
       const nav = $("[data-shots-nav]") as HTMLElement | null;
       const moves = $$("[data-shots-step]") as HTMLButtonElement[];
       // scrollLeft runs from 0 to negative in Arabic, so distances are compared without the sign.
@@ -188,6 +189,41 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
           track.scrollBy({ left: Number(b.dataset.shotsStep) * step * view, behavior: RM ? "auto" : "smooth" });
         });
       }
+      const full = $$("[data-shot-full]");
+      let shown = 0;
+      const show = (i: number) => { shown = (i + full.length) % full.length; full.forEach((el, k) => { el.hidden = k !== shown; }); };
+      // The box eases in and out with its backdrop; moving to another image fades it in.
+      const soft = "cubic-bezier(.16,1,.3,1)";
+      let closing = false;
+      const ease = (open: boolean) => {
+        const hidden = { opacity: 0, transform: "translateY(24px) scale(.94)" }, seen = { opacity: 1, transform: "none" };
+        const time = { duration: open ? 550 : 300, easing: open ? soft : "cubic-bezier(.4,0,.2,1)", fill: open ? "none" as const : "forwards" as const };
+        const fade = open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }];
+        return [box.animate(open ? [hidden, seen] : [seen, hidden], time), box.animate(fade, { ...time, pseudoElement: "::backdrop" })];
+      };
+      const openBox = (i: number) => { show(i); box.showModal(); if (!RM) ease(true); };
+      const closeBox = () => {
+        if (closing || !box.open) return;
+        if (RM) { box.close(); return; }
+        closing = true;
+        const running = ease(false);
+        const done = () => { closing = false; box.close(); running.forEach((a) => a.cancel()); };
+        running[0]!.finished.then(done, () => { closing = false; });
+      };
+      const step = (by: number) => {
+        if (closing) return;
+        show(shown + by);
+        if (!RM) full[shown]!.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: soft });
+      };
+      for (const b of $$("[data-shot]")) on(b, "click", () => openBox(Number(b.dataset.shot)));
+      for (const b of $$("[data-shot-step]")) on(b, "click", () => step(Number(b.dataset.shotStep)));
+      on($("[data-shot-close]"), "click", closeBox);
+      on(box, "click", (e) => { if (e.target === box) closeBox(); });
+      on(box, "cancel", (e) => { e.preventDefault(); closeBox(); });
+      on(box, "keydown", (e) => {
+        const key = (e as KeyboardEvent).key;
+        if (full.length > 1 && (key === "ArrowLeft" || key === "ArrowRight")) step((key === "ArrowRight") !== rtl ? 1 : -1);
+      });
     }
 
     /* ---------------- process steps: the step on the reading line is highlighted. Observed live, so
