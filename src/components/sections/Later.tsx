@@ -49,6 +49,57 @@ type Testimonial = { id: string; quote: Localized; displayName: Localized; brand
 const REVIEWS_PER_VIEW = 3;
 const pageBtn = "min-w-[40px] h-[40px] px-[12px] inline-grid place-items-center text-[14px] [border:1px_solid_var(--teal-15)] [transition:background_.3s,color_.3s,border-color_.3s] hover:[border-color:var(--teal-50)] aria-[current=true]:bg-teal aria-[current=true]:text-sand aria-[current=true]:[border-color:var(--teal)]";
 
+type ResultImage = { id: string; key: string; width: number; height: number };
+
+/**
+ * Before/after images: each is one finished picture holding both photos, shown whole and with no
+ * patient details. A swipeable row on the homepage, a grid on /results; a click enlarges it.
+ */
+function ResultImages({ site, images, grid }: { site: SiteData; images: ResultImage[]; grid: boolean }) {
+  const L = (ar: string, en: string) => (site.locale === "ar" ? ar : en);
+  const num = (n: number) => (site.locale === "ar" ? n.toLocaleString("ar-EG") : String(n));
+  const alt = (i: number) => L(`نتيجة ${num(i + 1)}: صورة قبل وبعد`, `Result ${num(i + 1)}: before and after`);
+  const caption = (site.sections.results as unknown as { caption: Localized }).caption;
+  const round = "w-[48px] h-[48px] grid place-items-center text-[18px] text-teal [border:1px_solid_var(--teal-15)] [transition:background_.3s,color_.3s,opacity_.3s] hover:bg-teal hover:text-sand disabled:opacity-[.3] disabled:pointer-events-none";
+  const layout = grid
+    ? "grid grid-cols-3 gap-[clamp(14px,2vw,28px)] max-960:grid-cols-2 max-520:grid-cols-[1fr]"
+    : "flex gap-[clamp(14px,2vw,28px)] overflow-x-auto [scroll-snap-type:x_mandatory] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>li]:shrink-0 [&>li]:[scroll-snap-align:start] [&>li]:w-[calc((100%-2*clamp(14px,2vw,28px))/3)] max-960:[&>li]:w-[calc((100%-clamp(14px,2vw,28px))/2)] max-520:[&>li]:w-[84%]";
+  return (
+    <div className="c1-shots mt-[56px]" data-shots>
+      <ul className={`list-none m-0 p-0 ${layout}`} data-shots-track>
+        {images.map((m, i) => (
+          <li key={m.id}>
+            <button type="button" className="group/shot relative block w-full overflow-hidden aspect-[4/5] bg-sand-soft [border:1px_solid_var(--teal-15)] cursor-zoom-in focus-visible:[outline:2px_solid_var(--teal)] focus-visible:[outline-offset:-4px]" data-shot={i} aria-haspopup="dialog" aria-label={`${L("تكبير", "Enlarge")} ${alt(i)}`}>
+              <img className="w-full h-full object-contain [transition:transform_.8s_var(--ease)] group-hover/shot:[transform:scale(1.025)]" {...mediaImg(m, "resultCard")} width={m.width} height={m.height} alt={alt(i)} loading="lazy" draggable={false} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-[20px] flex items-center justify-between gap-[20px]">
+        <p className="text-[13px] opacity-[.65]">{caption[site.locale]}</p>
+        {!grid && images.length > 1 && (
+          <div className="flex gap-[8px] shrink-0" data-shots-nav>
+            <button type="button" className={round} data-shots-step="-1" aria-label={L("النتائج السابقة", "Previous results")}><Icon name="arrow-left" className={flip} /></button>
+            <button type="button" className={round} data-shots-step="1" aria-label={L("النتائج التالية", "Next results")}><Icon name="arrow-right" className={flip} /></button>
+          </div>
+        )}
+      </div>
+      <dialog className="c1-shotbox m-auto p-0 border-0 bg-transparent max-w-none max-h-none w-fit h-fit backdrop:bg-[rgb(10_40_38/.82)]" data-shotbox aria-label={L("صورة قبل وبعد", "Before and after image")}>
+        <div className="flex flex-col bg-sand">
+          {images.map((m, i) => <img key={m.id} className="block object-contain w-[min(94vw,720px,calc((100dvh-110px)*.8))] aspect-[4/5]" {...mediaImg(m, "resultFull")} alt={alt(i)} loading="lazy" data-shot-full={i} hidden />)}
+          <div className="flex items-center justify-between p-[8px] [border-top:1px_solid_var(--teal-15)]">
+            <div className="flex gap-[8px]">{images.length > 1 && <>
+              <button type="button" className={round} data-shot-step="-1" aria-label={L("النتيجة السابقة", "Previous result")}><Icon name="arrow-left" className={flip} /></button>
+              <button type="button" className={round} data-shot-step="1" aria-label={L("النتيجة التالية", "Next result")}><Icon name="arrow-right" className={flip} /></button>
+            </>}</div>
+            <button type="button" className={round} data-shot-close aria-label={L("إغلاق", "Close")}><Icon name="x" /></button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  );
+}
+
 /** section.c1-results */
 /** `allHref` null hides "See all results" (on the results page itself). */
 export function Results({ site, testimonials, allHref, children }: { site: SiteData; testimonials: Testimonial[]; allHref: string | null; children?: ReactNode }) {
