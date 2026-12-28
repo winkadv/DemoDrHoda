@@ -2,8 +2,7 @@ import { env } from "@/env";
 import { routes } from "@/lib/routes";
 import { buildSitemapXml, type SitemapEntry } from "@/lib/seo/sitemap";
 import type { Locale } from "@/lib/i18n/locales";
-import { pageCount } from "@/lib/pagination";
-import { RESULTS_PAGE_SIZE } from "@/lib/results";
+import { resultsPages } from "@/lib/results";
 import * as c from "@/server/content/cached";
 
 /**
@@ -27,9 +26,9 @@ export async function GET() {
     const alternates = { ...(ar && !ar.noindex ? { ar: route("ar") } : {}), ...(en && !en.noindex ? { en: route("en") } : {}) };
     if (Object.keys(alternates).length) entries.push({ alternates, lastmod: String((en ?? ar)!.contentUpdatedAt) });
   }
-  // Results: listed once there is a review, one entry per numbered page.
-  const testimonials = await c.getTestimonials(false);
-  if (testimonials.length) for (let n = 1; n <= pageCount(testimonials.length, RESULTS_PAGE_SIZE); n++) entries.push({ alternates: both((l) => routes.results(l, n)) });
+  // Results: listed once there is a review or a before/after image, one entry per numbered page.
+  const [testimonials, results] = await Promise.all([c.getTestimonials(false), c.getResults()]);
+  if (testimonials.length || results.length) for (let n = 1; n <= resultsPages(testimonials.length, results.length); n++) entries.push({ alternates: both((l) => routes.results(l, n)) });
   const [clinicsAr, clinicsEn] = await Promise.all([c.getClinics("ar"), c.getClinics("en")]);
   for (const cl of clinicsEn) {
     const ar = clinicsAr.find((x) => x.key === cl.key);
