@@ -102,7 +102,7 @@ function ResultImages({ site, images, grid }: { site: SiteData; images: ResultIm
 
 /** section.c1-results */
 /** `allHref` null hides "See all results" (on the results page itself). */
-export function Results({ site, testimonials, allHref, children }: { site: SiteData; testimonials: Testimonial[]; allHref: string | null; children?: ReactNode }) {
+export function Results({ site, testimonials, images = [], allHref, as: Heading = "h2", children }: { site: SiteData; testimonials: Testimonial[]; images?: ResultImage[]; allHref: string | null; as?: "h1" | "h2"; children?: ReactNode }) {
   const t = makeT(site.locale);
   const c = site.sections.results as unknown as { h2: Localized; before: { label: Localized; note: Localized }; after: { label: Localized; note: Localized }; sliderLabel: string; caption: Localized; allLink: Localized };
   const tag = site.techniques.find((x) => x.isCore)?.brandName ?? "";
@@ -112,13 +112,18 @@ export function Results({ site, testimonials, allHref, children }: { site: SiteD
   // One before/after pair per patient. Until a real pair exists, every review shows the placeholder.
   const real = testimonials.filter((r) => photo(r.beforeMediaId) && photo(r.afterMediaId));
   const slides: (Testimonial | null)[] = real.length ? real : testimonials.length ? testimonials : [null];
+  // The images carry the section; the slider joins them only for reviews that have their own photos.
+  const slider = !images.length || real.length > 0;
+  const allLink = allHref && <a className={link.base} href={allHref}>{t(c.allLink)}<Icon name="arrow-right" className={flip} /></a>;
   const pages = allHref ? Math.ceil(testimonials.length / REVIEWS_PER_VIEW) : 1;
   return (
-    <section className={`c1-results ${sec} [border-top:1px_solid_var(--teal-15)]`} id="c1-results">
+    <section className={`c1-results ${sec} ${Heading === "h1" ? "pt-[clamp(130px,14vw,190px)]" : "[border-top:1px_solid_var(--teal-15)]"}`} id="c1-results">
       <div className={wrap}>
-        <h2 className={h2} data-fade>{t(c.h2)}</h2>
-        <div className="c1-results__grid mt-[56px] grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-[clamp(40px,6vw,100px)] [align-items:start] max-860:grid-cols-[1fr] [&_figcaption]:mt-[14px] [&_figcaption]:text-[13px] [&_figcaption]:opacity-[.65]">
-          <figure className="c1-gallery" data-gallery>
+        <Heading className={h2} data-fade>{t(c.h2)}</Heading>
+        {images.length > 0 && <ResultImages site={site} images={images} grid={!allHref} />}
+        {images.length > 0 && !testimonials.length && <div className="mt-[28px]">{allLink}{children}</div>}
+        {(testimonials.length > 0 || !images.length) && <div className={`c1-results__grid mt-[56px] grid ${slider ? "grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "grid-cols-[1fr]"} gap-[clamp(40px,6vw,100px)] [align-items:start] max-860:grid-cols-[1fr] [&_figcaption]:mt-[14px] [&_figcaption]:text-[13px] [&_figcaption]:opacity-[.65]`}>
+          {slider && <figure className="c1-gallery" data-gallery>
             {slides.map((r, i) => (
               <div key={r?.id ?? "placeholder"} className="c1-ba relative aspect-[4/5] overflow-hidden [--pos:50%] select-none" data-ba hidden={i > 0} data-result={r?.id ?? ""}>
                 <div className="c1-ba__img c1-ba__before absolute inset-0 flex flex-col justify-end rtl:items-end rtl:text-end gap-[4px] p-[22px] text-[13px] text-teal-ink [background:repeating-linear-gradient(135deg,transparent_0_14px,var(--teal-08)_14px_15px),var(--sand-soft)] [&_i]:text-[28px] [&_i]:text-teal [&_i]:mb-[6px] [&_small]:opacity-[.6] [&_b]:max-w-[44%] [&_small]:max-w-[44%]">{photo(r?.beforeMediaId)
@@ -144,10 +149,10 @@ export function Results({ site, testimonials, allHref, children }: { site: SiteD
               </div>
             )}
             <figcaption>{t(c.caption)}</figcaption>
-          </figure>
+          </figure>}
           <div className="c1-reviews [&_blockquote]:py-[30px] [&_blockquote]:px-0 [&_blockquote]:[border-bottom:1px_solid_var(--teal-15)] [&_blockquote:first-child]:pt-0 [&_blockquote_p]:text-[clamp(20px,1.8vw,26px)] [&_blockquote_p]:font-[300] [&_blockquote_p]:leading-[1.5] [&_blockquote_p]:tracking-[-.01em] [&_blockquote_p]:text-teal ar:[&_blockquote_p]:leading-[1.8] [&_footer]:mt-[16px] [&_footer]:flex [&_footer]:justify-between [&_footer]:items-center [&_footer]:gap-[12px] [&_footer]:flex-wrap [&_footer]:text-[14px] [&_footer_b]:font-[500] [&_footer>span]:py-[4px] [&_footer>span]:px-[10px] [&_footer>span]:[border:1px_solid_var(--teal-15)] [&_footer>span]:text-[12px] [&_footer>span]:text-teal [&_.link]:mt-[28px]" data-stagger>
             {testimonials.map((r, i) => {
-              const linked = slides.length > 1 && slides.includes(r);
+              const linked = slider && slides.length > 1 && slides.includes(r);
               return (
                 <blockquote key={r.id} className="relative [&.is-active_p]:[text-decoration:underline] [&.is-active_p]:[text-decoration-thickness:1px] [&.is-active_p]:[text-underline-offset:6px] [&:has(button):hover_p]:text-teal-ink" data-review={r.id} data-review-page={pages > 1 ? Math.floor(i / REVIEWS_PER_VIEW) : undefined} hidden={pages > 1 && i >= REVIEWS_PER_VIEW}>
                   <p>{t(r.quote)}</p>
@@ -165,10 +170,10 @@ export function Results({ site, testimonials, allHref, children }: { site: SiteD
                 {Array.from({ length: pages }, (_, i) => <button key={i} type="button" className={pageBtn} data-review-go={i} aria-current={i === 0} aria-label={`${L("صفحة", "Page")} ${num(i + 1)}`}>{num(i + 1)}</button>)}
               </nav>
             )}
-            {allHref && <a className={link.base} href={allHref}>{t(c.allLink)}<Icon name="arrow-right" className={flip} /></a>}
+            {allLink}
             {children}
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );
