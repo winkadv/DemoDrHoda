@@ -6,7 +6,7 @@ import { db } from "@/server/db/client";
 import { authorize } from "@/server/rbac/guard";
 import { storageFromEnv } from "@/server/media/storage";
 import {
-  saveArticle, saveFaq, saveMediaAlt, savePageTexts, saveTestimonial, saveUiString, setArticleArchived, setArticlePublished, setFaqArchived, setFaqPublished,
+  addResult, setResult, saveArticle, saveFaq, saveMediaAlt, savePageTexts, saveTestimonial, saveUiString, setArticleArchived, setArticlePublished, setFaqArchived, setFaqPublished,
   setMediaArchived, setTestimonialArchived, setTestimonialPublished, uploadMedia, type Saved,
 } from "@/server/admin/content";
 import { applyChange } from "@/server/revalidate/apply";
@@ -39,6 +39,27 @@ export async function testimonialPublishAction(_prev: FormState, f: FormData): P
 export async function testimonialArchiveAction(_prev: FormState, f: FormData): Promise<FormState> {
   const p = await authorize("testimonial.delete");
   return finish(await setTestimonialArchived(db(), p, str(f, "id"), str(f, "archived") === "1"), `/admin/testimonials/${str(f, "id")}`);
+}
+
+/** Several before/after images at once. Those added before a failing file stay, and are listed below the form. */
+export async function resultAddAction(_prev: FormState, f: FormData): Promise<FormState> {
+  const p = await authorize("result.create");
+  const files = f.getAll("files").filter((x): x is File => x instanceof File && x.size > 0);
+  if (!files.length) return { error: "badType" };
+  const store = storageFromEnv();
+  let state: FormState = { ok: true };
+  for (const file of files) {
+    const res = await addResult(db(), p, { bytes: new Uint8Array(await file.arrayBuffer()), consentDate: str(f, "consentDate") }, store);
+    if (res.ok) applyChange(res.change);
+    else state = { error: res.error };
+  }
+  revalidatePath("/admin/results");
+  return state;
+}
+
+export async function resultSetAction(_prev: FormState, f: FormData): Promise<FormState> {
+  const p = await authorize("result.view");
+  return finish(await setResult(db(), p, str(f, "id"), str(f, "to") as Parameters<typeof setResult>[3]), "/admin/results");
 }
 
 const articleSide = (f: FormData, l: "ar" | "en") => ({ title: str(f, `${l}.title`), slug: str(f, `${l}.slug`), excerpt: str(f, `${l}.excerpt`), body: str(f, `${l}.body`), metaTitle: str(f, `${l}.metaTitle`), metaDescription: str(f, `${l}.metaDescription`) });
