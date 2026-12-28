@@ -9,7 +9,7 @@ import { seed } from "../../scripts/seed/seed";
 import { createAccount } from "@/server/auth/accounts";
 import { loadPrincipal, type Principal } from "@/server/rbac/principal";
 import {
-  articleCategories, listArticlesAdmin, listMediaAdmin, listPagesAdmin, saveArticle, saveFaq, savePageTexts, saveTestimonial, saveUiString,
+  addResult, setMediaArchived, setResult, articleCategories, listArticlesAdmin, listMediaAdmin, listPagesAdmin, saveArticle, saveFaq, savePageTexts, saveTestimonial, saveUiString,
   setArticleArchived, setArticlePublished, setFaqPublished, setTestimonialArchived, setTestimonialPublished, uploadMedia,
 } from "@/server/admin/content";
 import { uuidv7 } from "@/server/db/uuid";
@@ -68,6 +68,37 @@ describe("reviews and the launch blocker", () => {
     expect(r.out).toMatch(/No sample content is published/);
     expect(r.ok).toBe(true);
     expect((await db.select().from(s.testimonial).where(eq(s.testimonial.isSample, true))).length).toBe(3);
+  });
+});
+
+describe("before/after images", () => {
+  const store = { put: async () => {} };
+  const image = async (color: string) => new Uint8Array(await sharp({ create: { width: 108, height: 135, channels: 3, background: color } }).png().toBuffer());
+  const shown = async () => (await q.loadResults(db)).map((r) => r.id);
+
+  it("need only the image and a consent date, and are published newest first", async () => {
+    expect(await addResult(db, editor, { bytes: await image("red"), consentDate: "" }, store)).toEqual({ ok: false, error: "photoConsentRequired" });
+    expect(await addResult(db, author, { bytes: await image("red"), consentDate: "2026-12-01" }, store)).toEqual({ ok: false, error: "notFound" });
+    const a = await addResult(db, editor, { bytes: await image("red"), consentDate: "2026-12-01" }, store);
+    const b = await addResult(db, editor, { bytes: await image("blue"), consentDate: "2026-12-01" }, store);
+    if (!a.ok || !b.ok) throw new Error("not added");
+    expect(await shown()).toEqual([b.id, a.id]);
+    expect((await q.loadResults(db))[0]).toMatchObject({ width: 108, height: 135 });
+    expect(await addResult(db, editor, { bytes: await image("red"), consentDate: "2026-12-01" }, store)).toEqual({ ok: false, error: "duplicateResult" });
+
+    expect((await setResult(db, editor, a.id, "first")).ok).toBe(true);
+    expect(await shown()).toEqual([a.id, b.id]);
+    expect((await setResult(db, editor, a.id, "unpublish")).ok).toBe(true);
+    expect(await shown()).toEqual([b.id]);
+    expect((await setResult(db, editor, a.id, "publish")).ok).toBe(true);
+    expect((await setResult(db, editor, b.id, "archive")).ok).toBe(true);
+    expect(await shown()).toEqual([a.id]);
+    expect(await setResult(db, author, a.id, "archive")).toEqual({ ok: false, error: "notFound" });
+    expect(await setResult(db, editor, a.id, "toString" as "first")).toEqual({ ok: false, error: "notFound" });
+    // Archiving the image itself takes the result off the site too.
+    const [row] = await db.select().from(s.resultCase).where(eq(s.resultCase.id, a.id));
+    expect((await setMediaArchived(db, owner, row!.posterMediaId!, true)).ok).toBe(true);
+    expect(await shown()).toEqual([]);
   });
 });
 
