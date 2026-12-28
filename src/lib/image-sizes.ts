@@ -14,6 +14,8 @@ export const IMAGE_SIZES = {
   processFigure: "(max-width: 1440px) 38vw, 545px",
   journalFeature: "(max-width: 960px) 90vw, (max-width: 1440px) 47vw, 670px",
   beforeAfter: "(max-width: 960px) 90vw, (max-width: 1440px) 40vw, 560px",
+  resultCard: "(max-width: 520px) 90vw, (max-width: 960px) 45vw, (max-width: 1440px) 30vw, 420px",
+  resultFull: "(max-width: 860px) 94vw, 720px",
   navLogo: "104px",
   footerLogo: "128px",
   closingFace: "178px",
