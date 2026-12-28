@@ -27,6 +27,11 @@ describe("invalidation graph additions (v0.5)", () => {
     const { paths } = invalidationFor({ type: "section", pageKey: "home" });
     for (const p of ["/ar", "/en", "/ar/about", "/en/process", "/en/results", "/ar/techniques/compare", "/en/techniques/which-elite-suits-me"]) expect(paths).toContain(p);
   });
+  it("before/after images refresh home, results, the menu on every page and the sitemap", () => {
+    const r = invalidationFor({ type: "results" });
+    expect(r.tags).toEqual(expect.arrayContaining(["results", "media", "sitemap"]));
+    expect(r.paths).toEqual(expect.arrayContaining(["/*", "/ar", "/ar/results"]));
+  });
   it("testimonials refresh home, results and the sitemap; process refreshes home and /process", () => {
     const tm = invalidationFor({ type: "testimonials" });
     expect(tm.tags).toEqual(expect.arrayContaining(["testimonials", "sitemap"]));
