@@ -94,6 +94,52 @@ export async function setTestimonialArchived(db: Db, p: Principal, id: string, a
   return { ok: true, id, change: { type: "testimonials" } };
 }
 
+/* ------------------------------------------------------------------ before/after images (results) */
+
+export async function listResultsAdmin(db: Db) {
+  return db.select({ r: s.resultCase, key: s.media.r2Key, signedOn: s.consentRecord.signedOn }).from(s.resultCase)
+    .innerJoin(s.media, eq(s.media.id, s.resultCase.posterMediaId))
+    .leftJoin(s.consentRecord, eq(s.consentRecord.id, s.resultCase.consentRecordId))
+    .orderBy(asc(s.resultCase.sort), desc(s.resultCase.createdAt));
+}
+
+/** One finished before/after image, published right away. Needs the photo consent date, no patient details. */
+export async function addResult(db: Db, p: Principal, file: { bytes: Uint8Array; consentDate: string }, store: Parameters<typeof uploadMedia>[3]): Promise<Saved> {
+  if (!can(p, "result.create") || !can(p, "result.publish")) return { ok: false, error: "notFound" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(file.consentDate)) return { ok: false, error: "photoConsentRequired" };
+  const up = await uploadMedia(db, p, { bytes: file.bytes, altAr: "صورة قبل وبعد", altEn: "Before and after" }, store);
+  if (!up.ok) return up;
+  // The upload returns the existing row for a file seen before: it must be usable here, and not already a result.
+  const [m] = await db.select({ id: s.media.id }).from(s.media).where(and(eq(s.media.id, up.id), eq(s.media.bucket, "public"), isNull(s.media.archivedAt)));
+  if (!m) return { ok: false, error: "imageUnavailable" };
+  const [used] = await db.select({ id: s.resultCase.id }).from(s.resultCase).where(eq(s.resultCase.posterMediaId, m.id));
+  if (used) return { ok: false, error: "duplicateResult" };
+  const [consent] = await db.insert(s.consentRecord).values({ subjectLabel: "before/after image", scope: "photo", signedOn: file.consentDate }).returning({ id: s.consentRecord.id });
+  const [row] = await db.insert(s.resultCase).values({ posterMediaId: m.id, consentRecordId: consent!.id, status: "published", sort: await firstSort(db) }).returning({ id: s.resultCase.id });
+  await audit(db, { actorId: p.userId, action: "result.created", entityType: "result", entityId: row!.id });
+  return { ok: true, id: row!.id, change: { type: "results" } };
+}
+
+/** New images, and "show first", go before the current first one. */
+async function firstSort(db: Db) {
+  const [first] = await db.select({ sort: s.resultCase.sort }).from(s.resultCase).orderBy(asc(s.resultCase.sort)).limit(1);
+  return first ? first.sort - 1 : 0;
+}
+
+export async function setResult(db: Db, p: Principal, id: string, to: "publish" | "unpublish" | "first" | "archive" | "restore", now = new Date()): Promise<Saved> {
+  const needs = { publish: "result.publish", unpublish: "result.publish", first: "result.edit", archive: "result.delete", restore: "result.delete" } as const;
+  if (!Object.hasOwn(needs, to) || !can(p, needs[to])) return { ok: false, error: "notFound" };
+  const [row] = await db.select().from(s.resultCase).where(eq(s.resultCase.id, id));
+  if (!row) return { ok: false, error: "notFound" };
+  if (to === "publish" && !row.isSample && !row.consentRecordId) return { ok: false, error: "photoConsentRequired" };
+  const values = to === "publish" ? { status: "published" as const } : to === "unpublish" ? { status: "draft" as const }
+    : to === "first" ? { sort: await firstSort(db) }
+      : to === "archive" ? { archivedAt: now, archivedBy: p.userId } : { archivedAt: null, archivedBy: null };
+  await db.update(s.resultCase).set(values).where(eq(s.resultCase.id, id));
+  await audit(db, { actorId: p.userId, action: `result.${to}`, entityType: "result", entityId: id });
+  return { ok: true, id, change: { type: "results" } };
+}
+
 /* ------------------------------------------------------------------ articles */
 
 export async function listArticlesAdmin(db: Db) {
