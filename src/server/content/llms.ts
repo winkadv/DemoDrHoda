@@ -14,9 +14,9 @@ const PAGES: [string, (l: Locale) => string][] = [
 ];
 
 async function localeData(locale: Locale): Promise<{ data: LlmsLocale; updated: number }> {
-  const [person, home, techniques, clinics, faqs, settings, testimonials, articles, pages] = await Promise.all([
+  const [person, home, techniques, clinics, faqs, settings, testimonials, results, articles, pages] = await Promise.all([
     c.getPerson("dr-hoda-hatem", locale), c.getPage("home", locale), c.getTechniques(locale), c.getClinics(locale), c.getFaqs(locale, false), c.getSettings(),
-    c.getTestimonials(false), c.getArticles(locale, "", 1, 0),
+    c.getTestimonials(false), c.getResults(), c.getArticles(locale, "", 1, 0),
     Promise.all(PAGES.map(([key]) => c.getPage(key, locale))),
   ]);
   const disclaimer = (settings.disclaimer as { text?: Record<Locale, string> } | undefined)?.text?.[locale] ?? "";
@@ -36,7 +36,7 @@ async function localeData(locale: Locale): Promise<{ data: LlmsLocale; updated: 
       })),
       clinics: clinics.map((cl) => ({ path: routes.clinic(locale, cl.slug), name: cl.name, region: CLINIC_REGION[cl.key]?.[locale], days: cl.daysLabel ?? "", hours: cl.hoursLabel ?? "", address: cl.address ?? undefined, phone: cl.phoneE164 ?? readContacts(settings).phoneE164 ?? undefined })),
       pages: PAGES.flatMap(([key, route], n) => {
-        if ((key === "results" && !testimonials.length) || (key === "journal" && !articles.total)) return [];
+        if ((key === "results" && !testimonials.length && !results.length) || (key === "journal" && !articles.total)) return [];
         const p = pages[n];
         return p && !p.noindex ? [{ title: p.metaTitle ?? p.title, path: route(locale), description: p.metaDescription ?? undefined }] : [];
       }),
