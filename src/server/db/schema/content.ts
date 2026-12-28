@@ -179,9 +179,11 @@ export const testimonial = pgTable("testimonial", {
   ...archive,
 });
 
+/** A before/after result. Today one finished image (`posterMediaId`) with no patient details. */
 export const resultCase = pgTable("result_case", {
   id: id(),
-  techniqueId: uuid("technique_id").notNull().references(() => technique.id),
+  techniqueId: uuid("technique_id").references(() => technique.id),
+  posterMediaId: uuid("poster_media_id"),
   beforeMediaId: uuid("before_media_id"),
   afterMediaId: uuid("after_media_id"),
   consentRecordId: uuid("consent_record_id").references(() => consentRecord.id),
