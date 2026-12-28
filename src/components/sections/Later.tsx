@@ -49,9 +49,60 @@ type Testimonial = { id: string; quote: Localized; displayName: Localized; brand
 const REVIEWS_PER_VIEW = 3;
 const pageBtn = "min-w-[40px] h-[40px] px-[12px] inline-grid place-items-center text-[14px] [border:1px_solid_var(--teal-15)] [transition:background_.3s,color_.3s,border-color_.3s] hover:[border-color:var(--teal-50)] aria-[current=true]:bg-teal aria-[current=true]:text-sand aria-[current=true]:[border-color:var(--teal)]";
 
+type ResultImage = { id: string; key: string; width: number; height: number };
+
+/**
+ * Before/after images: each is one finished picture holding both photos, shown whole and with no
+ * patient details. A swipeable row on the homepage, a grid on /results; a click enlarges it.
+ */
+function ResultImages({ site, images, grid }: { site: SiteData; images: ResultImage[]; grid: boolean }) {
+  const L = (ar: string, en: string) => (site.locale === "ar" ? ar : en);
+  const num = (n: number) => (site.locale === "ar" ? n.toLocaleString("ar-EG") : String(n));
+  const alt = (i: number) => L(`نتيجة ${num(i + 1)}: صورة قبل وبعد`, `Result ${num(i + 1)}: before and after`);
+  const caption = (site.sections.results as unknown as { caption: Localized }).caption;
+  const round = "w-[48px] h-[48px] grid place-items-center text-[18px] text-teal [border:1px_solid_var(--teal-15)] [transition:background_.3s,color_.3s,opacity_.3s] hover:bg-teal hover:text-sand disabled:opacity-[.3] disabled:pointer-events-none";
+  const layout = grid
+    ? "grid grid-cols-3 gap-[clamp(14px,2vw,28px)] max-960:grid-cols-2 max-520:grid-cols-[1fr]"
+    : "flex gap-[clamp(14px,2vw,28px)] overflow-x-auto [scroll-snap-type:x_mandatory] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>li]:shrink-0 [&>li]:[scroll-snap-align:start] [&>li]:w-[calc((100%-2*clamp(14px,2vw,28px))/3)] max-960:[&>li]:w-[calc((100%-clamp(14px,2vw,28px))/2)] max-520:[&>li]:w-[84%]";
+  return (
+    <div className="c1-shots mt-[56px]" data-shots>
+      <ul className={`list-none m-0 p-0 ${layout}`} data-shots-track>
+        {images.map((m, i) => (
+          <li key={m.id}>
+            <button type="button" className="group/shot relative block w-full overflow-hidden aspect-[4/5] bg-sand-soft [border:1px_solid_var(--teal-15)] cursor-zoom-in focus-visible:[outline:2px_solid_var(--teal)] focus-visible:[outline-offset:-4px]" data-shot={i} aria-haspopup="dialog" aria-label={`${L("تكبير", "Enlarge")} ${alt(i)}`}>
+              <img className="w-full h-full object-contain [transition:transform_.8s_var(--ease)] group-hover/shot:[transform:scale(1.025)]" {...mediaImg(m, "resultCard")} width={m.width} height={m.height} alt={alt(i)} loading="lazy" draggable={false} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-[20px] flex items-center justify-between gap-[20px]">
+        <p className="text-[13px] opacity-[.65]">{caption[site.locale]}</p>
+        {!grid && images.length > 1 && (
+          <div className="flex gap-[8px] shrink-0" data-shots-nav>
+            <button type="button" className={round} data-shots-step="-1" aria-label={L("النتائج السابقة", "Previous results")}><Icon name="arrow-left" className={flip} /></button>
+            <button type="button" className={round} data-shots-step="1" aria-label={L("النتائج التالية", "Next results")}><Icon name="arrow-right" className={flip} /></button>
+          </div>
+        )}
+      </div>
+      <dialog className="c1-shotbox m-auto p-0 border-0 bg-transparent max-w-none max-h-none w-fit h-fit backdrop:bg-[rgb(10_40_38/.82)]" data-shotbox aria-label={L("صورة قبل وبعد", "Before and after image")}>
+        <div className="flex flex-col bg-sand">
+          {images.map((m, i) => <img key={m.id} className="block object-contain w-[min(94vw,720px,calc((100dvh-110px)*.8))] aspect-[4/5]" {...mediaImg(m, "resultFull")} alt={alt(i)} loading="lazy" data-shot-full={i} hidden />)}
+          <div className="flex items-center justify-between p-[8px] [border-top:1px_solid_var(--teal-15)]">
+            <div className="flex gap-[8px]">{images.length > 1 && <>
+              <button type="button" className={round} data-shot-step="-1" aria-label={L("النتيجة السابقة", "Previous result")}><Icon name="arrow-left" className={flip} /></button>
+              <button type="button" className={round} data-shot-step="1" aria-label={L("النتيجة التالية", "Next result")}><Icon name="arrow-right" className={flip} /></button>
+            </>}</div>
+            <button type="button" className={round} data-shot-close aria-label={L("إغلاق", "Close")}><Icon name="x" /></button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  );
+}
+
 /** section.c1-results */
 /** `allHref` null hides "See all results" (on the results page itself). */
-export function Results({ site, testimonials, allHref, children }: { site: SiteData; testimonials: Testimonial[]; allHref: string | null; children?: ReactNode }) {
+export function Results({ site, testimonials, images = [], allHref, as: Heading = "h2", children }: { site: SiteData; testimonials: Testimonial[]; images?: ResultImage[]; allHref: string | null; as?: "h1" | "h2"; children?: ReactNode }) {
   const t = makeT(site.locale);
   const c = site.sections.results as unknown as { h2: Localized; before: { label: Localized; note: Localized }; after: { label: Localized; note: Localized }; sliderLabel: string; caption: Localized; allLink: Localized };
   const tag = site.techniques.find((x) => x.isCore)?.brandName ?? "";
@@ -61,13 +112,18 @@ export function Results({ site, testimonials, allHref, children }: { site: SiteD
   // One before/after pair per patient. Until a real pair exists, every review shows the placeholder.
   const real = testimonials.filter((r) => photo(r.beforeMediaId) && photo(r.afterMediaId));
   const slides: (Testimonial | null)[] = real.length ? real : testimonials.length ? testimonials : [null];
+  // The images carry the section; the slider joins them only for reviews that have their own photos.
+  const slider = !images.length || real.length > 0;
+  const allLink = allHref && <a className={link.base} href={allHref}>{t(c.allLink)}<Icon name="arrow-right" className={flip} /></a>;
   const pages = allHref ? Math.ceil(testimonials.length / REVIEWS_PER_VIEW) : 1;
   return (
-    <section className={`c1-results ${sec} [border-top:1px_solid_var(--teal-15)]`} id="c1-results">
+    <section className={`c1-results ${sec} ${Heading === "h1" ? "pt-[clamp(130px,14vw,190px)]" : "[border-top:1px_solid_var(--teal-15)]"}`} id="c1-results">
       <div className={wrap}>
-        <h2 className={h2} data-fade>{t(c.h2)}</h2>
-        <div className="c1-results__grid mt-[56px] grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-[clamp(40px,6vw,100px)] [align-items:start] max-860:grid-cols-[1fr] [&_figcaption]:mt-[14px] [&_figcaption]:text-[13px] [&_figcaption]:opacity-[.65]">
-          <figure className="c1-gallery" data-gallery>
+        <Heading className={h2} data-fade>{t(c.h2)}</Heading>
+        {images.length > 0 && <ResultImages site={site} images={images} grid={!allHref} />}
+        {images.length > 0 && !testimonials.length && <div className="mt-[28px]">{allLink}{children}</div>}
+        {(testimonials.length > 0 || !images.length) && <div className={`c1-results__grid mt-[56px] grid ${slider ? "grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" : "grid-cols-[1fr]"} gap-[clamp(40px,6vw,100px)] [align-items:start] max-860:grid-cols-[1fr] [&_figcaption]:mt-[14px] [&_figcaption]:text-[13px] [&_figcaption]:opacity-[.65]`}>
+          {slider && <figure className="c1-gallery" data-gallery>
             {slides.map((r, i) => (
               <div key={r?.id ?? "placeholder"} className="c1-ba relative aspect-[4/5] overflow-hidden [--pos:50%] select-none" data-ba hidden={i > 0} data-result={r?.id ?? ""}>
                 <div className="c1-ba__img c1-ba__before absolute inset-0 flex flex-col justify-end rtl:items-end rtl:text-end gap-[4px] p-[22px] text-[13px] text-teal-ink [background:repeating-linear-gradient(135deg,transparent_0_14px,var(--teal-08)_14px_15px),var(--sand-soft)] [&_i]:text-[28px] [&_i]:text-teal [&_i]:mb-[6px] [&_small]:opacity-[.6] [&_b]:max-w-[44%] [&_small]:max-w-[44%]">{photo(r?.beforeMediaId)
@@ -93,10 +149,10 @@ export function Results({ site, testimonials, allHref, children }: { site: SiteD
               </div>
             )}
             <figcaption>{t(c.caption)}</figcaption>
-          </figure>
+          </figure>}
           <div className="c1-reviews [&_blockquote]:py-[30px] [&_blockquote]:px-0 [&_blockquote]:[border-bottom:1px_solid_var(--teal-15)] [&_blockquote:first-child]:pt-0 [&_blockquote_p]:text-[clamp(20px,1.8vw,26px)] [&_blockquote_p]:font-[300] [&_blockquote_p]:leading-[1.5] [&_blockquote_p]:tracking-[-.01em] [&_blockquote_p]:text-teal ar:[&_blockquote_p]:leading-[1.8] [&_footer]:mt-[16px] [&_footer]:flex [&_footer]:justify-between [&_footer]:items-center [&_footer]:gap-[12px] [&_footer]:flex-wrap [&_footer]:text-[14px] [&_footer_b]:font-[500] [&_footer>span]:py-[4px] [&_footer>span]:px-[10px] [&_footer>span]:[border:1px_solid_var(--teal-15)] [&_footer>span]:text-[12px] [&_footer>span]:text-teal [&_.link]:mt-[28px]" data-stagger>
             {testimonials.map((r, i) => {
-              const linked = slides.length > 1 && slides.includes(r);
+              const linked = slider && slides.length > 1 && slides.includes(r);
               return (
                 <blockquote key={r.id} className="relative [&.is-active_p]:[text-decoration:underline] [&.is-active_p]:[text-decoration-thickness:1px] [&.is-active_p]:[text-underline-offset:6px] [&:has(button):hover_p]:text-teal-ink" data-review={r.id} data-review-page={pages > 1 ? Math.floor(i / REVIEWS_PER_VIEW) : undefined} hidden={pages > 1 && i >= REVIEWS_PER_VIEW}>
                   <p>{t(r.quote)}</p>
@@ -114,10 +170,10 @@ export function Results({ site, testimonials, allHref, children }: { site: SiteD
                 {Array.from({ length: pages }, (_, i) => <button key={i} type="button" className={pageBtn} data-review-go={i} aria-current={i === 0} aria-label={`${L("صفحة", "Page")} ${num(i + 1)}`}>{num(i + 1)}</button>)}
               </nav>
             )}
-            {allHref && <a className={link.base} href={allHref}>{t(c.allLink)}<Icon name="arrow-right" className={flip} /></a>}
+            {allLink}
             {children}
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );

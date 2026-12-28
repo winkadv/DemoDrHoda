@@ -3,7 +3,7 @@
  * the Next.js cached wrappers ("use cache" + cacheTag) live in src/server/cached.
  * Archived rows are always excluded.
  */
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as s from "../db/schema";
 import type { Locale } from "@/lib/i18n/locales";
@@ -124,6 +124,16 @@ export async function loadTestimonials(db: Db, opts: { homeOnly?: boolean } = {}
     .where(and(isNull(s.testimonial.archivedAt), eq(s.testimonial.status, "published")))
     .orderBy(asc(s.testimonial.sort));
   return rows.filter((r) => !opts.homeOnly || r.t.showOnHome).map(({ t, techniqueKey, brandName }) => ({ ...t, techniqueKey, brandName }));
+}
+
+/** Published before/after images. The image row comes along, so an archived image hides its result. */
+export async function loadResults(db: Db) {
+  return db
+    .select({ id: s.resultCase.id, key: s.media.r2Key, width: s.media.width, height: s.media.height })
+    .from(s.resultCase)
+    .innerJoin(s.media, and(eq(s.media.id, s.resultCase.posterMediaId), isNull(s.media.archivedAt), eq(s.media.bucket, "public")))
+    .where(and(isNull(s.resultCase.archivedAt), eq(s.resultCase.status, "published")))
+    .orderBy(asc(s.resultCase.sort), desc(s.resultCase.createdAt));
 }
 
 export async function loadHealthConditions(db: Db) {

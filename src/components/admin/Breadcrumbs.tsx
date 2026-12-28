@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { adminT, type AdminKey, type AdminLocale } from "@/i18n/admin";
 
-const names: Record<string, AdminKey> = { bookings: "nav.booking", leads: "nav.lead", clinics: "nav.clinic", articles: "nav.article", faqs: "nav.faq", testimonials: "nav.testimonial", media: "nav.media", pages: "nav.page", sections: "nav.sections", techniques: "nav.technique", process: "nav.process", quiz: "nav.quiz", "ui-strings": "nav.ui_strings", menus: "nav.menus", redirects: "nav.redirects", seo: "nav.seo", settings: "nav.settings", users: "nav.user", roles: "nav.role", audit: "nav.audit", account: "nav.account" };
+const names: Record<string, AdminKey> = { bookings: "nav.booking", leads: "nav.lead", clinics: "nav.clinic", articles: "nav.article", faqs: "nav.faq", results: "nav.result", testimonials: "nav.testimonial", media: "nav.media", pages: "nav.page", sections: "nav.sections", techniques: "nav.technique", process: "nav.process", quiz: "nav.quiz", "ui-strings": "nav.ui_strings", menus: "nav.menus", redirects: "nav.redirects", seo: "nav.seo", settings: "nav.settings", users: "nav.user", roles: "nav.role", audit: "nav.audit", account: "nav.account" };
 export function Breadcrumbs({ locale }: { locale: AdminLocale }) {
   const path = usePathname().split("/").filter(Boolean);
   const t = adminT(locale);

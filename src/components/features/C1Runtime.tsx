@@ -164,6 +164,68 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
       });
     }
 
+    /* ---------------- before / after images: arrows move the row, a click enlarges the image */
+    const track = $("[data-shots-track]") as HTMLElement | null;
+    const box = $("[data-shotbox]") as HTMLDialogElement | null;
+    if (track && box) {
+      const nav = $("[data-shots-nav]") as HTMLElement | null;
+      const moves = $$("[data-shots-step]") as HTMLButtonElement[];
+      // scrollLeft runs from 0 to negative in Arabic, so distances are compared without the sign.
+      const sync = () => {
+        const max = track.scrollWidth - track.clientWidth, at = Math.abs(track.scrollLeft);
+        if (nav) nav.hidden = max < 4;
+        for (const b of moves) b.disabled = b.dataset.shotsStep === "1" ? at > max - 4 : at < 4;
+      };
+      sync();
+      on(track, "scroll", sync);
+      const ro = new ResizeObserver(sync);
+      ro.observe(track);
+      off.push(() => ro.disconnect());
+      for (const b of moves) {
+        on(b, "click", () => {
+          const step = (track.children[1] as HTMLElement).offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+          // A full view at a time: three images on a computer, one on a phone.
+          const view = Math.max(1, Math.round(track.clientWidth / Math.abs(step)));
+          track.scrollBy({ left: Number(b.dataset.shotsStep) * step * view, behavior: RM ? "auto" : "smooth" });
+        });
+      }
+      const full = $$("[data-shot-full]");
+      let shown = 0;
+      const show = (i: number) => { shown = (i + full.length) % full.length; full.forEach((el, k) => { el.hidden = k !== shown; }); };
+      // The box eases in and out with its backdrop; moving to another image fades it in.
+      const soft = "cubic-bezier(.16,1,.3,1)";
+      let closing = false;
+      const ease = (open: boolean) => {
+        const hidden = { opacity: 0, transform: "translateY(24px) scale(.94)" }, seen = { opacity: 1, transform: "none" };
+        const time = { duration: open ? 550 : 300, easing: open ? soft : "cubic-bezier(.4,0,.2,1)", fill: open ? "none" as const : "forwards" as const };
+        const fade = open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }];
+        return [box.animate(open ? [hidden, seen] : [seen, hidden], time), box.animate(fade, { ...time, pseudoElement: "::backdrop" })];
+      };
+      const openBox = (i: number) => { show(i); box.showModal(); if (!RM) ease(true); };
+      const closeBox = () => {
+        if (closing || !box.open) return;
+        if (RM) { box.close(); return; }
+        closing = true;
+        const running = ease(false);
+        const done = () => { closing = false; box.close(); running.forEach((a) => a.cancel()); };
+        running[0]!.finished.then(done, () => { closing = false; });
+      };
+      const step = (by: number) => {
+        if (closing) return;
+        show(shown + by);
+        if (!RM) full[shown]!.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: soft });
+      };
+      for (const b of $$("[data-shot]")) on(b, "click", () => openBox(Number(b.dataset.shot)));
+      for (const b of $$("[data-shot-step]")) on(b, "click", () => step(Number(b.dataset.shotStep)));
+      on($("[data-shot-close]"), "click", closeBox);
+      on(box, "click", (e) => { if (e.target === box) closeBox(); });
+      on(box, "cancel", (e) => { e.preventDefault(); closeBox(); });
+      on(box, "keydown", (e) => {
+        const key = (e as KeyboardEvent).key;
+        if (full.length > 1 && (key === "ArrowLeft" || key === "ArrowRight")) step((key === "ArrowRight") !== rtl ? 1 : -1);
+      });
+    }
+
     /* ---------------- process steps: the step on the reading line is highlighted. Observed live, so
        it stays right when content above changes height (accordion, quiz, late images). */
     const steps = $$(".c1-pstep"), figs = $$(".c1-process__fig img");
@@ -240,6 +302,7 @@ export function C1Runtime({ lead, brandColor, rtl, locale }: RuntimeProps) {
         }
         if (has(".c1-compare tbody tr")) gsap.from(".c1-compare tbody tr", { opacity: 0, y: 16, stagger: 0.07, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".c1-compare table", start: "top 80%" } });
         if (has(".c1-gallery")) gsap.from(".c1-gallery", { opacity: 0, y: 30, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".c1-gallery", start: "top 82%" } });
+        if (has(".c1-shots")) gsap.from(".c1-shots", { opacity: 0, y: 30, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".c1-shots", start: "top 82%" } });
         if (has(".c1-sig")) gsap.from(".c1-sig > *", { opacity: 0, y: 24, stagger: 0.12, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".c1-sig", start: "top 80%" } });
         for (const group of $$("[data-stagger]")) {
           gsap.from(group.children, { opacity: 0, y: 34, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: group, start: "top 84%" } });

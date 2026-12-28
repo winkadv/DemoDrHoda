@@ -19,6 +19,7 @@ const NAV: { href: string; key: AdminKey; permission: Permission | null }[] = [
   { href: "/admin/techniques", key: "nav.technique", permission: "technique.view" },
   { href: "/admin/process", key: "nav.process", permission: "process.view" },
   { href: "/admin/quiz", key: "nav.quiz", permission: "quiz.view" },
+  { href: "/admin/results", key: "nav.result", permission: "result.view" },
   { href: "/admin/testimonials", key: "nav.testimonial", permission: "testimonial.view" },
   { href: "/admin/articles", key: "nav.article", permission: "article.view" },
   { href: "/admin/faqs", key: "nav.faq", permission: "faq.view" },
@@ -39,7 +40,7 @@ export function AdminShell({ principal, children }: { principal: Principal; chil
   const items = NAV.filter((n) => n.permission === null || can(principal, n.permission));
   const groups: { key: AdminKey; paths: string[] }[] = [
     { key: "ux.operations", paths: ["/admin", "/admin/bookings", "/admin/leads", "/admin/clinics"] },
-    { key: "ux.content", paths: ["/admin/pages", "/admin/sections", "/admin/articles", "/admin/techniques", "/admin/testimonials", "/admin/faqs", "/admin/media", "/admin/process", "/admin/quiz"] },
+    { key: "ux.content", paths: ["/admin/pages", "/admin/sections", "/admin/articles", "/admin/techniques", "/admin/results", "/admin/testimonials", "/admin/faqs", "/admin/media", "/admin/process", "/admin/quiz"] },
     { key: "ux.website", paths: ["/admin/settings", "/admin/menus", "/admin/ui-strings", "/admin/seo", "/admin/redirects"] },
     { key: "ux.team", paths: ["/admin/users", "/admin/roles", "/admin/audit"] },
   ];

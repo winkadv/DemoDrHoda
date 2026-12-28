@@ -14,8 +14,8 @@ const siteUrl = z
 export const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   SITE_URL: siteUrl,
-  /** Production image storage. Set it and MEDIA_URL is not used. */
-  CLOUDINARY_URL: z.string().regex(CLOUDINARY_URL_FORMAT, "CLOUDINARY_URL must look like cloudinary://<api key>:<api secret>@<cloud name>").optional(),
+  /** Production image storage. Set it and MEDIA_URL is not used; empty means off. */
+  CLOUDINARY_URL: z.string().regex(CLOUDINARY_URL_FORMAT, "CLOUDINARY_URL must look like cloudinary://<api key>:<api secret>@<cloud name>").or(z.literal("")).optional(),
   /** Public media base without Cloudinary: the local S3 bucket. */
   MEDIA_URL: z.string().url().refine((v) => !v.endsWith("/"), "MEDIA_URL must not end with a slash").optional(),
   DATABASE_URL: z.string().url().optional(),

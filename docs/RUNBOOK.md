@@ -112,6 +112,12 @@ The script is idempotent, never deletes anything and leaves rules it does not ow
    - **After every deploy (Phase 8):** once `/api/ready` answers, in the application container's terminal run `node scripts/cloudflare/purge.mjs` (clears the Cloudflare cache so no page from the previous version is served), then `node scripts/warmup.mjs` (requests every sitemap URL once so visitors get cached pages). Admin saves purge only the pages they change, automatically, when `CF_ZONE_ID` and `CF_PURGE_TOKEN` are set.
 10. **Rollback:** redeploy the previous commit from Dokploy. Migrations are backward compatible.
 
+### Before & after images
+
+Add them in the dashboard under "قبل وبعد" (`/admin/results`): up to 10 finished images at a time with the date the patients
+signed the photo consent. They are published at once, newest first. The homepage slider shows all of them; `/results` shows
+12 per page. An empty `CLOUDINARY_URL` turns Cloudinary off, so local uploads stay in the local S3 mock.
+
 ### First content
 
 When the container starts on a completely empty database it loads `scripts/content.sql` (texts, clinics, techniques,

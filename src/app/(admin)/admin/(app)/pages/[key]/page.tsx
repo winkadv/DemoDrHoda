@@ -24,7 +24,7 @@ export default async function PageTextsPage({ params }: { params: Promise<{ key:
     clinics: { permission: "clinic.view", href: "/admin/clinics", label: t("nav.clinic") },
     techniques: { permission: "technique.view", href: "/admin/techniques", label: t("nav.technique") },
     process: { permission: "process.view", href: "/admin/process", label: t("nav.process") },
-    results: { permission: "testimonial.view", href: "/admin/testimonials", label: t("nav.testimonial") },
+    results: { permission: "result.view", href: "/admin/results", label: t("nav.result") },
     journal: { permission: "article.view", href: "/admin/articles", label: t("nav.article") },
     faq: { permission: "faq.view", href: "/admin/faqs", label: t("nav.faq") },
   };

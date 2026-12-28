@@ -28,6 +28,7 @@ export const getTechniqueRelations = cache("technique-relations", () => q.loadTe
 export const getClinics = cache("clinics", (l: Locale) => q.loadClinics(db(), l), () => [tags.clinics]);
 export const getProcessSteps = cache("process", () => q.loadProcessSteps(db()), () => [tags.process]);
 export const getTestimonials = cache("testimonials", (homeOnly: boolean) => q.loadTestimonials(db(), { homeOnly }), () => [tags.testimonials]);
+export const getResults = cache("results", () => q.loadResults(db()), () => [tags.results, "media"]);
 export const getConditions = cache("conditions", () => q.loadHealthConditions(db()), () => ["conditions"]);
 export const getQuiz = cache("quiz", () => q.loadQuiz(db()), () => [tags.quiz]);
 export const getCategories = cache("categories", (l: Locale) => q.loadCategories(db(), l), () => [tags.articles]);

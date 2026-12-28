@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const locale = await localeFrom(params);
   const site = await getSiteData(locale);
-  const [{ siteUrl, graph, brand, person }, steps, testimonials, articles, categories, faqs, quiz, page] = await Promise.all([
-    seoContext(site), c.getProcessSteps(), c.getTestimonials(true), c.getArticles(locale, "", 5, 0), c.getCategories(locale),
+  const [{ siteUrl, graph, brand, person }, steps, testimonials, results, articles, categories, faqs, quiz, page] = await Promise.all([
+    seoContext(site), c.getProcessSteps(), c.getTestimonials(true), c.getResults(), c.getArticles(locale, "", 5, 0), c.getCategories(locale),
     c.getFaqs(locale, true), quizProps(site), c.getPage("home", locale),
   ]);
 
@@ -53,7 +53,7 @@ export default async function HomePage({ params }: Props) {
         <EliteIndex site={site} />
         <QuizSection {...quiz} />
         <Process site={site} steps={steps} />
-        {testimonials.length > 0 && <Results site={site} testimonials={testimonials} allHref={routes.results(locale)} />}
+        {(testimonials.length > 0 || results.length > 0) && <Results site={site} testimonials={testimonials} images={results} allHref={routes.results(locale)} />}
         <Clinics site={site} />
         {articles.items.length > 0 && <Journal site={site} articles={articles.items} categories={categories} />}
         <FaqSection site={site} faqs={faqs} />

@@ -17,6 +17,7 @@ export type Change =
   | { type: "media" }
   | { type: "nav" }
   | { type: "testimonials" }
+  | { type: "results" }
   | { type: "process" }
   | { type: "uiStrings" }
   | { type: "quiz" };
@@ -84,6 +85,11 @@ export function invalidationFor(change: Change): Invalidation {
       // Homepage section, the results pages and technique pages show testimonials (v0.5).
       t.add(tags.testimonials); seo();
       add("/*", ...both(routes.home), ...both((l) => routes.results(l)), ...both(routes.techniques));
+      break;
+    case "results":
+      // Before/after images: new image rows, and the menu link that appears with the first one.
+      t.add(tags.results); t.add("media"); seo();
+      add("/*", ...both(routes.home), ...both((l) => routes.results(l)));
       break;
     case "process":
       t.add(tags.process);
