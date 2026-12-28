@@ -9,7 +9,7 @@ export function sectionContentLink(principal: Principal, type: string) {
     compare: { permission: "technique.view", href: "/admin/techniques", label: "nav.technique" },
     quiz: { permission: "quiz.view", href: "/admin/quiz", label: "nav.quiz" },
     process: { permission: "process.view", href: "/admin/process", label: "nav.process" },
-    results: { permission: "testimonial.view", href: "/admin/testimonials", label: "nav.testimonial" },
+    results: { permission: "result.view", href: "/admin/results", label: "nav.result" },
     clinics: { permission: "clinic.view", href: "/admin/clinics", label: "nav.clinic" },
     journal: { permission: "article.view", href: "/admin/articles", label: "nav.article" },
     faq: { permission: "faq.view", href: "/admin/faqs", label: "nav.faq" },
